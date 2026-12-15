@@ -162,7 +162,9 @@ Tiền dùng `int` cho đơn giá và `long long` cho tổng tiền/doanh thu. M
 | `danhSachKhachHang`, `danhSachDonHang`, `danhSachVe` | vector hoặc kiểu đã chốt | Dữ liệu khách và giao dịch |
 | `maKhachDangNhap` | string | Phiên đăng nhập giả lập; rỗng nếu chưa đăng nhập |
 
-### 3.3. Quy ước struct dùng chung (`KieuDuLieu.h`)
+### 3.3. Quy ước struct dùng chung (`src/dsa_core/models/KieuDuLieu.h`)
+
+Mỗi kiểu đặt tại header model tương ứng theo mục 7.1; `KieuDuLieu.h` là header tổng hợp, không định nghĩa lại struct/enum. Tên thư mục dùng tiếng Anh thống nhất theo cây mục 7, tên CSV snake_case.
 
 | Kiểu | Trường tối thiểu đề xuất | Chủ trì |
 |---|---|---|
@@ -246,7 +248,7 @@ Các chức năng thêm/sửa/hủy đặt trong menu quản trị. Khi chọn s
 - [ ] Kiểm tra trùng lịch, điều kiện mở bán và cập nhật chỉ mục.
 - [ ] Sinh dữ liệu benchmark, đối chiếu kết quả, đo thời gian thực.
 - [ ] Xây dựng menu chính và tích hợp với Tú, Toàn.
-- [ ] Bàn giao `QuanLyPhim.h/.cpp`, `KiemChung.h/.cpp`, `main.cpp` và phần dữ liệu phim/suất.
+- [ ] Bàn giao `src/dsa_core/services/QuanLyPhim.h/.cpp`, `benchmarks/KiemChung.h/.cpp`, `src/main.cpp`, model/kho/giải thuật phim–suất, `src/presentation/MenuChinh.*`, `MenuPhim.*`, `src/persistence/DuLieuPhim.*` và `tests/KiemThuMC.cpp` (chi tiết mục 7).
 - [ ] Viết báo cáo, lưu minh chứng kiểm thử, chuẩn bị giải thích MC1/MC2.
 
 ## 5. TV2 – Hà Minh Tú: Phòng chiếu, ghế, đặt vé R2
@@ -324,7 +326,7 @@ Ghe trong: 13 | Da ban: 4
 - [ ] Thanh toán giả lập; tạo mã đơn, mã vé; in hóa đơn.
 - [ ] Không ghi nhận bất kỳ thay đổi nào nếu giao dịch thất bại.
 - [ ] Kết nối hàm tra cứu suất của Hà và hàm tài khoản/điểm của Toàn.
-- [ ] Bàn giao `QuanLyDatVe.h/.cpp` và phần dữ liệu phòng, ghế, đơn, vé.
+- [ ] Bàn giao `src/dsa_core/services/QuanLyDatVe.h/.cpp`, model/kho/cấu trúc phòng–ghế–đơn–vé, `src/presentation/MenuDatVe.*`, `src/persistence/DuLieuDatVe.*`, chủ trì `src/persistence/LuuTru.*` và `tests/KiemThuR2.cpp` (chi tiết mục 7).
 - [ ] Kiểm thử R2, kiểm tra lưu/nạp và viết báo cáo phần mình.
 
 ## 6. TV3 – Nguyễn Khánh Toàn: Khách hàng, R1, R3
@@ -349,7 +351,7 @@ Ghe trong: 13 | Da ban: 4
 | 14 | `capNhatDiemTichLuy()` | Cộng điểm đúng một lần khi mua thành công |
 | 15 | **`xemLichSuMuaVe()`** | **R1: truy xuất mọi đơn thành công của khách hiện hành** |
 | 16 | `sapXepLichSuMuaVe()` | Mới nhất trước, cùng thời điểm theo mã đơn tăng (quy ước đề xuất) |
-| 17 | `xemChiTietDonHang()` | In chi tiết đơn và vé |
+| 17 | `xemChiTietDonHang()` | Trả chi tiết đơn và vé để menu hiển thị |
 | 18 | `kiemTraQuyenXemDonHang()` | Từ chối xem đơn của khách khác |
 | 19 | `thongKeSoVeDaBan()` | Tổng số vé thành công |
 | 20 | `thongKeVeTheoPhim()` | Tổng vé theo mã phim |
@@ -409,30 +411,72 @@ K=1 có thể duyệt O(m); K vượt m thì trả toàn bộ phim có vé. R1 c
 - [ ] Hoàn thành R3, xử lý K không hợp lệ và đồng hạng.
 - [ ] Thống kê doanh thu, số vé, tỷ lệ lấp đầy từ dữ liệu chung.
 - [ ] Đối soát điểm, đơn, vé trước/sau giao dịch.
-- [ ] Bàn giao `QuanLyKhachHang.h/.cpp`, `ThongKe.h/.cpp` và dữ liệu khách.
+- [ ] Bàn giao `src/dsa_core/services/QuanLyKhachHang.h/.cpp`, `src/dsa_core/services/ThongKe.h/.cpp`, model/kho khách hàng, giải thuật lịch sử/Top K, `src/presentation/MenuKhachHang.*`, `MenuThongKe.*`, `src/persistence/DuLieuKhachHang.*` và `tests/KiemThuR1R3.cpp` (chi tiết mục 7).
 - [ ] Kiểm thử R1/R3, viết báo cáo, chuẩn bị thuyết trình.
 
 ## 7. Cấu trúc thư mục và quyền phụ trách file
 
+### 7.1. Cây thư mục thống nhất
+
+Tổ chức mã nguồn theo tầng như D2 mục 10.4–10.7. Toàn bộ chức năng chính chạy bằng C++ Console; không bổ sung công nghệ web vào giai đoạn hiện tại.
+
 ```text
 CinemaHub/
-├── main.cpp                 # Hà: menu chính, tích hợp
-├── KieuDuLieu.h             # Cả nhóm: struct, enum dùng chung
-├── DuLieuMau.h              # Cả nhóm: khai báo khởi tạo
-├── DuLieuMau.cpp            # Cả nhóm: điều phối khởi tạo dữ liệu
-├── QuanLyPhim.h             # Hà
-├── QuanLyPhim.cpp           # Hà: MC1, MC2
-├── QuanLyDatVe.h            # Tú
-├── QuanLyDatVe.cpp          # Tú: R2
-├── QuanLyKhachHang.h        # Toàn
-├── QuanLyKhachHang.cpp      # Toàn: tài khoản, R1
-├── ThongKe.h                # Toàn
-├── ThongKe.cpp              # Toàn: R3
-├── KiemChung.h              # Hà
-├── KiemChung.cpp            # Hà: benchmark MC1, MC2
-├── LuuTru.h                 # Cả nhóm; Tú chủ trì giao dịch
-├── LuuTru.cpp               # Đọc/ghi dữ liệu (sau khi core ổn định)
-├── data/                    # Dữ liệu mẫu chung nếu dùng CSV
+├── src/                              # Toàn bộ mã nguồn C++ Console
+│   ├── main.cpp                      # Hà: khởi tạo, kết nối, chạy menu
+│   ├── dsa_core/
+│   │   ├── models/                   # Struct, enum; không chứa menu
+│   │   │   ├── KieuDuLieu.h           # Header tổng hợp - Hà điều phối
+│   │   │   ├── Phim.h                 # Hà
+│   │   │   ├── SuatChieu.h            # Hà
+│   │   │   ├── PhongChieu.h           # Tú
+│   │   │   ├── Ghe.h                  # Tú: cả TrangThaiGhe
+│   │   │   ├── DonHang.h              # Tú
+│   │   │   ├── Ve.h                   # Tú
+│   │   │   ├── KhachHang.h            # Toàn: cả HangThanhVien
+│   │   │   └── ThongKePhim.h          # Toàn: struct ThongKe
+│   │   ├── structures/               # Cấu trúc dữ liệu dùng cho DSA
+│   │   │   ├── BangBam.h              # Hà chủ trì (nếu tự hiện thực)
+│   │   │   ├── CayAVL.h               # Hà (nếu chọn AVL)
+│   │   │   ├── MaTranGhe.h            # Tú
+│   │   │   ├── TapMaGhe.h             # Tú (nếu cần cấu trúc kiểm tra trùng)
+│   │   │   ├── DanhSachLienKet.h      # Toàn (nếu lựa chọn)
+│   │   │   └── Heap.h                 # Toàn (nếu tự hiện thực Heap)
+│   │   ├── algorithms/
+│   │   │   ├── Search/
+│   │   │   │   ├── TimKiemTuanTu.h    # Hà: đối chứng MC1/MC2
+│   │   │   │   └── TimKiemNhiPhan.h   # Hà (nếu chọn chỉ mục vector)
+│   │   │   ├── Sort/
+│   │   │   │   ├── SapXepLichChieu.h  # Hà
+│   │   │   │   └── SapXepLichSu.h     # Toàn
+│   │   │   └── TopK/
+│   │   │       └── TopK.h             # Toàn: đối chứng và phương án R3
+│   │   ├── repositories/             # Nguồn bản ghi và chỉ mục dùng chung
+│   │   │   ├── KhoPhim.h/.cpp         # Hà
+│   │   │   ├── KhoSuatChieu.h/.cpp    # Hà
+│   │   │   ├── KhoPhongChieu.h/.cpp   # Tú: cả cấu hình ghế
+│   │   │   ├── KhoGheTheoSuat.h/.cpp  # Tú: trạng thái ghế theo suất
+│   │   │   ├── KhoDonHang.h/.cpp      # Tú
+│   │   │   ├── KhoVe.h/.cpp           # Tú
+│   │   │   └── KhoKhachHang.h/.cpp    # Toàn
+│   │   └── services/                 # Nghiệp vụ, không nhập/xuất Console
+│   │       ├── QuanLyPhim.h/.cpp      # Hà: MC1, MC2, phim/lịch
+│   │       ├── QuanLyDatVe.h/.cpp     # Tú: R2, phòng/ghế, giao dịch
+│   │       ├── QuanLyKhachHang.h/.cpp # Toàn: tài khoản, điểm, R1
+│   │       └── ThongKe.h/.cpp         # Toàn: R3, doanh thu
+│   ├── persistence/                  # Khởi tạo và lưu/nạp dữ liệu
+│   │   ├── DuLieuMau.h/.cpp           # Hà điều phối khởi tạo chung
+│   │   ├── DuLieuPhim.h/.cpp          # Hà: 22 phim, 189 suất
+│   │   ├── DuLieuDatVe.h/.cpp         # Tú: phòng, ghế, đơn, vé
+│   │   ├── DuLieuKhachHang.h/.cpp     # Toàn: 6 khách
+│   │   └── LuuTru.h/.cpp              # Tú chủ trì; cả nhóm thống nhất định dạng
+│   └── presentation/                 # Giao diện C++ Console
+│       ├── MenuChinh.h/.cpp           # Hà
+│       ├── MenuPhim.h/.cpp            # Hà: cả thông tin rạp, quản trị phim/lịch
+│       ├── MenuDatVe.h/.cpp           # Tú: cả quản trị phòng/ghế, hóa đơn
+│       ├── MenuKhachHang.h/.cpp       # Toàn: tài khoản, lịch sử
+│       └── MenuThongKe.h/.cpp         # Toàn
+├── data/                             # Nếu chọn lưu/nạp CSV; không là nguồn thứ hai
 │   ├── phim.csv
 │   ├── suat_chieu.csv
 │   ├── phong_chieu.csv
@@ -440,22 +484,86 @@ CinemaHub/
 │   ├── khach_hang.csv
 │   ├── don_hang.csv
 │   └── ve.csv
-├── tests/                   # Ca kiểm thử hoặc chương trình test riêng
-│   ├── KiemThuMC.cpp
-│   ├── KiemThuR2.cpp
-│   └── KiemThuR1R3.cpp
-└── README.md                # Cách build, chạy, dữ liệu, phân công
+├── tests/
+│   ├── KiemThuMC.cpp                 # Hà
+│   ├── KiemThuR2.cpp                 # Tú
+│   └── KiemThuR1R3.cpp               # Toàn
+├── benchmarks/
+│   ├── KiemChung.h                   # Hà
+│   └── KiemChung.cpp                 # Hà: sinh dữ liệu, đo MC1/MC2
+├── docs/
+│   ├── CinemaHub_Nhom08_D2.md
+│   └── PHAN_CONG_NHIEM_VU.md
+├── .gitignore                        # Bỏ qua file build và dữ liệu chạy tạm
+└── README.md                         # Hướng dẫn build, chạy, phân công
 ```
 
-Cấu trúc trên là đề xuất đơn giản cho Console. File CSV dùng chữ thường, không dấu, snake_case để dễ phân biệt với mã nguồn; nếu khai báo trực tiếp dữ liệu bằng C++ thì thư mục `data/` chưa cần ở bước đầu. Không duy trì hai nguồn dữ liệu độc lập. Các chương trình test có `main()` riêng phải build thành executable riêng, không ghép đồng thời với `main.cpp`.
+**Cách đọc cây:** `TenFile.h/.cpp` biểu thị hai file riêng `TenFile.h` và `TenFile.cpp`, không phải tên một file. Các file thuật toán/cấu trúc dữ liệu dạng header có thể bổ sung `.cpp` cùng tên nếu không dùng template/header-only. Đây là cấu trúc dự kiến triển khai, không phải danh sách file đã tồn tại. Chỉ tạo các file DSA thực sự sử dụng theo lựa chọn ở D3; không bắt buộc tự viết tất cả cấu trúc hoặc triển khai đồng thời AVL và vector sắp xếp. `data/` và `LuuTru.*` triển khai sau khi bản trong bộ nhớ chạy đúng. `api/`, `index.php`, `third_party/` chưa thuộc phạm vi Console.
 
-| File / khu vực | Chủ trì | Quy tắc |
+### 7.2. Chức năng từng thư mục
+
+| Thư mục | Vai trò | Giới hạn trách nhiệm |
 |---|---|---|
-| `main.cpp`, `QuanLyPhim.*`, `KiemChung.*` | Hà | Điều phối menu và kiểm chứng |
-| `QuanLyDatVe.*` | Tú | Quản lý toàn bộ giao dịch đặt vé |
-| `QuanLyKhachHang.*`, `ThongKe.*` | Toàn | Tài khoản, lịch sử, thống kê |
-| `KieuDuLieu.h`, `DuLieuMau.*` | Cả nhóm, Hà tổng hợp | Chốt chung trước khi sửa; mỗi người bàn giao phần dữ liệu mình sở hữu |
-| `LuuTru.*` | Cả nhóm, Tú chủ trì | Một cơ chế lưu/nạp nhất quán; không tự ghi file riêng từ ba module |
+| `src/` | Mã nguồn chương trình chính | Một `main.cpp` điều phối khởi tạo và menu, không chứa toàn bộ nghiệp vụ. |
+| `src/dsa_core/models/` | Kiểu bản ghi và enum | Mỗi kiểu khai báo đúng một lần; `KieuDuLieu.h` chỉ include các header model cần dùng, không khai báo trùng. |
+| `src/dsa_core/structures/` | Cấu trúc tổ chức dữ liệu | Bảng băm, AVL, ma trận ghế, heap... theo phương án được chọn; không chứa menu hay thao tác ghi CSV. |
+| `src/dsa_core/algorithms/` | Tìm kiếm, sắp xếp, Top K | Hàm giải thuật nhận dữ liệu/khóa, trả kết quả; không tự sửa nghiệp vụ hay in Console. |
+| `src/dsa_core/repositories/` | Quản lý bản ghi và chỉ mục trong bộ nhớ | Một kho cho mỗi loại dữ liệu; chịu trách nhiệm truy xuất và cập nhật chỉ mục. Không phải cơ sở dữ liệu SQL. |
+| `src/dsa_core/services/` | Kiểm tra và xử lý MC1, MC2, R1–R3 | Phối hợp các kho và giải thuật; nhận tham số, trả kết quả/lỗi; không trực tiếp `cin`/`cout`. |
+| `src/persistence/` | Khởi tạo, đọc/ghi dữ liệu | Nạp đúng một nguồn; kiểm tra toàn vẹn trước khi công bố dữ liệu; không thực hiện nghiệp vụ đặt vé. |
+| `src/presentation/` | Menu, nhập, hiển thị kết quả | Gọi service; không tự sửa bản ghi, ghế, điểm hoặc doanh thu. |
+| `data/` | Dữ liệu mẫu/lưu trữ CSV nếu sử dụng | Dữ liệu chạy thử tách khỏi dữ liệu chuẩn; không nạp chồng dữ liệu mẫu lên dữ liệu đã lưu. |
+| `tests/` | Kiểm thử chức năng và tích hợp | Dùng dữ liệu kiểm thử riêng; không sửa dữ liệu demo. |
+| `benchmarks/` | Sinh tập lớn và đo hiệu năng | 10.000/100.000 suất riêng; không tính thời gian nhập/xuất Console vào truy vấn. |
+| `docs/`, `README.md` | Tài liệu và hướng dẫn | Cập nhật cùng mã nguồn; ghi rõ cách build và các phương án DSA thực tế. |
+
+### 7.3. Phân công quyền phụ trách file
+
+| Khu vực | Nguyễn Ngọc Hà (TV1) | Hà Minh Tú (TV2) | Nguyễn Khánh Toàn (TV3) |
+|---|---|---|---|
+| `models/` | `Phim.h`, `SuatChieu.h`; tổng hợp `KieuDuLieu.h` | `PhongChieu.h`, `Ghe.h`, `DonHang.h`, `Ve.h` | `KhachHang.h`, `ThongKePhim.h` |
+| `structures/` | `BangBam.h`, `CayAVL.h` nếu chọn; chia sẻ cấu trúc chung | `MaTranGhe.h`, `TapMaGhe.h` nếu cần | `DanhSachLienKet.h`, `Heap.h` nếu chọn |
+| `algorithms/` | `Search/`, `Sort/SapXepLichChieu.h` | Dùng lại giải thuật chung; kiểm tra ghế ở R2 | `Sort/SapXepLichSu.h`, `TopK/` |
+| `repositories/` | `KhoPhim.*`, `KhoSuatChieu.*` | `KhoPhongChieu.*`, `KhoGheTheoSuat.*`, `KhoDonHang.*`, `KhoVe.*` | `KhoKhachHang.*`; chỉ mục lịch sử/thống kê dẫn xuất từ đơn/vé |
+| `services/` | `QuanLyPhim.*` (MC1/MC2) | `QuanLyDatVe.*` (R2) | `QuanLyKhachHang.*` (R1), `ThongKe.*` (R3) |
+| `persistence/` | `DuLieuPhim.*`, điều phối `DuLieuMau.*` | `DuLieuDatVe.*`, chủ trì `LuuTru.*` | `DuLieuKhachHang.*`, phối hợp lưu điểm |
+| `presentation/` | `MenuChinh.*`, `MenuPhim.*` | `MenuDatVe.*` | `MenuKhachHang.*`, `MenuThongKe.*` |
+| `main.cpp`, `benchmarks/` | Chủ trì tích hợp và benchmark | Phối hợp kết nối | Phối hợp kết nối |
+| `tests/` | `KiemThuMC.cpp` | `KiemThuR2.cpp` | `KiemThuR1R3.cpp` |
+| `data/` (nếu dùng) | `phim.csv`, `suat_chieu.csv` | `phong_chieu.csv`, `ghe.csv`, `don_hang.csv`, `ve.csv` | `khach_hang.csv` |
+| `docs/`, `README.md`, `.gitignore` | Hà điều phối | Bổ sung phần R2 | Bổ sung phần R1/R3 |
+
+`.*` là cặp header/source nếu có. Phân công trên xác định người chủ trì file, không cấm thành viên khác sử dụng hàm công khai. Thay đổi header dùng chung, cấu trúc chỉ mục hoặc định dạng lưu trữ cần cả nhóm thống nhất trước; không sao chép các kho dữ liệu để mỗi người có một bản riêng.
+
+### 7.4. Vị trí các nhóm hàm đã phân công (mục 4–6)
+
+Các đường dẫn dưới đây tính từ `src/`, trừ benchmark. Các tên hàm nghiệp vụ đã thống nhất giữ nguyên; những hàm có chức năng in được chuyển sang menu, hàm khởi tạo chuyển sang persistence. Service cung cấp dữ liệu/kết quả để menu hiển thị.
+
+| Người | Đường dẫn | Các hàm / trách nhiệm |
+|---|---|---|
+| Hà | `persistence/DuLieuPhim.*` | `khoiTaoDanhSachPhim`, `khoiTaoLichChieu` |
+| Hà | `dsa_core/services/QuanLyPhim.*` | `timPhimTheoMa`, `timPhimTheoTen`, `timPhimTheoTheLoai`, `timSuatChieuTheoMa`, `timSuatChieuTheoKhoangGio`, `kiemTraTrungLich`, `kiemTraMoBan`, `themPhim`, `suaThongTinPhim`, `themSuatChieu`, `suaSuatChieu`, `huySuatChieu` |
+| Hà | `dsa_core/algorithms/Sort/SapXepLichChieu.h` | `sapXepLichChieu` và quy tắc thứ tự MC2 |
+| Hà | `presentation/MenuPhim.*` | `hienThiThongTinRap`, `hienThiDanhSachPhim`, `hienThiPhimDangChieu`, `hienThiPhimSapChieu`, `xemChiTietPhim`, `hienThiLichChieu`, `menuQuanLyPhim` |
+| Hà | `benchmarks/KiemChung.*` (từ gốc) | `sinhDuLieuMau`, `doThoiGianTimKiem` |
+| Tú | `persistence/DuLieuDatVe.*` | `khoiTaoPhongChieu`, `khoiTaoSoDoGhe`, `khoiTaoDonHang`, `khoiTaoVe` |
+| Tú | `dsa_core/services/QuanLyDatVe.*` | `timPhongTheoMa`, `kiemTraGheTonTai`, `kiemTraGheTrong`, `kiemTraTrungGhe`, `demGheTrong`, `demGheDaBan`, `chonGhe`, `boChonGhe`, `tinhGiaVe`, `tinhTongTien`, `thanhToanGiaLap`, `taoMaDonHang`, `taoMaVe`, `taoDonHang`, `taoVeDienTu`, `capNhatTrangThaiGhe`, `datMuaVe` |
+| Tú | `presentation/MenuDatVe.*` | `hienThiDanhSachPhong`, `hienThiSoDoGhe`, `hienThiHoaDon`, `menuDatVe`, `menuQuanLyPhong` nếu cần |
+| Toàn | `persistence/DuLieuKhachHang.*` | `khoiTaoKhachHang` |
+| Toàn | `dsa_core/services/QuanLyKhachHang.*` | `timKhachHangTheoMa`, `timKhachHangTheoEmail`, `kiemTraTrungEmail`, `dangKy`, `dangNhap`, `dangXuat`, `capNhatThongTinTaiKhoan`, `xacDinhHangThanhVien`, `layMucGiamGia`, `tinhDiemTichLuy`, `capNhatDiemTichLuy`, `xemLichSuMuaVe`, `xemChiTietDonHang`, `kiemTraQuyenXemDonHang` (trả dữ liệu/kết quả, không in) |
+| Toàn | `dsa_core/algorithms/Sort/SapXepLichSu.h` | `sapXepLichSuMuaVe` |
+| Toàn | `dsa_core/services/ThongKe.*` | `thongKeSoVeDaBan`, `thongKeVeTheoPhim`, `tinhTongDoanhThu`, `thongKeDoanhThuTheoNgay`, `thongKeDoanhThuTheoTuan`, `thongKeDoanhThuTheoThang`, `tinhTyLeLapDay`, `timTopKPhimBanChay` (gọi giải thuật `TopK.h`) |
+| Toàn | `presentation/MenuKhachHang.*`, `presentation/MenuThongKe.*` | `hienThiDanhSachKhachHang`, `hienThiThongTinTaiKhoan`, `menuKhachHang`, `menuThongKe`; in chi tiết đơn và thống kê từ service |
+
+Các kho cung cấp hàm truy xuất/cập nhật nội bộ theo hợp đồng thống nhất, service giữ giao diện nghiệp vụ công khai; không định nghĩa lại cùng hàm ở hai tầng. Ví dụ `timSuatChieuTheoMa()` thuộc service, gọi thao tác tìm của kho. `thanhToanGiaLap()` nhận kết quả giả lập từ menu thay vì đọc bàn phím. `chonGhe()`/`boChonGhe()` chỉ sửa danh sách lựa chọn tạm. `dangNhap()` nhận tham số từ menu và xác thực mô phỏng.
+
+### 7.5. Quy tắc tổ chức và biên dịch
+
+- Tạo đúng đường dẫn, phân biệt chữ hoa/thường; tên thư mục theo cây, tên file PascalCase không dấu (trừ `main.cpp`, `README.md`, tên tài liệu và CSV). Header dùng include guard hoặc `#pragma once`.
+- Header khai báo, source định nghĩa; template có thể định nghĩa trong header. Không include `.cpp`. Dùng đường dẫn include thống nhất tính từ `src/` khi đã cấu hình include path.
+- Build tất cả source cần thiết trong `src/` thành một chương trình Console. Không build chung các test/benchmark có `main()` riêng. Nếu benchmark được gọi từ menu quản trị, build `KiemChung.cpp` cùng ứng dụng nhưng không định nghĩa `main()` thứ hai. Ghi danh sách source và lệnh build thực tế trong README; chưa có mã nguồn nên chưa thể xác nhận lệnh biên dịch.
+- Không tạo file rỗng chỉ để đủ cây: ưu tiên model, kho, service, menu và dữ liệu mẫu, rồi bổ sung giải thuật/chỉ mục đã chọn, kiểm thử, lưu/nạp.
+- Không thêm API/PHP/SQL khi chưa hoàn thành Console. Các thư mục rỗng chưa được Git theo dõi; chỉ commit khi có nội dung cần thiết.
 
 ## 8. Hợp đồng kết nối giữa các module
 
@@ -485,7 +593,7 @@ Tên và kiểu dưới đây minh họa một hợp đồng tối thiểu có t
 
 1. Dùng cùng một bộ dữ liệu trong bộ nhớ. Không khởi tạo lại dữ liệu khi chuyển menu; chỉ reset khi chủ động chạy ca kiểm thử.
 2. Không khai báo struct trùng tên tại nhiều file. Chỉ `#include` header; không `#include` file `.cpp`.
-3. Tách hàm xử lý nghiệp vụ khỏi hàm nhập/xuất Console khi có thể để dễ kiểm thử và tái sử dụng.
+3. Tách hàm xử lý nghiệp vụ khỏi hàm nhập/xuất Console; tuân thủ trách nhiệm từng tầng ở mục 7 để dễ kiểm thử và tái sử dụng.
 4. Khi trả con trỏ/tham chiếu đến phần tử vector, không giữ chúng qua các thao tác có thể làm vector cấp phát lại. Có thể truyền mã định danh rồi tra cứu lại.
 5. Dữ liệu ghế đã bán, lịch sử, doanh thu và Top K phải phản ánh cùng danh sách đơn/vé. Các chỉ mục hoặc bộ đếm dẫn xuất phải cập nhật đồng bộ hoặc tái tạo từ nguồn chuẩn.
 6. Chỉ một nơi điều phối việc ghi giao dịch (`datMuaVe()`). Trước khi thay đổi dữ liệu, kiểm tra tất cả điều kiện, chuẩn bị đơn/vé và xác nhận thanh toán. Nếu có lỗi lúc ghi, cần khôi phục trạng thái trước đó; không coi nhiều thao tác ghi file rời rạc là một giao dịch nguyên tử.
@@ -509,6 +617,29 @@ Menu chinh (Ha)
     -> In hoa don (Tu)
     -> Xem lich su (R1 - Toan), thong ke (R3 - Toan)
 ```
+
+### 8.4. Luồng kết nối giữa các tầng mã nguồn
+
+```text
+src/main.cpp
+  ├── persistence/ (khởi tạo/nạp một lần, lưu qua cơ chế chung)
+  └── presentation/ (menu Console)
+          ↓ gọi hàm công khai
+      dsa_core/services/ (MC1, MC2, R1, R2, R3)
+          ├── repositories/ (bản ghi nguồn và chỉ mục)
+          ├── algorithms/ (giải thuật)
+          └── models/ (kiểu dữ liệu)
+      repositories/ → structures/ + models/
+      algorithms/   → structures/ + models/ khi cần
+      persistence/  → repositories/ + models/; đọc/ghi data/ nếu có
+```
+
+- `main.cpp` tạo mỗi kho một lần, truyền tham chiếu cho service, rồi truyền service cho menu. Không tạo kho mới khi đổi menu; đồng hồ mô phỏng cũng dùng chung.
+- Header chỉ khai báo giao diện cần thiết, có include guard hoặc `#pragma once`. Tầng thấp không include menu. Dùng khai báo trước hoặc hàm giao tiếp qua header để tránh vòng phụ thuộc giữa các service; không include `.cpp`.
+- `QuanLyPhim` xử lý MC1/MC2, lấy thông tin ghế thông qua giao diện tra cứu của Tú. Khi chuyển sang mua vé, `QuanLyDatVe` kiểm tra lại điều kiện mở bán và ghế; lấy hạng trước giao dịch từ `QuanLyKhachHang`. Các hàm tra cứu không tạo giao dịch.
+- R2 là nơi duy nhất điều phối ghi giao dịch: kiểm tra toàn bộ, chuẩn bị đơn/vé/điểm, xác nhận thanh toán giả lập rồi cập nhật các kho và chỉ mục liên quan; lỗi thì giữ/khôi phục toàn bộ trạng thái trước mua. Không ghi dữ liệu từ menu.
+- R1 đọc đơn/vé do Tú quản lý, kiểm tra quyền tài khoản; R3 tính từ vé thành công hoặc chỉ mục dẫn xuất đồng bộ. Không sao chép thành một nguồn đơn/vé độc lập. Khi dùng lưu/nạp, lưu nhất quán toàn bộ giao dịch theo cơ chế chung; không ghi từng file rời rồi mặc định là nguyên tử.
+- Ví dụ MC1: `MenuPhim.cpp` nhận SC001 → `QuanLyPhim.cpp` → `KhoSuatChieu.cpp` (dùng chỉ mục/giải thuật đã chọn) → trả thông tin `SuatChieu` và số ghế trống → menu hiển thị, chỉ chuyển R2 sau xác nhận.
 
 ## 9. Thiết kế menu chính Console
 
@@ -640,9 +771,20 @@ Mẫu bảng ghi kết quả:
 
 Tên và yêu cầu chính thức của D3–D5 phải đối chiếu rubric giảng viên. Mỗi thành viên cần giải thích được cấu trúc dữ liệu, đầu vào/đầu ra, giả mã, độ phức tạp, ca biên và kết quả module mình.
 
+### 12.1. Quy trình quản lý code trên GitHub
+
+1. Hà tạo cấu trúc ban đầu, README, `.gitignore`, thống nhất model và header giao tiếp với Tú, Toàn; commit lên nhánh `main` sau khi kiểm tra.
+2. Mỗi thành viên tạo nhánh riêng (ví dụ `ha-mc1-mc2`, `tu-r2`, `toan-r1-r3`) từ phiên bản chung mới nhất; làm đúng các đường dẫn được phân công ở mục 7.3–7.4.
+3. Commit theo nhóm chức năng nhỏ, ghi rõ nội dung thay đổi. Có thể tạo/chỉnh file trực tiếp trên GitHub nhưng vẫn cần tải về và biên dịch, chạy test trước khi hợp nhất.
+4. Mở pull request vào `main`, mô tả file đã sửa, ca thử và các thay đổi giao diện hàm. Người sở hữu file chung tham gia xem xét; không tự ý sửa hoặc ghi đè phần người khác.
+5. Hà điều phối merge sau khi cả nhóm kiểm tra build và demo tích hợp. Đồng bộ nhánh với bản mới nhất trước khi tiếp tục; xử lý xung đột cùng người phụ trách file.
+6. Không commit executable, thư mục build, dữ liệu chạy tạm hoặc thông tin thật; giữ dữ liệu mẫu chuẩn và tài liệu hướng dẫn trong repository.
+
 ## 13. Checklist chung trước khi nộp
 
 - [ ] Thống nhất tên tiếng Việt không dấu và chữ ký hàm trong header.
+- [ ] Cây thư mục thực tế đúng mục 7; mỗi kiểu dữ liệu có một định nghĩa, mỗi kho có một nguồn bản ghi, giao diện tách khỏi nghiệp vụ.
+- [ ] Các đường dẫn, quyền phụ trách, hướng dẫn build và ca kiểm thử được cập nhật trên GitHub.
 - [ ] Nạp đúng một bộ dữ liệu mẫu, kiểm tra mã và các liên kết.
 - [ ] Chương trình C++ Console biên dịch và chạy được trên máy cả ba thành viên.
 - [ ] MC1, MC2, R1, R2, R3 đạt kết quả mong đợi.
