@@ -1,46 +1,44 @@
-# CINEMAHUB – NHÓM 08
+# CinemaHub · Nhóm 08 | Phân công nhiệm vụ D1–D4
 
-**TÀI LIỆU PHÂN CÔNG NHIỆM VỤ VÀ QUY ƯỚC LẬP TRÌNH**
+**DASA230179 · Cấu trúc dữ liệu và giải thuật · C++17 Console**
 
-- Môn học: Cấu trúc dữ liệu và giải thuật (DASA230179)
-- Đề tài: Hệ thống đặt mua vé xem phim trực tuyến (CinemaHub)
-- Phiên bản triển khai: C++ Console
-- Căn cứ: Báo cáo `CinemaHub_Nhom08_D2_MoRong_ChiTiet.docx`, đặc biệt mục 6, 7, 8 và 10; các thống nhất phân công và đặt tên của nhóm.
+Căn cứ theo yêu cầu học phần, mục 6, 7, 9, 10, 13 và hồ sơ `CinemaHub_Nhom08_DSA_D1_D4.md`. Bảng sau phân công theo phương án D3 hiện tại. Mỗi thành viên tự kiểm chứng và viết phần biện minh của mình trước khi chốt thiết kế.
 
-> Tài liệu này là kế hoạch thực hiện, không phải báo cáo xác nhận các chức năng đã hoàn thành. Các cấu trúc dữ liệu, tên hàm và tỷ lệ đóng góp là đề xuất để nhóm thống nhất. Ưu tiên yêu cầu chính thức của giảng viên nếu có khác biệt.
+> Hồ sơ hiện ghi ba thành viên. Đề quy định 4–5 người. Hà phụ trách xác nhận với giảng viên và lưu phản hồi. Nếu bổ sung người, nhóm phải giao cả một phần kỹ thuật và một yêu cầu để người đó tự phân tích.
 
-## 1. Phạm vi và mục tiêu
+## 1. Bảng phân công chính
 
-| Nội dung | Thống nhất |
-|---|---|
-| Ngôn ngữ | C++ (đề xuất C++17 nếu môi trường học cho phép) |
-| Giao diện | Menu Console, nhập từ bàn phím, xuất kết quả dạng bảng |
-| Dữ liệu | Sử dụng đúng dữ liệu mẫu đã xây dựng trong D2, không lấy lịch thực tế từ Internet |
-| Lưu trữ | Khởi tạo một bộ dữ liệu chung; bổ sung đọc/ghi TXT hoặc CSV để lưu giao dịch |
-| Thanh toán | Giả lập thành công/thất bại, không dùng thanh toán thật |
-| Trọng tâm | MC1, MC2, R1, R2, R3; giải thuật, phân tích độ phức tạp, kiểm thử |
-| Website | Chưa làm ở giai đoạn này; chỉ là phần mở rộng lấy điểm cộng sau khi Console ổn định |
-| Ngoài phạm vi hiện tại | API, SQL, MySQL, framework web, giao dịch đồng thời |
+### 1.1. Trách nhiệm theo giai đoạn
 
-### 1.1. Phân công tổng thể
+| Giai đoạn | Nguyễn Ngọc Hà · TV1 | Hà Minh Tú · TV2 | Nguyễn Khánh Toàn · TV3 |
+|---|---|---|---|
+| D1 · Cá nhân | Tự viết cách hiểu toàn đề, ví dụ hai suất cùng giờ | Tự viết cách hiểu toàn đề, ví dụ một đơn có ghế không hợp lệ | Tự viết cách hiểu toàn đề, ví dụ đơn thuộc người khác |
+| D2 · Phân tích | Tổng hợp tài liệu, đặc tả MC1 và MC2, phim và lịch, mẫu truy cập | Đặc tả R2, phòng, ghế, đơn, vé, quy tắc giao dịch | Đặc tả R1 và R3, quyền xem, hạng, điểm, doanh thu và đồng hạng |
+| D3 · Biện minh | MC1, MC2 và đồng bộ hai chỉ mục. Tổng hợp sơ đồ ba tầng | R2 và chi phí cập nhật đơn. Thiết kế lưu và khôi phục | R1, R3 và chi phí tổng hợp, xếp hạng. Phân tích trường hợp K gần số phim |
+| D4 · Cài đặt | Kho phim và suất, tìm kiếm, quản trị lịch, menu chính và ghép chương trình | Kho phòng, ghế, đơn, vé, thanh toán giả lập, điều phối ghi dữ liệu | Kho khách, đăng nhập, ưu đãi, điểm, lịch sử, thống kê |
+| D4 · Kiểm tra và bàn giao | Kiểm thử MC1/MC2, đối chứng và công cụ đo. Ghép bộ chạy từ bản tải sạch | Kiểm thử R2, lỗi ghi và nạp lại. Xác nhận giao dịch thất bại không thay đổi dữ liệu | Kiểm thử R1/R3, điểm, quyền xem và xếp hạng. Đối chiếu số liệu với Tú |
 
-| Thành viên | Họ tên | Yêu cầu trọng tâm |                                               Phạm vi chức năng |
-|---|---|---|----------------------------------------------------------------:|
-| TV1 | Nguyễn Ngọc Hà | MC1, MC2 | M01–M03; phim/lịch thuộc M07; menu chính, benchmark và tích hợp |
-| TV2 | Hà Minh Tú | R2 |                   M04; phòng/ghế thuộc M07; đặt vé và giao dịch |
-| TV3 | Nguyễn Khánh Toàn | R1, R3 |                     M05–M06, M08; khách hàng, lịch sử, thống kê |
+D1 tối đa một trang mỗi người, thực hiện độc lập trước buổi thảo luận thiết kế đầu tiên. Ví dụ ở hàng D1 chỉ gợi ý tình huống. Với từng yêu cầu ở D3, người phụ trách phải tự trình bày Q1–Q4, so sánh bảy tiêu chí, nêu phương án bị loại, đánh đổi và điều kiện cần đổi lựa chọn. Mỗi người ghi tên ở phần của mình, có commit và ca thử tương ứng.
 
-Tỷ lệ trên là mục tiêu phân bổ, chưa phải đánh giá đóng góp cuối cùng; cần tính cả công sức xây dựng D2 đã thực hiện. Mỗi người tự lập trình, kiểm thử, phân tích DSA và viết báo cáo phần mình. Không giao toàn bộ code hoặc toàn bộ báo cáo cho một người.
+### 1.2. Năm yêu cầu và tiêu chí bàn giao
 
-### 1.2. Năm yêu cầu trọng tâm
-
-| Mã | Nội dung | Đầu vào | Đầu ra | Phụ trách |
+| Mã | Chủ trì | Thành phần cần viết | Phối hợp | Kết quả kiểm tra trên bộ gốc |
 |---|---|---|---|---|
-| MC1 | Tra cứu chính xác suất chiếu | Mã suất | Đúng một suất hoặc báo không tồn tại; trạng thái và số ghế trống | Hà |
-| MC2 | Tìm lịch theo ngày và khoảng giờ | Ngày, giờ từ/đến, mã phim tùy chọn | Danh sách suất theo giờ tăng, cùng giờ theo mã tăng | Hà |
-| R1 | Lịch sử mua vé | Khách đang đăng nhập, mã đơn tùy chọn | Các đơn của đúng khách, mới nhất trước; chi tiết vé | Toàn |
-| R2 | Kiểm soát ghế và đặt vé | Mã khách, mã suất, danh sách ghế, kết quả thanh toán | Một đơn và các vé hoặc lỗi; cập nhật nhất quán | Tú |
-| R3 | Top K phim bán chạy | Số nguyên K; dữ liệu vé thành công | Top K phim theo số vé giảm, cùng số vé theo mã tăng | Toàn |
+| MC1 | Hà | Tự viết bảng băm theo mã suất, xử lý đụng độ, đối chứng tuần tự | Tú cung cấp số ghế trống | SC001 trả P001, R02, 18:00, 75.000 đ, 13 ghế trống. Không tạo đơn |
+| MC2 | Hà | Sắp vị trí theo ngày, giờ, mã. Tìm nhị phân biên trái rồi lọc đến trước biên cuối | Tú cung cấp trạng thái ghế | 05/12, [18:00,22:00) trả 7 suất, giữ cả ba suất 18:00 và loại SC007 |
+| R1 | Toàn | Lọc đơn theo phiên, sắp mới nhất trước, kiểm tra chủ đơn khi mở chi tiết | Tú cung cấp đơn và vé | KH001 xem DH000005 trước DH000001, không mở được DH000002 |
+| R2 | Tú | Quản lý trạng thái ghế theo suất, kiểm tra toàn đơn và điều phối ghi | Hà xác nhận suất, Toàn cung cấp hạng và hàm tính điểm | Mua A3/A4 ở SC001 tạo 1 đơn và 2 vé, còn 11 ghế trống. Từ chối A2/A3 trên bộ gốc |
+| R3 | Toàn | Tổng hợp vé thành công theo phim, tự viết heap giới hạn K và đối chứng bằng sắp toàn bộ | Tú cung cấp vé, Hà cung cấp quan hệ suất–phim | Sau R2-01, P001 có 6 vé, toàn rạp có 16 vé và doanh thu 1.197.250 đ |
+
+### 1.3. Công việc chung có người chịu trách nhiệm cuối
+
+| Đầu việc | Chủ trì | Bàn giao và xác nhận |
+|---|---|---|
+| Xung đột R2–R3 | Tú phụ trách phần ghi, Toàn phụ trách báo cáo | Tú ghi đơn và vé một lần. Toàn tính lại từ vé thành công khi xem. Hai người cùng đối chiếu sau mua thành công và thất bại, đánh giá lại khi báo cáo được xem liên tục. |
+| Hai cấu trúc tự viết theo mục 6.2 | Hà và Toàn, mỗi người một cấu trúc | Hà kiểm tra mã trùng, mã thiếu, nhiều mã cùng ngăn. Toàn kiểm tra sàng lên/xuống, hòa vé, K=1 và K lớn. Nếu loại heap vì danh mục nhỏ, nhóm phải đánh giá lại tiêu chí hai cấu trúc trọng tâm. |
+| Nạp và lưu CSV | Tú | Hà và Toàn viết phần đọc/ghi dữ liệu mình quản lý. Tú phối hợp lưu cùng phiên bản. Hà gọi nạp khi khởi động, lưu khi thoát. Kiểm tra nghiệp vụ nằm trong core. |
+| Tích hợp | Hà | Tú và Toàn bàn giao hàm công khai, ca thử và hướng dẫn chạy. Hà ghép MC2 → MC1 → R2 → R1/R3, kiểm tra sau khi mở lại. |
+| Git và biên bản | Hà tổng hợp | Mỗi người commit bằng tài khoản riêng, ghi kết quả chạy và cập nhật biên bản theo buổi. Không suy ra tỷ lệ đóng góp từ số commit. |
 
 ## 2. Dữ liệu mẫu thống nhất
 
@@ -211,18 +209,11 @@ Mỗi kiểu đặt tại header model tương ứng theo mục 7.1; `KieuDuLieu
 | 23 | `doThoiGianTimKiem()` | Đo và so sánh hiệu năng MC1, MC2 |
 | 24 | `menuQuanLyPhim()` | Menu module phim và lịch |
 
-### 4.2. DSA cần nghiên cứu và kiểm chứng
+### 4.2. Thiết kế MC1 và MC2 của Hà
 
-| Phương án | Ứng dụng | Độ phức tạp tham khảo |
-|---|---|---|
-| Vector + tìm tuần tự | Đối chứng MC1 | O(n) |
-| Hash Table | MC1 theo mã | Trung bình O(1), xấu nhất O(n) |
-| Duyệt, lọc, sắp xếp | Đối chứng MC2 | O(n + k log k) |
-| Vector sắp xếp + Binary Search | MC2 theo khoảng | O(log n + k) khi không lọc bổ sung; cập nhật có thể O(n) |
-| BST/AVL | MC2 theo khóa (thời điểm, mã suất) | AVL O(log n + k) cho truy vấn khoảng không lọc bổ sung |
-| Hai chỉ mục | Hash theo mã + chỉ mục thời gian | Đánh đổi thời gian cập nhật, bộ nhớ, đồng bộ |
-
-n là số suất; k là số bản ghi trong khoảng trước khi lọc điều kiện bổ sung. Nếu lọc phim/trạng thái sau khi truy xuất khoảng thì phải tính chi phí duyệt các ứng viên, không chỉ số kết quả cuối. Không bắt buộc dùng tất cả phương án. MC1 và MC2 dùng cùng nguồn bản ghi; khi thêm/sửa/hủy phải đồng bộ chỉ mục.
+- MC1 dùng bảng băm nối chuỗi tự viết. Tra cứu kỳ vọng O(1) khi kiểm soát tải, xấu nhất O(n). So với tìm tuần tự O(n).
+- MC2 dùng mảng vị trí đã sắp và tìm biên trái. Dựng O(n log n), truy vấn O(log n + r) với r là số suất trong khoảng trước lọc. Đối chứng bằng duyệt, lọc rồi sắp kết quả.
+- Dùng chung một nguồn. Dựng lại cả hai chỉ mục trên bản tạm khi sửa theo lô. Suất hủy vẫn tra được bằng mã nhưng phải biến mất khỏi lịch bán. Chỉ cân nhắc cây cân bằng nếu lịch thay đổi thường xuyên.
 
 ### 4.3. Menu và sản phẩm bàn giao
 
@@ -285,17 +276,9 @@ Các chức năng thêm/sửa/hủy đặt trong menu quản trị. Khi chọn s
 
 Chức năng hỗ trợ quản trị phòng/ghế: xem và cập nhật cấu hình hợp lệ, không thay đổi ghế đã bán hoặc phá vỡ dữ liệu vé. Có thể bổ sung `menuQuanLyPhong()` nếu cần.
 
-### 5.2. DSA cần nghiên cứu
+### 5.2. Thiết kế R2 của Tú
 
-| Cấu trúc / giải thuật | Ứng dụng |
-|---|---|
-| Mảng 2 chiều | Sơ đồ phòng và trạng thái ghế |
-| Vector | Danh sách ghế được chọn, đơn và vé |
-| Hash Set | Kiểm tra trùng ghế, trung bình O(s) cho s ghế được chọn |
-| Hash Table | Tra cứu trạng thái theo mã suất |
-| Kiểm tra trước khi ghi | Xác thực mọi ghế rồi mới cập nhật toàn bộ giao dịch |
-
-Nếu nhóm chưa học Hash Set, có thể đối chứng bằng duyệt từng cặp O(s²) hoặc dùng mảng đánh dấu theo chỉ số ghế. Khi có ánh xạ phòng/ghế trực tiếp, kiểm tra một ghế có thể O(1); hiển thị sơ đồ mất O(h × c).
+Tổ chức trạng thái ghế theo từng suất, xác định ô theo hàng và cột sau khi kiểm tra phạm vi. Đọc một ô O(1) sau khi tìm suất. Đánh dấu tạm để phát hiện trùng trong O(m) với m ghế đã chọn khi vùng đánh dấu có sẵn. Tạo mới vùng đánh dấu tốn O(số ô). Chỉ ghi một lần sau khi kiểm tra tất cả ghế, hạng, giá và kết quả thanh toán. Không cộng điểm lần thứ hai ở menu.
 
 ### 5.3. Menu và mẫu sơ đồ
 
@@ -366,18 +349,11 @@ Ghe trong: 13 | Da ban: 4
 
 Đăng nhập chỉ là mô phỏng bằng tài khoản mẫu; không nhập hoặc lưu mật khẩu thật. Hạng thành viên và ưu đãi do Toàn quản lý; Tú sử dụng kết quả để tính tiền. Dữ liệu đơn/vé do Tú sở hữu, Toàn chỉ truy xuất hoặc xây dựng chỉ mục dẫn xuất.
 
-### 6.2. DSA cần nghiên cứu
+### 6.2. Thiết kế R1 và R3 của Toàn
 
-| Cấu trúc / giải thuật | Ứng dụng | Độ phức tạp tham khảo |
-|---|---|---|
-| Hash Table | Tra cứu khách theo mã/email | Trung bình O(1) |
-| Vector / Linked List | Lưu nhóm đơn theo khách | O(h) để xuất h đơn |
-| Hash Map | Mã khách → danh sách đơn | Trung bình O(1) để tra nhóm, cộng chi phí xuất |
-| Hash Map | Mã phim → tổng vé | Trung bình O(1) cập nhật mỗi vé |
-| Sorting | Đối chứng Top K | O(m log m) |
-| Min Heap / Priority Queue | Top K từ m phim có vé | O(m log K) với 2 ≤ K ≤ m, cộng bước sắp xếp đầu ra nếu cần |
-
-K=1 có thể duyệt O(m); K vượt m thì trả toàn bộ phim có vé. R1 cần tính thêm chi phí sắp xếp nếu danh sách chưa có thứ tự. R3 phải duy trì đúng tổng vé khi giao dịch thành công hoặc tái tính từ vé; không cộng lại khi chỉ xem thống kê.
+- R1 lọc n đơn theo khách đang đăng nhập, sắp h đơn của khách theo thời điểm giảm và mã tăng khi trùng giờ. Chi phí O(n + h log h). Không tính lại giá lịch sử.
+- R3 tổng hợp từ vé khi yêu cầu báo cáo. Với F phim có vé và k = min(K,F), giữ tối đa k phim trong heap tự viết. Đỉnh là phim kém nhất trong nhóm được chọn, tức ít vé nhất hoặc mã lớn nhất nếu bằng vé. Sắp kết quả trước khi trả. Chi phí chọn và xuất O(F log(k+1) + k log(k+1)), cộng riêng chi phí tổng hợp.
+- So sánh với sắp toàn bộ trên danh mục nhỏ. Không dùng priority_queue thay phần tự viết. Kiểm tra quyền, hạng, làm tròn và kết quả khi K không hợp lệ.
 
 ### 6.3. Menu Console
 
@@ -418,7 +394,7 @@ K=1 có thể duyệt O(m); K vượt m thì trả toàn bộ phim có vé. R1 c
 
 ### 7.1. Cây thư mục thống nhất
 
-Tổ chức mã nguồn theo tầng như D2 mục 10.4–10.7. Toàn bộ chức năng chính chạy bằng C++ Console; không bổ sung công nghệ web vào giai đoạn hiện tại.
+Tổ chức mã nguồn theo D3 mục 3F và D4. Toàn bộ chức năng chính chạy bằng C++ Console; không bổ sung công nghệ web vào giai đoạn hiện tại.
 
 ```text
 CinemaHub/
@@ -436,16 +412,13 @@ CinemaHub/
 │   │   │   ├── KhachHang.h            # Toàn: cả HangThanhVien
 │   │   │   └── ThongKePhim.h          # Toàn: struct ThongKe
 │   │   ├── structures/               # Cấu trúc dữ liệu dùng cho DSA
-│   │   │   ├── BangBam.h              # Hà chủ trì (nếu tự hiện thực)
-│   │   │   ├── CayAVL.h               # Hà (nếu chọn AVL)
+│   │   │   ├── BangBam.h              # Hà chủ trì — tự viết bảng băm
 │   │   │   ├── MaTranGhe.h            # Tú
-│   │   │   ├── TapMaGhe.h             # Tú (nếu cần cấu trúc kiểm tra trùng)
-│   │   │   ├── DanhSachLienKet.h      # Toàn (nếu lựa chọn)
-│   │   │   └── Heap.h                 # Toàn (nếu tự hiện thực Heap)
+│   │   │   └── Heap.h                 # Toàn — tự viết heap giới hạn K
 │   │   ├── algorithms/
 │   │   │   ├── Search/
 │   │   │   │   ├── TimKiemTuanTu.h    # Hà: đối chứng MC1/MC2
-│   │   │   │   └── TimKiemNhiPhan.h   # Hà (nếu chọn chỉ mục vector)
+│   │   │   │   └── TimKiemNhiPhan.h   # Hà
 │   │   │   ├── Sort/
 │   │   │   │   ├── SapXepLichChieu.h  # Hà
 │   │   │   │   └── SapXepLichSu.h     # Toàn
@@ -476,7 +449,7 @@ CinemaHub/
 │       ├── MenuDatVe.h/.cpp           # Tú: cả quản trị phòng/ghế, hóa đơn
 │       ├── MenuKhachHang.h/.cpp       # Toàn: tài khoản, lịch sử
 │       └── MenuThongKe.h/.cpp         # Toàn
-├── data/                             # Nếu chọn lưu/nạp CSV; không là nguồn thứ hai
+├── data/                             # CSV dùng chung, bắt buộc nạp và lưu
 │   ├── phim.csv
 │   ├── suat_chieu.csv
 │   ├── phong_chieu.csv
@@ -492,13 +465,13 @@ CinemaHub/
 │   ├── KiemChung.h                   # Hà
 │   └── KiemChung.cpp                 # Hà: sinh dữ liệu, đo MC1/MC2
 ├── docs/
-│   ├── CinemaHub_Nhom08_D2.md
-│   └── PHAN_CONG_NHIEM_VU.md
+│   ├── CinemaHub_Nhom08_DSA_D1_D4.md
+│   └── CinemaHub_PhanCong_D1_D4.md
 ├── .gitignore                        # Bỏ qua file build và dữ liệu chạy tạm
 └── README.md                         # Hướng dẫn build, chạy, phân công
 ```
 
-**Cách đọc cây:** `TenFile.h/.cpp` biểu thị hai file riêng `TenFile.h` và `TenFile.cpp`, không phải tên một file. Các file thuật toán/cấu trúc dữ liệu dạng header có thể bổ sung `.cpp` cùng tên nếu không dùng template/header-only. Đây là cấu trúc dự kiến triển khai, không phải danh sách file đã tồn tại. Chỉ tạo các file DSA thực sự sử dụng theo lựa chọn ở D3; không bắt buộc tự viết tất cả cấu trúc hoặc triển khai đồng thời AVL và vector sắp xếp. `data/` và `LuuTru.*` triển khai sau khi bản trong bộ nhớ chạy đúng. `api/`, `index.php`, `third_party/` chưa thuộc phạm vi Console.
+**Cách đọc cây:** `TenFile.h/.cpp` biểu thị hai file riêng `TenFile.h` và `TenFile.cpp`, không phải tên một file. Các file thuật toán/cấu trúc dữ liệu dạng header có thể bổ sung `.cpp` cùng tên nếu không dùng template/header-only. Đây là cấu trúc dự kiến triển khai, không phải danh sách file đã tồn tại. Các file trong cây thể hiện trách nhiệm dự kiến. Nhóm cần nạp và lưu CSV ngay trong phạm vi D4.
 
 ### 7.2. Chức năng từng thư mục
 
@@ -506,13 +479,13 @@ CinemaHub/
 |---|---|---|
 | `src/` | Mã nguồn chương trình chính | Một `main.cpp` điều phối khởi tạo và menu, không chứa toàn bộ nghiệp vụ. |
 | `src/dsa_core/models/` | Kiểu bản ghi và enum | Mỗi kiểu khai báo đúng một lần; `KieuDuLieu.h` chỉ include các header model cần dùng, không khai báo trùng. |
-| `src/dsa_core/structures/` | Cấu trúc tổ chức dữ liệu | Bảng băm, AVL, ma trận ghế, heap... theo phương án được chọn; không chứa menu hay thao tác ghi CSV. |
+| `src/dsa_core/structures/` | Cấu trúc tổ chức dữ liệu | Bảng băm, ma trận ghế và heap giới hạn K; không chứa menu hay thao tác ghi CSV. |
 | `src/dsa_core/algorithms/` | Tìm kiếm, sắp xếp, Top K | Hàm giải thuật nhận dữ liệu/khóa, trả kết quả; không tự sửa nghiệp vụ hay in Console. |
 | `src/dsa_core/repositories/` | Quản lý bản ghi và chỉ mục trong bộ nhớ | Một kho cho mỗi loại dữ liệu; chịu trách nhiệm truy xuất và cập nhật chỉ mục. Không phải cơ sở dữ liệu SQL. |
 | `src/dsa_core/services/` | Kiểm tra và xử lý MC1, MC2, R1–R3 | Phối hợp các kho và giải thuật; nhận tham số, trả kết quả/lỗi; không trực tiếp `cin`/`cout`. |
 | `src/persistence/` | Khởi tạo, đọc/ghi dữ liệu | Nạp đúng một nguồn; kiểm tra toàn vẹn trước khi công bố dữ liệu; không thực hiện nghiệp vụ đặt vé. |
 | `src/presentation/` | Menu, nhập, hiển thị kết quả | Gọi service; không tự sửa bản ghi, ghế, điểm hoặc doanh thu. |
-| `data/` | Dữ liệu mẫu/lưu trữ CSV nếu sử dụng | Dữ liệu chạy thử tách khỏi dữ liệu chuẩn; không nạp chồng dữ liệu mẫu lên dữ liệu đã lưu. |
+| `data/` | Dữ liệu mẫu/lưu trữ CSV dùng chung | Dữ liệu chạy thử tách khỏi dữ liệu chuẩn; không nạp chồng dữ liệu mẫu lên dữ liệu đã lưu. |
 | `tests/` | Kiểm thử chức năng và tích hợp | Dùng dữ liệu kiểm thử riêng; không sửa dữ liệu demo. |
 | `benchmarks/` | Sinh tập lớn và đo hiệu năng | 10.000/100.000 suất riêng; không tính thời gian nhập/xuất Console vào truy vấn. |
 | `docs/`, `README.md` | Tài liệu và hướng dẫn | Cập nhật cùng mã nguồn; ghi rõ cách build và các phương án DSA thực tế. |
@@ -522,7 +495,7 @@ CinemaHub/
 | Khu vực | Nguyễn Ngọc Hà (TV1) | Hà Minh Tú (TV2) | Nguyễn Khánh Toàn (TV3) |
 |---|---|---|---|
 | `models/` | `Phim.h`, `SuatChieu.h`; tổng hợp `KieuDuLieu.h` | `PhongChieu.h`, `Ghe.h`, `DonHang.h`, `Ve.h` | `KhachHang.h`, `ThongKePhim.h` |
-| `structures/` | `BangBam.h`, `CayAVL.h` nếu chọn; chia sẻ cấu trúc chung | `MaTranGhe.h`, `TapMaGhe.h` nếu cần | `DanhSachLienKet.h`, `Heap.h` nếu chọn |
+| `structures/` | `BangBam.h` | `MaTranGhe.h` | `Heap.h` |
 | `algorithms/` | `Search/`, `Sort/SapXepLichChieu.h` | Dùng lại giải thuật chung; kiểm tra ghế ở R2 | `Sort/SapXepLichSu.h`, `TopK/` |
 | `repositories/` | `KhoPhim.*`, `KhoSuatChieu.*` | `KhoPhongChieu.*`, `KhoGheTheoSuat.*`, `KhoDonHang.*`, `KhoVe.*` | `KhoKhachHang.*`; chỉ mục lịch sử/thống kê dẫn xuất từ đơn/vé |
 | `services/` | `QuanLyPhim.*` (MC1/MC2) | `QuanLyDatVe.*` (R2) | `QuanLyKhachHang.*` (R1), `ThongKe.*` (R3) |
@@ -530,7 +503,7 @@ CinemaHub/
 | `presentation/` | `MenuChinh.*`, `MenuPhim.*` | `MenuDatVe.*` | `MenuKhachHang.*`, `MenuThongKe.*` |
 | `main.cpp`, `benchmarks/` | Chủ trì tích hợp và benchmark | Phối hợp kết nối | Phối hợp kết nối |
 | `tests/` | `KiemThuMC.cpp` | `KiemThuR2.cpp` | `KiemThuR1R3.cpp` |
-| `data/` (nếu dùng) | `phim.csv`, `suat_chieu.csv` | `phong_chieu.csv`, `ghe.csv`, `don_hang.csv`, `ve.csv` | `khach_hang.csv` |
+| `data/` | `phim.csv`, `suat_chieu.csv` | `phong_chieu.csv`, `ghe.csv`, `don_hang.csv`, `ve.csv` | `khach_hang.csv` |
 | `docs/`, `README.md`, `.gitignore` | Hà điều phối | Bổ sung phần R2 | Bổ sung phần R1/R3 |
 
 `.*` là cặp header/source nếu có. Phân công trên xác định người chủ trì file, không cấm thành viên khác sử dụng hàm công khai. Thay đổi header dùng chung, cấu trúc chỉ mục hoặc định dạng lưu trữ cần cả nhóm thống nhất trước; không sao chép các kho dữ liệu để mỗi người có một bản riêng.
@@ -559,7 +532,7 @@ Các kho cung cấp hàm truy xuất/cập nhật nội bộ theo hợp đồng 
 
 ### 7.5. Quy tắc tổ chức và biên dịch
 
-- Tạo đúng đường dẫn, phân biệt chữ hoa/thường; tên thư mục theo cây, tên file PascalCase không dấu (trừ `main.cpp`, `README.md`, tên tài liệu và CSV). Header dùng include guard hoặc `#pragma once`.
+- Tạo đúng đường dẫn, phân biệt chữ hoa/thường; tên thư mục theo cây, tên file PascalCase không dấu (trừ `main.cpp`, `README.md`, tên tài liệu và CSV). Header dùng include guard bằng `#ifndef`, `#define`, `#endif`.
 - Header khai báo, source định nghĩa; template có thể định nghĩa trong header. Không include `.cpp`. Dùng đường dẫn include thống nhất tính từ `src/` khi đã cấu hình include path.
 - Build tất cả source cần thiết trong `src/` thành một chương trình Console. Không build chung các test/benchmark có `main()` riêng. Nếu benchmark được gọi từ menu quản trị, build `KiemChung.cpp` cùng ứng dụng nhưng không định nghĩa `main()` thứ hai. Ghi danh sách source và lệnh build thực tế trong README; chưa có mã nguồn nên chưa thể xác nhận lệnh biên dịch.
 - Không tạo file rỗng chỉ để đủ cây: ưu tiên model, kho, service, menu và dữ liệu mẫu, rồi bổ sung giải thuật/chỉ mục đã chọn, kiểm thử, lưu/nạp.
@@ -631,11 +604,11 @@ src/main.cpp
           └── models/ (kiểu dữ liệu)
       repositories/ → structures/ + models/
       algorithms/   → structures/ + models/ khi cần
-      persistence/  → repositories/ + models/; đọc/ghi data/ nếu có
+      persistence/  → repositories/ + models/; đọc/ghi data/
 ```
 
 - `main.cpp` tạo mỗi kho một lần, truyền tham chiếu cho service, rồi truyền service cho menu. Không tạo kho mới khi đổi menu; đồng hồ mô phỏng cũng dùng chung.
-- Header chỉ khai báo giao diện cần thiết, có include guard hoặc `#pragma once`. Tầng thấp không include menu. Dùng khai báo trước hoặc hàm giao tiếp qua header để tránh vòng phụ thuộc giữa các service; không include `.cpp`.
+- Header chỉ khai báo giao diện cần thiết, có include guard bằng `#ifndef`, `#define`, `#endif`. Tầng thấp không include menu. Dùng khai báo trước hoặc hàm giao tiếp qua header để tránh vòng phụ thuộc giữa các service; không include `.cpp`.
 - `QuanLyPhim` xử lý MC1/MC2, lấy thông tin ghế thông qua giao diện tra cứu của Tú. Khi chuyển sang mua vé, `QuanLyDatVe` kiểm tra lại điều kiện mở bán và ghế; lấy hạng trước giao dịch từ `QuanLyKhachHang`. Các hàm tra cứu không tạo giao dịch.
 - R2 là nơi duy nhất điều phối ghi giao dịch: kiểm tra toàn bộ, chuẩn bị đơn/vé/điểm, xác nhận thanh toán giả lập rồi cập nhật các kho và chỉ mục liên quan; lỗi thì giữ/khôi phục toàn bộ trạng thái trước mua. Không ghi dữ liệu từ menu.
 - R1 đọc đơn/vé do Tú quản lý, kiểm tra quyền tài khoản; R3 tính từ vé thành công hoặc chỉ mục dẫn xuất đồng bộ. Không sao chép thành một nguồn đơn/vé độc lập. Khi dùng lưu/nạp, lưu nhất quán toàn bộ giao dịch theo cơ chế chung; không ghi từng file rời rồi mặc định là nguyên tử.
@@ -666,7 +639,7 @@ Mục 7 phải đi qua bước tra cứu/xác nhận suất nếu chưa chọn s
 
 ## 10. Kiểm thử và tiêu chí nghiệm thu
 
-Mỗi ca bắt đầu từ dữ liệu mẫu chuẩn (trừ ca kiểm tra liên tiếp có ghi rõ). Dùng các kết quả ở mục 7.7 của D2 mở rộng thay cho ví dụ rời ở mục 4. Đây là kết quả mong đợi, chưa phải kết quả chạy code thực tế.
+Mỗi ca bắt đầu từ dữ liệu mẫu chuẩn (trừ ca kiểm tra liên tiếp có ghi rõ). Dùng các kết quả ở mục 7.7 của D2 thay cho ví dụ rời ở mục 4. Đây là kết quả mong đợi, chưa phải kết quả chạy code thực tế.
 
 | Mã | Thao tác | Kết quả mong đợi | Phụ trách |
 |---|---|---|---|
@@ -744,34 +717,20 @@ Mẫu bảng ghi kết quả:
 | 10.000 | MC2 | Chỉ mục thời gian | | | |
 | 100.000 | MC2 | Duyệt, lọc, sắp xếp / chỉ mục | | | |
 
-## 11. Tiến độ đề xuất (7 ngày)
+## 11. Mốc bàn giao theo ngày học
 
-| Ngày | Nguyễn Ngọc Hà | Hà Minh Tú | Nguyễn Khánh Toàn |
+| Ngày | Hà | Tú | Toàn |
 |---|---|---|---|
-| 1 | Chốt struct phim, suất, menu | Chốt struct phòng, ghế, đơn, vé | Chốt struct khách, hạng, thống kê |
-| 2 | Nạp 22 phim, 189 suất | Nạp 6 phòng, 8 đơn, 14 vé | Nạp 6 khách, đối soát điểm |
-| 3 | MC1, tìm kiếm phim | Sơ đồ và chọn ghế | Đăng nhập, ưu đãi, tích điểm |
-| 4 | MC2, quản lý lịch | Kiểm tra ghế, tính tiền | R1, chi tiết đơn |
-| 5 | Quản trị, sinh dữ liệu/benchmark | Thanh toán, tạo đơn/vé | R3, doanh thu |
-| 6 | Ghép menu, chạy tích hợp | Kết nối luồng mua, lưu/nạp | Kết nối lịch sử, thống kê |
-| 7 | Benchmark, báo cáo | Kiểm thử R2, báo cáo | Kiểm thử R1/R3, tổng hợp slide |
+| 5 | Xác nhận nhóm và lĩnh vực | Xác nhận phạm vi mua vé | Xác nhận phạm vi tài khoản và báo cáo |
+| 7 | Nộp D1 riêng và ghép D2 | Nộp D1 riêng và chuyển đặc tả R2 | Nộp D1 riêng và chuyển R1/R3 |
+| 7–12 | Biện minh MC1/MC2 | Biện minh R2 | Biện minh R1/R3 |
+| 10 | MC1/MC2 chạy được trên dữ liệu đã nạp | Có khung đọc/ghi chung và giao diện tra ghế | Nạp khách và thống nhất hàm ưu đãi |
+| 13 | Ghép năm yêu cầu, xác nhận quy mô đo với giảng viên | Kiểm tra giao dịch và lưu lại | Kiểm tra thứ hạng, điểm và lịch sử |
+| 14 | Ghép bản nháp D3 có tên tác giả | Chốt biện minh R2 và phần ghi | Chốt biện minh R1/R3 và phần đọc báo cáo |
 
-Đây là mốc làm việc đề xuất, không phải hạn nộp chính thức. Nếu thiếu thời gian, ưu tiên 5 yêu cầu trọng tâm và dữ liệu nhất quán trước chức năng quản trị phụ, trang trí Console hoặc web.
+Trước mốc 13, cả nhóm cần có test tự động, nhật ký debug thực tế, lịch sử Git, hai cấu trúc tự viết đã kiểm thử và kết quả tích hợp xử lý xung đột.
 
-## 12. Báo cáo, Git và bảo vệ đồ án
-
-| Hạng mục | Hà | Tú | Toàn |
-|---|---|---|---|
-| D2 | MC1, MC2; xung đột yêu cầu | R2 | R1, R3 |
-| D3 | So sánh chỉ mục/giải thuật tìm kiếm | Thiết kế ghế và giao dịch | Thiết kế lịch sử và Top K |
-| Hiện thực (D4 dự kiến) | Phim, lịch, menu | Đặt vé | Khách, lịch sử, thống kê |
-| Kiểm chứng D5 | Benchmark 2 quy mô | Kiểm thử nhất quán R2 | Kiểm thử R1/R3, đối soát |
-| Minh chứng | Ảnh Console và bảng đo | Ảnh sơ đồ, hóa đơn, lỗi | Ảnh lịch sử, điểm, Top K |
-| Thuyết trình | Giới thiệu, MC1/MC2 | Demo R2 | Demo R1/R3, kết luận |
-
-Tên và yêu cầu chính thức của D3–D5 phải đối chiếu rubric giảng viên. Mỗi thành viên cần giải thích được cấu trúc dữ liệu, đầu vào/đầu ra, giả mã, độ phức tạp, ca biên và kết quả module mình.
-
-### 12.1. Quy trình quản lý code trên GitHub
+## 12. Quy trình quản lý code trên GitHub
 
 1. Hà tạo cấu trúc ban đầu, README, `.gitignore`, thống nhất model và header giao tiếp với Tú, Toàn; commit lên nhánh `main` sau khi kiểm tra.
 2. Mỗi thành viên tạo nhánh riêng (ví dụ `ha-mc1-mc2`, `tu-r2`, `toan-r1-r3`) từ phiên bản chung mới nhất; làm đúng các đường dẫn được phân công ở mục 7.3–7.4.
@@ -780,7 +739,7 @@ Tên và yêu cầu chính thức của D3–D5 phải đối chiếu rubric gi�
 5. Hà điều phối merge sau khi cả nhóm kiểm tra build và demo tích hợp. Đồng bộ nhánh với bản mới nhất trước khi tiếp tục; xử lý xung đột cùng người phụ trách file.
 6. Không commit executable, thư mục build, dữ liệu chạy tạm hoặc thông tin thật; giữ dữ liệu mẫu chuẩn và tài liệu hướng dẫn trong repository.
 
-## 13. Checklist chung trước khi nộp
+## 13. Checklist bàn giao D1–D4
 
 - [ ] Thống nhất tên tiếng Việt không dấu và chữ ký hàm trong header.
 - [ ] Cây thư mục thực tế đúng mục 7; mỗi kiểu dữ liệu có một định nghĩa, mỗi kho có một nguồn bản ghi, giao diện tách khỏi nghiệp vụ.
@@ -790,18 +749,7 @@ Tên và yêu cầu chính thức của D3–D5 phải đối chiếu rubric gi�
 - [ ] MC1, MC2, R1, R2, R3 đạt kết quả mong đợi.
 - [ ] Không bán trùng ghế, không ghi đơn thất bại, không cộng điểm hai lần.
 - [ ] Lịch sử, doanh thu và Top K khớp dữ liệu vé.
-- [ ] Kiểm thử trường hợp biên, nhập sai và lưu/nạp nếu đã triển khai.
+- [ ] Kiểm thử trường hợp biên, nhập sai và lưu/nạp sau giao dịch.
 - [ ] Có số liệu benchmark thực tế và phân tích độ phức tạp.
 - [ ] Mỗi người nộp code, kết quả kiểm thử, phần báo cáo riêng.
 - [ ] Ghép báo cáo, chuẩn bị slide, chạy thử kịch bản demo chung.
-- [ ] Chỉ xem xét website lấy điểm cộng khi chương trình Console đã ổn định.
-
-## 14. Tóm tắt giao nhiệm vụ
-
-| Thành viên | Hàm trọng tâm | Sản phẩm chính |
-|---|---|---|
-| Nguyễn Ngọc Hà | `timSuatChieuTheoMa()`, `timSuatChieuTheoKhoangGio()` | Phim, lịch, MC1/MC2, benchmark, menu và tích hợp |
-| Hà Minh Tú | `datMuaVe()` | Phòng, ghế, R2, giá, thanh toán, đơn và vé |
-| Nguyễn Khánh Toàn | `xemLichSuMuaVe()`, `timTopKPhimBanChay()` | Tài khoản, điểm, R1/R3, doanh thu, thống kê |
-
-**Mục tiêu cuối cùng: một chương trình C++ Console hoàn chỉnh dùng dữ liệu mẫu D2, năm yêu cầu DSA chạy đúng, ba thành viên đều có phần code và nội dung bảo vệ riêng.**
