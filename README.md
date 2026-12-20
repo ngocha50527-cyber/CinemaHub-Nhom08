@@ -1,542 +1,77 @@
-# BÁO CÁO ĐỒ ÁN CUỐI KỲ – D2
-
-**MÔN HỌC: Cấu trúc dữ liệu và giải thuật (DASA230179)**
-
-**Đề tài:** HỆ THỐNG ĐẶT MUA VÉ XEM PHIM TRỰC TUYẾN (CINEMAHUB)
-
-**Giáo viên hướng dẫn:** Nguyễn Trần Thi Văn
-
-**Nhóm 08 – Sinh viên thực hiện:**
-
-- Nguyễn Ngọc Hà – MSSV: 25110189
-- Hà Minh Tú
-- Nguyễn Khánh Toàn - MSSV: 25110367
-
-
----
-
-## 1. LĨNH VỰC VÀ BÀI TOÁN
-
-Sản phẩm D2 – Tài liệu Yêu cầu & Bài toán (giai đoạn Conceive).
-
-### 1.1. Lĩnh vực được chọn và lý do lựa chọn
-
-Nhóm 08 chọn lĩnh vực “Đặt vé sự kiện / địa điểm” trong danh sách đề bài, cụ thể là hệ thống đặt mua vé xem phim trực tuyến CinemaHub (Cinema Online Ticket Booking System).
-
-**Lý do lựa chọn:** Khách hàng muốn chủ động xem phim, tìm lịch chiếu phù hợp, chọn chỗ ngồi và mua vé qua hệ thống mà không phải đến quầy thu ngân. Rạp cần quản lý lịch, ghế, đơn mua vé và số liệu bán vé chính xác khi dữ liệu tăng dần. Đây là lĩnh vực có nhu cầu tìm kiếm, truy xuất theo khoảng, quản lý nhóm bản ghi và cập nhật dữ liệu thường xuyên.
-
-### 1.2. Phát biểu bài toán
-
-Một rạp chiếu phim có nhiều phòng, mỗi phim có thể có nhiều suất chiếu ở các ngày và giờ khác nhau. Khách hàng sử dụng hệ thống để xem phim đang chiếu hoặc sắp chiếu, chọn phim, ngày và suất chiếu. Sau khi kiểm tra thông tin suất và nhấn “Tiếp tục chọn ghế”, khách chọn một hoặc nhiều ghế, xác nhận thanh toán và nhận vé điện tử. Sau khi mua, khách có thể xem lại vé trong tài khoản cá nhân.
-
-Quản trị viên cập nhật danh mục phim, phòng chiếu, lịch chiếu, giá vé, theo dõi số ghế còn trống, số vé đã bán, doanh thu và phim bán chạy. Mỗi ghế chỉ được bán một lần trong cùng một suất; một đơn nhiều ghế chỉ được ghi nhận khi toàn bộ ghế hợp lệ và thanh toán thành công.
-
-**Bài toán DSA:** Xây dựng hệ thống lưu trữ các bản ghi tăng dần theo thời gian, trả lời nhanh các truy vấn nghiệp vụ và giữ dữ liệu nhất quán sau mỗi giao dịch. Hiệu quả truy vấn sẽ được kiểm chứng ở quy mô lớn.
-
-### 1.3. Đối tượng sử dụng và phạm vi
-
-| Đối tượng | Nhu cầu |
-| --- | --- |
-| Khách hàng (chính) | Xem phim, tìm lịch, chọn ghế, mua vé, xem vé điện tử và lịch sử mua vé. |
-| Quản trị viên | Quản lý phim, phòng, lịch, giá; kiểm soát vé và xem báo cáo. |
-
-**Trong phạm vi:** Mô phỏng một rạp nhiều phòng, dùng giờ Việt Nam (UTC+7). Phiên bản bắt buộc của nhóm là chương trình C++ Console, sử dụng bộ dữ liệu mẫu tại mục 7, xử lý từng yêu cầu mua lần lượt. Website là phần mở rộng để lấy điểm cộng sau khi Console đã hoàn thành; không yêu cầu API, SQL hoặc thanh toán thật.
-
-**Ngoài phạm vi:** Thanh toán giả lập; không tích hợp ngân hàng, ví điện tử, email/SMS thật, ứng dụng di động, quản lý kho hoặc nhân sự. Vé mua thành công không được hủy, đổi hay hoàn tiền trong phạm vi đồ án. Dữ liệu khách hàng là giả lập.
-
-### 1.4. Mô tả các nhóm chức năng của hệ thống
-
-Tám nhóm chức năng dưới đây mô tả hệ thống theo nhu cầu thực tế. Năm yêu cầu MC1, MC2 và R1–R3 là các thao tác xử lý dữ liệu trọng tâm nằm bên trong các nhóm chức năng này.
-
-| Mã / Nhóm chức năng | Nội dung nghiệp vụ |
-| --- | --- |
-| M01 – Thông tin rạp | Hiển thị giờ mở cửa, đóng cửa, nội quy, bảng giá và chính sách vé đã mua không hủy/đổi. |
-| M02 – Danh sách phim | Hiển thị phim đang chiếu, sắp chiếu; tìm theo tên, thể loại; xem nội dung, thời lượng, độ tuổi. |
-| M03 – Lịch chiếu | Chọn phim, ngày và khung giờ (MC2); xem đúng thông tin suất đã chọn (MC1), xác nhận trước khi chuyển sang chọn ghế. |
-| M04 – Chọn ghế và mua vé | Sau khi khách xác nhận suất, hiển thị sơ đồ ghế; chọn/bỏ chọn ghế, tính tiền, kiểm tra ghế, thanh toán giả lập, tạo đơn và vé (R2). |
-| M05 – Tài khoản, thành viên | Đăng ký miễn phí, đăng nhập, cập nhật tên/email/số điện thoại; tích điểm và hưởng ưu đãi. |
-| M06 – Vé đã mua | Hiển thị mã vé điện tử; xem lịch sử và chi tiết các đơn của chính khách đang đăng nhập (R1). |
-| M07 – Quản trị dữ liệu | Thêm/sửa phim, phòng, sơ đồ ghế, suất và giá; kiểm tra trùng lịch và bảo toàn đơn đã mua. |
-| M08 – Thống kê, kiểm soát vé | Số ghế trống/đã bán, doanh thu ngày/tuần/tháng, tỷ lệ lấp đầy, Top K phim bán chạy (R3). |
-
-### 1.5. Quy trình đặt mua vé
-
-1. Mở chương trình Console → xem phim hoặc chọn ngày, khung giờ phù hợp.
-
-2. Chọn một suất chiếu → xem thông tin phim, ngày giờ, phòng, giá và tình trạng còn ghế (MC1).
-
-3. Kiểm tra thông tin, chọn “Tiếp tục chọn ghế” nếu suất còn mở bán và còn ghế → xem sơ đồ, chọn ghế (R2), kiểm tra tổng tiền và ưu đãi.
-
-4. Đăng nhập nếu chưa đăng nhập → xác nhận thanh toán giả lập.
-
-5. Hệ thống kiểm tra lại ghế, ghi nhận giao dịch thành công → tạo vé điện tử, cập nhật số ghế đã bán, điểm thành viên và thống kê.
-
-6. Khách xem lại vé trong mục lịch sử mua vé; không được hủy hoặc đổi vé đã mua.
-
-Tầng giao diện chỉ nhận lựa chọn và hiển thị kết quả. Tầng DSA Core thực hiện các truy vấn, kiểm tra và cập nhật; tầng lưu trữ chỉ nạp và lưu dữ liệu. Thiết kế cụ thể sẽ được trình bày ở D3.
-
-### 1.6. Đặc tả màn hình và thao tác người dùng
-
-
-| Màn hình / mã | Thao tác chính | Kết quả và trạng thái cần hiển thị |
-| --- | --- | --- |
-| Trang chủ / M01–02 | Xem phim đang/sắp chiếu; đặt vé nhanh; thông tin rạp. | Danh sách theo trạng thái; điều hướng tới lịch hoặc chi tiết phim. |
-| Chi tiết phim / M02 | Xem thể loại, thời lượng, phân loại tuổi, nội dung; chọn ngày. | Suất của phim đã chọn; thông báo chưa có lịch. |
-| Lịch chiếu / MC2 | Lọc ngày, giờ từ–đến, phim (tùy chọn). | Danh sách tăng dần theo giờ và mã; rỗng hoặc lỗi khoảng giờ. |
-| Xác nhận suất / MC1 | Chọn đúng một suất; quay lại hoặc tiếp tục. | Phòng, giờ, giá, ghế trống; không cho tiếp tục nếu không mua được. |
-| Chọn ghế / R2 | Chọn/bỏ ghế; xem giá tạm tính. | Ký hiệu ghế trống/đã bán/không bán/đang chọn; không tạo vé. |
-| Thanh toán / R2 | Đăng nhập, xem ưu đãi, xác nhận giả lập. | Thành công: mã đơn/vé; thất bại: thông báo, không đổi dữ liệu. |
-| Tài khoản / M05–06, R1 | Xem điểm, hạng, lịch sử; chọn đơn. | Chỉ hiển thị dữ liệu của khách đang đăng nhập. |
-| Quản trị / M07–08, R3 | Quản lý phim/phòng/suất, xem Top K và doanh thu. | Kiểm tra trùng lịch, ràng buộc vé; thống kê dựa trên giao dịch thành công. |
-
-### 1.7. Ràng buộc chung về phạm vi, vai trò và thao tác Console
-
-- **RB-01** – Bắt buộc chạy được bằng C++ Console với dữ liệu mẫu mục 7; không phụ thuộc website, Internet, SQL hay tài khoản thật. Website chỉ được làm sau khi các yêu cầu trọng tâm đã đạt.
-
-- **RB-02** – Menu chỉ nhận lựa chọn hợp lệ; nhập chữ vào ô số, số ngoài phạm vi, chuỗi rỗng hoặc dữ liệu sai định dạng phải báo lỗi và cho nhập lại hoặc quay về. Không treo chương trình, không lặp vô hạn; khi kết thúc đầu vào phải thoát an toàn.
-
-- **RB-03** – Khách chưa đăng nhập được xem phim và lịch, nhưng không được xác nhận mua hoặc xem lịch sử. Khách đăng nhập chỉ thao tác trên tài khoản hiện tại. Chức năng quản trị nằm ở chế độ quản trị riêng, có xác thực giả lập; không dùng mã khách nhập tùy ý để cấp quyền.
-
-- **RB-04** – Bắt đầu ở thời điểm mô phỏng 08:00 ngày 05/12/2026 (UTC+7); toàn bộ module dùng cùng một đồng hồ giả lập. Không dùng giờ máy thật để vô tình làm hết hạn toàn bộ lịch mẫu. Khi thử thời điểm khác phải ghi rõ và khôi phục sau ca thử.
-
-- **RB-05** – Thao tác xem, tìm kiếm, chọn/bỏ ghế hoặc quay lại menu không tạo đơn, không thay đổi ghế đã bán, điểm hay doanh thu. Mỗi giao dịch chỉ xử lý một khách và một suất; không hỗ trợ đặt đồng thời nhiều suất hoặc nhiều tiến trình.
-
-- **RB-06** – Thông báo lỗi phải chỉ rõ nguyên nhân (mã sai, khoảng giờ sai, hết vé, không đủ quyền, thanh toán thất bại…). Không in thông báo thành công khi dữ liệu chưa được ghi nhận đầy đủ.
-
-## 2. DỮ LIỆU VÀ QUY MÔ GIẢ ĐỊNH
-
-Các bản ghi cần quản lý ở mức nghiệp vụ (chưa xác định cấu trúc dữ liệu).
-
-| Bản ghi | Thông tin quan trọng |
-| --- | --- |
-| Phim | Mã phim, tên, thể loại, nội dung, thời lượng, độ tuổi, ngày khởi chiếu, trạng thái. |
-| Phòng chiếu / Ghế | Mã phòng, số hàng/cột, mã ghế, loại ghế thường/VIP, phụ thu, có bán được hay không. |
-| Suất chiếu | Mã suất duy nhất, mã phim, mã phòng, ngày giờ bắt đầu/kết thúc, giá cơ bản, trạng thái công bố và mở bán. |
-| Trạng thái ghế theo suất | Mã suất, mã ghế, trạng thái trống/đã bán/không bán được. |
-| Khách hàng | Mã khách, tên, email đăng nhập duy nhất, số điện thoại, điểm tích lũy. |
-| Đơn đặt vé | Mã đơn, mã khách, mã suất, thời điểm mua, danh sách vé, tổng tiền thực trả. |
-| Vé điện tử | Mã vé, mã đơn, mã suất, mã ghế, giá thực trả, điểm đã cộng, trạng thái. |
-| Số liệu thống kê | Mã phim, tổng vé bán thành công; tổng doanh thu theo kỳ báo cáo. |
-
-### 2.1. Mối quan hệ dữ liệu
-
-- Phim – suất chiếu: Một phim có nhiều suất; một suất chỉ thuộc một phim và một phòng.
-
-- Phòng – ghế – suất: Mỗi phòng có sơ đồ ghế. Trạng thái ghế được quản lý riêng theo từng suất. Ghế A1 của hai suất khác nhau độc lập.
-
-- Khách – đơn – vé: Một khách có nhiều đơn; mỗi đơn thuộc một suất, gồm một hoặc nhiều vé. Một vé tương ứng đúng một ghế đã bán.
-
-- Thống kê: Mỗi vé bán thành công được tính đúng một lần cho phim của suất tương ứng.
-
-### 2.2. Quy mô và mẫu truy cập dự kiến
-
-Lịch chiếu được xem thường xuyên theo ngày giờ và theo mã suất; đơn và vé tăng dần sau mỗi giao dịch. Khách có thể xem lịch sử nhiều lần; sơ đồ ghế và số vé bán thay đổi sau khi mua thành công. Đây là giả định nghiệp vụ, chưa phải dữ liệu khảo sát.
-
-MC1 và MC2 sử dụng cùng tập bản ghi suất chiếu giả lập ở hai quy mô 10.000 và 100.000 suất, trải qua nhiều ngày/năm. Chỉ các suất đủ điều kiện mới xuất hiện khi tìm lịch dành cho khách. Không coi số lượng này là số suất chiếu trong một ngày.
-
-### 2.3. Quy ước mã và kiểm tra dữ liệu
-
-| Bản ghi / khóa nghiệp vụ | Quy tắc xác thực |
-| --- | --- |
-| Pxxx / mã phim | Duy nhất; tên không dùng làm khóa. Thời lượng nguyên dương; trạng thái đang/sắp/ngừng chiếu. |
-| Rxx / mã phòng | Duy nhất; có số hàng/cột dương, danh sách ghế hợp lệ. |
-| SC + số thứ tự / mã suất | Duy nhất toàn hệ thống, không tái sử dụng; ít nhất 3 chữ số (mở rộng khi sinh dữ liệu lớn); tham chiếu phim và phòng tồn tại. Giờ kết thúc = giờ bắt đầu + thời lượng. |
-| Mã suất + mã ghế | Định danh ghế của một suất; cùng mã ghế ở hai suất là hai trạng thái riêng. |
-| KHxxx / mã khách | Duy nhất; email không trùng; điểm nguyên không âm. |
-| DHxxxxxx / mã đơn | Duy nhất; đúng một khách và một suất; tổng tiền bằng tổng các vé. |
-| Vxxxxxx / mã vé | Duy nhất; thuộc một đơn và một ghế bán được; cặp suất–ghế không trùng. |
-| Thống kê | Tổng vé theo phim và tổng tiền theo kỳ phải đối soát được với vé thành công. |
-
-Quy mô demo: một rạp, 6 phòng; 22 phim trong danh mục, trong đó 18 phim khác nhau có lịch mỗi ngày; 27 suất/ngày trong 7 ngày (189 suất). Hai phim sắp chiếu chưa có lịch. Số liệu là thiết kế giả lập của nhóm, không phải lịch thực tế.
-
-### 2.4. Ràng buộc toàn vẹn dữ liệu và kiểm tra đầu vào
-
-- **DL-01** – Các mã chuẩn dùng chữ hoa và chữ số: P + 3 chữ số, R + 2, KH + 3, DH/V + 6; SC ít nhất 3 chữ số. Cho phép bỏ khoảng trắng đầu/cuối khi nhập, sau đó đối chiếu mã chính xác. Không dùng tên làm khóa, không trùng hoặc tái sử dụng mã đã cấp. Quy mô benchmark dùng SC + 6 chữ số.
-
-- **DL-02** – Tên phim, tên khách và email không được rỗng sau khi bỏ khoảng trắng. Thời lượng, số hàng/cột là số nguyên dương; giá và điểm không âm. Giá cơ bản của suất demo trong 65.000–90.000 đồng; phụ thu đúng mục 6.1. Phân loại tuổi và trạng thái phim lấy từ danh mục hợp lệ.
-
-- **DL-03** – Ngày phải tồn tại trong lịch (kể cả năm nhuận); giờ 00:00–23:59, phút 00–59. Lưu hoặc so sánh cả ngày và giờ; giờ kết thúc 00:00 của suất đêm thuộc ngày kế tiếp. Không so sánh chuỗi ngày DD/MM/YYYY theo thứ tự từ điển.
-
-- **DL-04** – Mọi suất tham chiếu phim và phòng có thật; mọi đơn tham chiếu khách và suất có thật; mọi vé tham chiếu đúng đơn, cùng suất và ghế hợp lệ trong phòng tương ứng. Một đơn thành công có ít nhất một vé; tổng tiền và tổng điểm cộng bằng tổng từng vé.
-
-- **DL-05** – Cặp (mã suất, mã ghế) duy nhất trong các vé thành công; ghế không bán không được có vé. Số ghế trống = số ghế bán được − số ghế đã bán, không âm. Số ghế bán được = tổng vị trí − số ghế không bán.
-
-- **DL-06** – Điểm hiện tại = điểm đầu kỳ + tổng điểm của các vé thành công của khách. Không cộng lại điểm khi nạp dữ liệu đã tính sẵn. Thống kê phải suy ra từ đơn/vé hoặc chỉ mục được cập nhật đồng bộ, không nhập tay một bộ số liệu độc lập.
-
-- **DL-07** – Khi khởi tạo hoặc nạp dữ liệu, kiểm tra toàn bộ mã, tham chiếu và giá trị trước khi sử dụng. Nếu sai, báo bản ghi và trường gây lỗi; không ghi đè trạng thái hợp lệ bằng dữ liệu nạp dở. Cả ba module dùng chung một nguồn dữ liệu.
-
-## 3. HAI YÊU CẦU BẮT BUỘC CHUNG (MC1, MC2)
-
-### 3.1. MC1 – Tra cứu chính xác thông tin suất chiếu
-
-**Phát biểu**: Sau khi khách chọn một suất từ danh sách lịch chiếu, hệ thống tra cứu đúng bản ghi suất đó và hiển thị thông tin để khách kiểm tra. Chỉ khi khách chọn “Tiếp tục chọn ghế” và suất đủ điều kiện mua, hệ thống mới mở sơ đồ ghế (R2).
-
-**Đầu vào**: Mã suất duy nhất tương ứng với suất khách chọn. Console nhận mã từ danh sách hoặc cho khách nhập trực tiếp.
-
-**Đầu ra**: Một bản ghi suất chính xác: thông tin phim, ngày giờ, phòng, giá cơ bản và trạng thái mở bán; giao diện hiển thị thêm số ghế còn trống từ dữ liệu ghế. Nếu mã không tồn tại, thông báo lỗi.
-
-**Ràng buộc**: Mã suất duy nhất, không rỗng; không nhầm các suất cùng phim hoặc giờ. Thông tin phải được cập nhật. Suất hết vé, đã bắt đầu, đã hủy hoặc không mở bán thì không cho tiếp tục chọn ghế.
-
-**Cách xử lý**: Chọn suất → Console nhận mã suất → tra cứu đúng bản ghi → kiểm tra trạng thái và hiển thị thông tin. Khách có thể quay lại chọn suất khác hoặc chọn “Tiếp tục chọn ghế”. Khi xác nhận, kiểm tra lại điều kiện mở bán và còn ghế rồi mới chuyển sang R2.
-
-**Lý do lựa chọn**: Khách cần kiểm tra đúng phim, ngày giờ, phòng và giá trước khi mua, tránh chọn nhầm. Khi dữ liệu suất tăng lớn, hệ thống phải tra cứu một bản ghi nhanh và chính xác.
-
-**Tính chất truy cập**: Tra cứu chính xác một bản ghi theo mã suất duy nhất trên tập dữ liệu lớn; không yêu cầu sắp xếp kết quả.
-
-#### Ví dụ minh họa
-
-Ngày 05/12/2026, khách chọn Doraemon, suất 18:00. Chương trình nhận mã SC001 và hiển thị: phòng R02, giá cơ bản 75.000 VND, còn 13 ghế (theo sơ đồ mẫu R2), đang mở bán. Khách kiểm tra rồi chọn “Tiếp tục chọn ghế” mới thấy sơ đồ SC001. Nếu chưa xác nhận, khách vẫn ở bước xem thông tin và có thể chọn suất khác; chưa có ghế nào được đặt.
-
-| Tình huống kiểm tra | Kết quả mong đợi |
-| --- | --- |
-| Khách nhấn suất SC001 tồn tại | Trả đúng SC001 và hiển thị thông tin; chưa mở sơ đồ ghế. |
-| SC006 cũng bắt đầu lúc 18:00 | Không nhầm SC001 với SC006. |
-| Mã không tồn tại hoặc bỏ trống | Thông báo lỗi phù hợp. |
-| Suất hết vé, đã hủy hoặc đã bắt đầu | Hiển thị trạng thái phù hợp; không cho tiếp tục chọn ghế. |
-| Khách nhấn “Tiếp tục chọn ghế” | Nếu suất còn mở bán và còn ghế, mở đúng sơ đồ suất; chưa tạo vé. |
-
-**Tiêu chí nghiệm thu: MC2 tìm danh sách suất; MC1 xem đúng thông tin một suất; R2 chỉ mở sơ đồ sau khi khách xác nhận tiếp tục. MC1 không đặt ghế, không tạo đơn và không thay đổi dữ liệu; hiệu năng được đối chứng ở D5.**
-
-#### Ràng buộc chi tiết và điều kiện nghiệm thu MC1
-
-- **MC1-RB01** – Đầu vào là đúng một mã suất hợp lệ; không dùng tên phim, giờ chiếu hoặc kết quả gần đúng để thay thế. Mã rỗng, không tồn tại hoặc sai định dạng phải báo lỗi, không trả bản ghi mặc định.
-
-- **MC1-RB02** – Trả đúng mã, tên phim, phòng, ngày giờ bắt đầu/kết thúc, giá cơ bản, trạng thái công bố/mở bán và số ghế trống tại thời điểm truy vấn. Hai suất cùng phim hoặc cùng giờ vẫn là hai bản ghi riêng.
-
-- **MC1-RB03** – Cho phép xem thông tin của suất tồn tại dù đã hủy, chưa công bố, đóng bán, hết vé hoặc đã bắt đầu; phải hiển thị trạng thái tương ứng và không cho tiếp tục đặt. Suất bắt đầu đúng thời điểm hiện tại cũng không được mua.
-
-- **MC1-RB04** – Chỉ chuyển R2 khi người dùng xác nhận và kiểm tra lại: suất đã công bố, đang mở bán, chưa hủy, thời điểm bắt đầu lớn hơn hiện tại, còn ít nhất một ghế bán được đang trống. Quay lại không giữ ghế hay tạo đơn.
-
-- **MC1-RB05** – Sau thêm/sửa/hủy hợp lệ, truy vấn theo mã phải phản ánh dữ liệu hiện hành; kết quả phải trùng với đối chứng duyệt tuần tự. MC1 không làm thay đổi bản ghi nghiệp vụ.
-
-### 3.2. MC2 – Tìm kiếm lịch chiếu theo ngày và khung giờ
-
-**Phát biểu**: Khách chọn một ngày và khoảng giờ rảnh; hệ thống trả các suất chiếu đã công bố, chưa bắt đầu, chưa hủy, có giờ bắt đầu thuộc khoảng đã chọn. Có thể xem toàn ngày hoặc lọc thêm phim.
-
-**Đầu vào**: Ngày chiếu, giờ bắt đầu, giờ kết thúc; tùy chọn mã phim. Nếu chọn cả ngày, dùng khoảng từ 00:00 tới 00:00 ngày kế tiếp.
-
-**Đầu ra**: Danh sách suất phù hợp theo giờ bắt đầu tăng dần; nếu cùng giờ thì theo mã suất tăng dần. Hiển thị tên phim, phòng, giờ, giá, tình trạng còn ghế/hết ghế.
-
-**Ràng buộc**: Khoảng [từ, đến): lấy suất đúng giờ bắt đầu, không lấy suất đúng giờ kết thúc. Từ &gt; đến báo lỗi; từ = đến hoặc không có kết quả trả danh sách rỗng. Không trả suất chưa công bố, đã hủy hoặc đã bắt đầu.
-
-**Cách xử lý**: Chọn ngày và khung giờ → kiểm tra thời gian → lấy suất phù hợp → trả kết quả theo thứ tự → khách chọn một suất (MC1).
-
-**Lý do lựa chọn**: Khách có thể chưa biết xem phim nào nhưng biết thời gian rảnh; tìm lịch theo ngày, khung giờ giúp nhanh chóng chọn phim và suất phù hợp.
-
-**Tính chất truy cập**: Truy xuất nhiều bản ghi theo khoảng và thứ tự; khác với MC1 chỉ trả đúng một suất theo mã.
-
-#### Ví dụ minh họa
-
-Tại thời điểm giả lập 08:00 ngày 05/12/2026, khách chọn khung 18:00–22:00. Kết quả từ lịch mẫu ở mục 7:
-
-| Giờ | Mã suất | Phim | Phòng |
-| --- | --- | --- | --- |
-| 18:00 | SC001 | Doraemon | R02 |
-| 18:00 | SC006 | Avatar | R03 |
-| 18:00 | SC019 | Quán cà phê cuối phố | R04 |
-| 19:00 | SC005 | Conan | R01 |
-| 19:00 | SC023 | Đường chân trời | R05 |
-| 20:00 | SC027 | Bước qua bão | R06 |
-| 20:30 | SC003 | Avatar | R02 |
-
-SC007 lúc 22:00 không xuất hiện vì đúng biên cuối. Các suất cùng giờ được sắp theo mã. Suất hết ghế vẫn có thể hiển thị “Hết vé” nhưng không được tiếp tục mua.
-
-| Tình huống kiểm tra | Kết quả mong đợi |
-| --- | --- |
-| Chọn 18:00–18:00 | Danh sách rỗng. |
-| Chọn 22:00–18:00 | Báo khoảng giờ không hợp lệ. |
-| Lịch được thêm/sửa/hủy hợp lệ | Kết quả phản ánh lịch hiện hành. |
-
-**Phân biệt:** Danh sách phim đang chiếu/sắp chiếu và tìm tên phim là chức năng hỗ trợ M02; không dùng chúng thay cho MC1 vì chúng có thể trả nhiều bản ghi.
-
-#### Ràng buộc chi tiết và điều kiện nghiệm thu MC2
-
-- **MC2-RB01** – Nhập ngày hợp lệ, hai mốc giờ hợp lệ và mã phim tùy chọn. Nếu lọc theo mã phim không tồn tại, báo lỗi; không tự chuyển thành truy vấn tất cả phim. Ngày không có lịch hợp lệ trả danh sách rỗng.
-
-- **MC2-RB02** – Dùng khoảng nửa mở [từ, đến) trên giờ bắt đầu: lấy đúng biên đầu, loại đúng biên cuối. Từ = đến trả rỗng; từ &gt; đến báo lỗi. Cả ngày là từ 00:00 đến 00:00 ngày kế tiếp; nếu cho nhập 24:00 thì chỉ dùng làm biên cuối của ngày, không là giờ bắt đầu.
-
-- **MC2-RB03** – Chỉ lấy suất của ngày đã chọn, đã công bố, chưa hủy và bắt đầu sau đồng hồ mô phỏng. Suất đóng bán hoặc hết vé vẫn có thể hiển thị với trạng thái đúng, nhưng không cho đặt. Không lấy suất đã bắt đầu dù phim chưa kết thúc.
-
-- **MC2-RB04** – Mỗi mã suất xuất hiện tối đa một lần. Sắp theo thời điểm bắt đầu tăng dần, nếu bằng nhau theo mã suất tăng dần (so sánh chuỗi mã chuẩn). Không sắp theo tên phim hoặc phòng thay cho thứ tự yêu cầu.
-
-- **MC2-RB05** – Kết quả phải cập nhật sau thêm/sửa/hủy suất và nhất quán với MC1. Truy vấn không tạo đơn, không thay đổi ghế. So sánh cả số lượng, nội dung và thứ tự với kết quả duyệt-lọc-sắp xếp đối chứng.
-
-## 4. BA YÊU CẦU DO NHÓM TỰ LỰA CHỌN (R1–R3)
-
-Ba yêu cầu dưới đây xuất phát từ nhu cầu của khách hàng và quản trị viên trong hệ thống. Mỗi yêu cầu có nghiệp vụ riêng, không nêu trước tên cấu trúc dữ liệu.
-
-### 4.1. R1 – Xem lịch sử mua vé của khách hàng
-
-**Phát biểu**: Khách đăng nhập và mở mục Lịch sử mua vé để xem toàn bộ các đơn đã mua thành công của mình. Mỗi lần mua thêm vé, đơn mới được bổ sung vào lịch sử, các đơn cũ vẫn được giữ nguyên. Khách có thể chọn bất kỳ đơn nào để xem lại vé điện tử.
-
-**Đầu vào**: Mã khách hàng đang đăng nhập; mã đơn được chọn khi muốn xem chi tiết vé.
-
-**Đầu ra**: Toàn bộ đơn mua thành công của khách, từ mới nhất đến cũ nhất (cùng thời điểm thì theo mã đơn). Mỗi đơn có tên phim, ngày giờ chiếu, ghế, tổng tiền, ngày mua và mã vé. Nếu chưa mua vé, thông báo chưa có giao dịch.
-
-**Các thao tác**: (1) Mua thành công: thêm đơn mới, giữ nguyên các đơn cũ. (2) Mở lịch sử: hiển thị toàn bộ đơn của khách. (3) Chọn một đơn bất kỳ: xem chi tiết và vé điện tử.
-
-**Ràng buộc**: Một khách có thể mua nhiều đơn; mỗi đơn có mã riêng và chỉ được ghi nhận một lần, không có nghĩa là chỉ hiển thị một đơn. Chỉ xem đơn của tài khoản hiện tại; không ghi nhận thanh toán thất bại. Vé đã mua không được hủy, đổi hoặc hoàn tiền.
-
-**Lý do lựa chọn**: Khách cần xem lại vé mới mua để vào rạp hoặc kiểm tra các giao dịch trước đó mà không cần nhớ mã vé. Khi số đơn tăng, hệ thống cần truy xuất nhanh toàn bộ đơn của đúng khách hàng.
-
-**Khác MC1/MC2**: R1 lấy nhiều đơn thuộc một khách hàng (quan hệ một – nhiều). MC1 lấy một suất theo mã; MC2 lấy suất theo khoảng giờ. R1 hiển thị đơn mới nhất trước.
-
-#### Ví dụ minh họa
-
-KH001 đã mua DH000125 (Doraemon) và DH000126 (Conan). Sau đó, KH001 mua thêm DH000128 (Avatar). Khi mở lịch sử, khách thấy cả ba đơn theo thứ tự DH000128 → DH000126 → DH000125. Khách có thể chọn đơn Avatar mới mua hoặc bất kỳ đơn cũ nào để xem vé. Đơn DH000127 của KH002 không hiển thị cho KH001. Đây là ví dụ độc lập minh họa R1; bộ dữ liệu liên kết dùng để chạy demo được trình bày ở mục 7.5–7.7.
-
-| Mã đơn | Khách | Thời điểm mua | Phim | Ghế |
-| --- | --- | --- | --- | --- |
-| DH000128 | KH001 | 04/12, 14:00 | Avatar | E3, E4 |
-| DH000126 | KH001 | 04/12, 10:00 | Conan | D5, D6 |
-| DH000125 | KH001 | 03/12, 09:00 | Doraemon | A1 |
-| DH000127 | KH002 | 04/12, 11:00 | Avatar | C2 |
-
-| Tình huống kiểm tra | Kết quả mong đợi |
-| --- | --- |
-| Tài khoản mới chưa mua vé | Hiển thị chưa có giao dịch. |
-| KH001 mua thêm đơn DH000128 | Thêm đơn mới vào lịch sử, giữ nguyên hai đơn cũ. |
-| KH001 mở lịch sử sau khi mua | Hiển thị cả ba đơn: DH000128, DH000126, DH000125; mới nhất ở trên. |
-| Khách chọn đơn mới hoặc đơn cũ | Hiển thị chi tiết và vé điện tử của đúng đơn được chọn. |
-| Tải lại trang lịch sử | Giữ đầy đủ các đơn đã mua, không mất hoặc hiển thị trùng đơn. |
-| Yêu cầu xem đơn của khách khác | Từ chối; không hiển thị dữ liệu riêng tư. |
-
-#### Ràng buộc chi tiết và điều kiện nghiệm thu R1
-
-- **R1-RB01** – Chỉ truy xuất khi có phiên đăng nhập hợp lệ; lấy mã khách từ phiên, không tin mã khách do người dùng nhập để xem đơn. Khi đăng xuất hoặc đổi tài khoản phải xóa lựa chọn đơn trước đó.
-
-- **R1-RB02** – Trả toàn bộ đơn thành công của đúng khách, mỗi mã đơn một lần; sắp thời điểm mua giảm dần, cùng thời điểm thì mã đơn tăng dần (quy ước bổ sung của nhóm). Không bỏ đơn cũ khi thêm đơn mới.
-
-- **R1-RB03** – Chi tiết đơn phải khớp mã đơn, mã suất, danh sách vé, ghế, giá từng vé và tổng thực trả đã ghi nhận. Không tính lại giá lịch sử theo giá hiện tại hoặc hạng thành viên hiện tại.
-
-- **R1-RB04** – Đơn không tồn tại hoặc thuộc người khác đều bị từ chối; không lộ thông tin khách khác. Nếu chưa có đơn, thông báo rõ và không tạo dữ liệu giả. Xem lại đơn nhiều lần không cộng điểm, không tăng doanh thu.
-
-- **R1-RB05** – Đơn chỉ xuất hiện sau khi R2 hoàn tất. Nếu có chức năng lưu/nạp, nạp lại phải giữ đủ đơn và vé, không nhân đôi; trường hợp chỉ chạy trong bộ nhớ phải ghi rõ giới hạn này trong demo.
-
-### 4.2. R2 – Kiểm soát ghế ngồi và đặt mua vé
-
-**Phát biểu**: Sau khi xem thông tin suất (MC1) và chọn “Tiếp tục chọn ghế”, khách xem sơ đồ, chọn một hoặc nhiều ghế còn trống, xem tổng tiền và xác nhận mua. Hệ thống kiểm tra lại toàn bộ ghế trước khi ghi nhận giao dịch.
-
-**Đầu vào**: Mã khách, mã suất, danh sách mã ghế, kết quả thanh toán giả lập.
-
-**Đầu ra**: Sơ đồ/trạng thái ghế, số ghế trống và đã bán, tổng tiền; khi thành công trả một đơn và các vé tương ứng. Khi lỗi, trả thông báo nguyên nhân.
-
-**Các thao tác**: (1) Xem trạng thái ghế; (2) chọn/bỏ chọn ghế và tính tiền; (3) xác nhận mua, tạo đơn/vé và cập nhật dữ liệu.
-
-**Ràng buộc**: Chỉ mua suất còn mở bán. Ghế tồn tại, bán được, chưa bán, không lặp trong cùng đơn. Mua nhiều ghế phải thành công tất cả hoặc không ghi nhận ghế nào. Thanh toán thất bại không đổi dữ liệu. Sau khi mua không được hủy/đổi vé.
-
-**Lý do lựa chọn**: Khách cần chọn đúng chỗ ngồi; bán trùng ghế gây sai lệch vé và ảnh hưởng trực tiếp đến trải nghiệm. Đây là nghiệp vụ trung tâm của hệ thống.
-
-**Khác MC1/MC2**: R2 kiểm tra và cập nhật trạng thái theo vị trí ghế, không chỉ tra cứu hoặc trả một danh sách suất.
-
-#### Ví dụ minh họa sơ đồ ghế SC001
-
-T = trống; B = đã bán; X = không bán được. Ghế đang chọn chỉ là lựa chọn trên giao diện, chưa tính là đã bán.
-
-| Hàng | 1 | 2 | 3 | 4 | 5 | 6 |
-| --- | --- | --- | --- | --- | --- | --- |
-| A | T | B | T | T | T | X |
-| B | T | T | B | B | T | T |
-| C | T | T | T | T | B | T |
-
-Sơ đồ có 18 vị trí, 1 ghế không bán được, 4 ghế đã bán và 13 ghế trống. KH001 chọn A3, A4 (ghế thường, 75.000 đ/ghế), tổng 150.000 đ trước ưu đãi. Nếu xác nhận thành công, tạo hai vé; số ghế đã bán thành 6, ghế trống còn 11.
-
-| Tình huống kiểm tra | Kết quả mong đợi |
-| --- | --- |
-| A3, A4 đều trống; thanh toán thành công | Tạo một đơn, hai vé; cập nhật cả hai ghế. |
-| A4 đã bán trước lúc xác nhận | Từ chối cả đơn, A3 giữ nguyên. |
-| Chọn A3 hai lần hoặc chọn A6 | Báo lỗi; không tạo đơn. |
-| Thanh toán thất bại | Không tạo đơn/vé, không cộng điểm hay doanh thu. |
-
-#### Ràng buộc chi tiết và điều kiện nghiệm thu R2
-
-- **R2-RB01** – Phải có suất đã được xác nhận ở MC1; trước khi thanh toán kiểm tra khách đang đăng nhập và suất vẫn đủ điều kiện mua. Không dùng giá, mã khách hoặc trạng thái ghế do người dùng tự khai báo thay cho dữ liệu hệ thống.
-
-- **R2-RB02** – Danh sách chọn có ít nhất một ghế, không vượt số ghế trống. Mã ghế đúng hàng/cột của phòng, không trùng, không bị khóa và chưa bán trong chính suất đó. Ghế cùng mã ở suất khác không ảnh hưởng. Nếu một ghế sai, từ chối cả đơn.
-
-- **R2-RB03** – Trạng thái đang chọn chỉ tồn tại tạm thời trong phiên đặt; chọn/bỏ chọn không làm ghế thành đã bán. Khi hủy thao tác hoặc quay lại, xóa lựa chọn tạm; không phát sinh đơn, vé hay điểm.
-
-- **R2-RB04** – Chốt mức giảm theo hạng trước giao dịch cho tất cả vé. Giá từng vé = ((giá cơ bản + phụ thu) × (100 − phần trăm giảm)) chia nguyên 100; điểm từng vé = giá thực trả chia nguyên 10.000. Cộng tiền và điểm theo từng vé; dùng số nguyên VND, tổng tiền dùng kiểu đủ lớn.
-
-- **R2-RB05** – Sau kiểm tra toàn bộ ghế, giá và xác nhận thanh toán giả lập, mới chuẩn bị một mã đơn và đúng số mã vé duy nhất. Kiểm tra lại điều kiện ngay trước ghi nhận. Không ghi nhận mã đơn/vé trùng; không dùng số dòng làm mã nếu có nguy cơ trùng.
-
-- **R2-RB06** – Giao dịch phải toàn vẹn: đơn, vé, ghế, điểm và số liệu tổng hợp cùng phản ánh thành công; nếu thanh toán hoặc bước ghi nhận thất bại, khôi phục trạng thái trước giao dịch. Không để ghế đã bán mà thiếu vé, hoặc có vé nhưng chưa cập nhật ghế. Không cộng điểm hay thống kê hai lần khi xem lại kết quả.
-
-- **R2-RB07** – Vé đã phát hành không được hủy, đổi, hoàn tiền hoặc giải phóng ghế; nếu in lại hóa đơn thì chỉ đọc dữ liệu đã ghi. Khi đóng chương trình, chỉ cam kết lưu được giao dịch nếu chức năng lưu/nạp đã triển khai và kiểm thử.
-
-- **R2-RB08** – Sau ca SC001 mua A3, A4 thành công từ trạng thái gốc: đúng một đơn, hai vé, tổng 150.000 đồng, +14 điểm, 6 ghế đã bán, 11 ghế trống. Với bất kỳ ca thất bại nào, toàn bộ các chỉ số trên phải giữ nguyên trạng thái trước ca.
-
-### 4.3. R3 – Thống kê Top K phim bán chạy
-
-**Phát biểu**: Hệ thống duy trì tổng số vé bán thành công của từng phim sau mỗi giao dịch và cho quản trị viên xem danh sách K phim có số vé bán cao nhất.
-
-**Đầu vào**: Mã phim tương ứng với suất, số vé trong giao dịch thành công; khi xem báo cáo nhập K (ví dụ 5).
-
-**Đầu ra**: Tổng số vé bán theo phim và danh sách Top K phim theo số vé giảm dần. Nếu bằng nhau, sắp theo mã phim tăng dần.
-
-**Các thao tác**: (1) Ghi nhận số vé mới sau mỗi giao dịch; (2) cập nhật tổng theo phim; (3) truy xuất Top K phim bán chạy.
-
-**Ràng buộc**: Chỉ tính vé mua thành công, mỗi vé đúng một lần. Không tính lần chọn ghế hoặc thanh toán thất bại. K phải là số nguyên dương; nếu K lớn hơn số phim có vé thì trả toàn bộ phim có vé. Chưa có vé thì trả rỗng.
-
-**Lý do lựa chọn**: Quản trị viên cần biết phim nào có nhu cầu cao để bố trí lịch và phòng chiếu phù hợp. Việc cập nhật số liệu sau giao dịch giúp báo cáo phản ánh kết quả bán vé hiện tại.
-
-**Khác MC1/MC2**: R3 tổng hợp số lượng từ nhiều vé theo phim, duy trì số liệu thay đổi và xếp hạng theo tổng vé; MC2 chỉ lọc suất theo khoảng thời gian, không tổng hợp số liệu bán vé.
-
-#### Ví dụ minh họa
-
-| Mã phim | Tên phim | Vé đã bán |
-| --- | --- | --- |
-| P001 | Doraemon | 120 |
-| P002 | Conan | 118 |
-| P003 | Avatar | 95 |
-
-Ban đầu Top 2 là Doraemon (120), Conan (118). Sau khi một khách mua thành công 3 vé Conan, tổng của Conan là 121. Top 2 mới là Conan (121), Doraemon (120). Các số liệu trên chỉ dùng minh họa. Đây là kịch bản độc lập để kiểm tra thay đổi thứ hạng, không phải số liệu khởi tạo demo tại mục 7.
-
-| Tình huống kiểm tra | Kết quả mong đợi |
-| --- | --- |
-| Giao dịch mua 3 vé thành công | Tăng đúng 3 vé của phim tương ứng. |
-| Hai phim bằng số vé | Phim có mã nhỏ hơn đứng trước. |
-| Giao dịch thất bại hoặc xem lại đơn | Tổng vé không thay đổi. |
-| K = 0 hoặc K vượt số phim có vé | K = 0 báo lỗi; K vượt số phim trả toàn bộ phim có vé. |
-
-Báo cáo Top K là tổng hợp toàn bộ lịch sử bán vé trong phạm vi mô phỏng. Báo cáo doanh thu theo ngày/tuần/tháng là chức năng hỗ trợ M08, không phải một yêu cầu tự chọn thứ tư.
-
-#### Ràng buộc chi tiết và điều kiện nghiệm thu R3
-
-- **R3-RB01** – K là số nguyên dương, không nhận 0, số âm, số thực, ký tự hoặc giá trị vượt phạm vi kiểu dữ liệu. Nếu K lớn hơn số phim có vé, trả toàn bộ phim có vé; nếu không có vé, trả rỗng.
-
-- **R3-RB02** – Chỉ tính các vé phát hành từ đơn thành công; mỗi mã vé đúng một lần, ánh xạ mã phim qua suất của vé. Không tính ghế đang chọn, giao dịch thất bại, vé in lại hay dữ liệu minh họa độc lập mục 4.3.
-
-- **R3-RB03** – Xếp số vé giảm dần, nếu bằng nhau thì mã phim tăng dần. Chỉ lấy phim có ít nhất một vé; trả đúng min(K, số phim có vé). Không xếp hạng bằng doanh thu thay cho số vé.
-
-- **R3-RB04** – Sau giao dịch thành công n vé, đúng phim tương ứng tăng n; tổng vé toàn hệ thống tăng n và doanh thu tăng đúng tổng thực trả. Sau giao dịch thất bại, mọi số liệu giữ nguyên. Nếu có chỉ mục thống kê, phải đối soát được với duyệt toàn bộ vé.
-
-- **R3-RB05** – Doanh thu theo kỳ dùng thời điểm mua, không phải ngày chiếu; khoảng kỳ [đầu, cuối), tuần từ thứ Hai đến trước thứ Hai kế tiếp (quy ước bổ sung). Tỷ lệ lấp đầy dùng tổng ghế đã bán / tổng ghế bán được của các suất được chọn, không lấy trung bình phần trăm từng phòng; mẫu số 0 trả N/A.
-
-## 5. XUNG ĐỘT YÊU CẦU DỰ KIẾN
-
-Cặp MC1 – MC2 cùng xử lý trên một tập suất chiếu nhưng cần truy xuất hiệu quả theo hai tiêu chí khác nhau.
-
-| MC1: tra cứu theo mã suất | MC2: truy xuất theo thời gian |
-| --- | --- |
-| SC001 – 18:00<br>SC002 – 09:30<br>SC003 – 20:30<br>SC004 – 13:30<br>SC005 – 19:00 | 09:30 – SC002<br>13:30 – SC004<br>18:00 – SC001<br>19:00 – SC005<br>20:30 – SC003 |
-
-Nếu dữ liệu được tổ chức chỉ thuận lợi cho tìm mã suất, các giờ chiếu có thể không theo thứ tự, nên truy xuất một khoảng giờ có thể phải xét nhiều bản ghi. Nếu tổ chức chỉ thuận lợi cho ngày giờ, việc tìm một mã suất không biết giờ có thể phải duyệt rộng. Khi lịch được cập nhật, cả hai thao tác phải phản ánh đúng cùng một dữ liệu.
-
-Xung đột là sự đánh đổi về hiệu quả truy xuất, cập nhật và bộ nhớ, không phải hai chức năng không thể cùng tồn tại. Nhóm sẽ kiểm chứng mức độ xung đột, so sánh phương án kết hợp hoặc chấp nhận đánh đổi bằng Q1–Q4 và bảng bảy tiêu chí ở D3; chưa quyết định cấu trúc ở D2.
-
-### 5.1. Ràng buộc nhất quán khi tổ chức nhiều chỉ mục
-
-- **XD-01** – Dù lựa chọn cấu trúc dữ liệu nào ở D3, MC1 và MC2 phải truy xuất cùng bản ghi nguồn; không duy trì hai bộ suất độc lập có thể lệch giá, ngày giờ hoặc trạng thái.
-
-- **XD-02** – Thêm, sửa hoặc hủy suất chỉ được coi là thành công khi mọi chỉ mục liên quan được đồng bộ; nếu đổi thời gian, khóa thời gian cũ không được còn xuất hiện trong kết quả. Không làm mất suất cùng giờ.
-
-- **XD-03** – Phải so sánh đánh đổi giữa tốc độ tra cứu, truy vấn khoảng, cập nhật và bộ nhớ. Các phương án Hash Table, cây cân bằng hoặc dữ liệu có thứ tự chỉ là ứng viên ở D2; không khẳng định phương án tối ưu trước khi kiểm chứng.
-
-## 6. QUY TẮC NGHIỆP VỤ
-
-- Phim và lịch chiếu: Phim đang chiếu/sắp chiếu/ngừng chiếu; phim sắp chiếu chỉ mở bán khi đã công bố suất. Chỉ sửa hoặc hủy suất tương lai chưa bán vé; không sửa lịch/phòng ảnh hưởng đến vé đã mua.
-
-- Trùng phòng: Hai suất trong cùng phòng không giao nhau, tính cả 15 phút dọn phòng giả lập.
-
-- Ghế và vé: Ghế trống/đã bán/không bán được. Ghế đang chọn chưa phải đã bán. Sau khi mua, không hủy/đổi/hoàn tiền; khách không đến xem vẫn không giải phóng ghế. Vé đã mua có thể được đánh dấu đã sử dụng nếu triển khai kiểm tra vé.
-
-- Thành viên: Đăng ký miễn phí; mỗi 10.000 VND thực trả được 1 điểm, làm tròn xuống theo từng vé. Hạng STANDARD 0–99, SILVER 100–499, GOLD 500–999, VIP từ 1.000 điểm; giảm 0%, 5%, 10%, 15% tương ứng. Đây là chính sách giả lập.
-
-- Tính tiền: Giá cơ bản cộng phụ thu ghế, giảm theo hạng trước khi mua, làm tròn xuống VND. Cộng điểm khi mua thành công; không đảo điểm do không có hủy vé.
-
-- Thống kê: Doanh thu bằng tổng tiền thực trả của vé đã bán trong kỳ theo thời điểm mua; tỷ lệ lấp đầy = số ghế đã bán / số ghế bán được. Nếu không có ghế bán được, trả N/A.
-
-### 6.1. Bảng giá, quy định vận hành và lỗi nghiệp vụ
-
-| Nội dung | Quy định giả lập |
-| --- | --- |
-| Giờ hoạt động | 09:00–00:30 hôm sau; suất cuối phải kết thúc và dọn phòng chậm nhất 00:30 ngày kế tiếp. |
-| Giá vé cơ bản | 65.000–90.000 VND theo từng suất; lấy đúng giá ghi trong dữ liệu lịch. |
-| Ghế VIP | Phụ thu 20.000 VND; ghế thường không phụ thu. |
-| Ưu đãi thành viên | STANDARD 0%; SILVER 5%; GOLD 10%; VIP 15%. Dùng hạng trước giao dịch cho toàn bộ vé trong đơn. |
-| Làm tròn | Giá từng vé = làm tròn xuống (giá cơ bản + phụ thu) × (1 − tỷ lệ giảm). Điểm = phần nguyên của giá thực trả từng vé / 10.000. |
-| Lỗi đặt mua | Mã không tồn tại, suất đóng bán/đã bắt đầu, ghế trùng/không hợp lệ/đã bán, thanh toán thất bại: không ghi nhận đơn hoặc vé. |
-| Quyền quản trị | Không được thay đổi lịch/phòng/giá của suất đã bán vé; không xóa vật lý bản ghi đã được tham chiếu. |
-
-### 6.2. Ràng buộc quản trị, tài khoản và bảo toàn lịch sử
-
-- **QT-01** – Chỉ quản trị viên được thêm/sửa/hủy phim, phòng và suất hoặc xem báo cáo toàn rạp. Không xóa vật lý bản ghi đã được tham chiếu. Đổi cấu hình phòng hoặc thời lượng phim không được làm sai lịch hay vé đã phát hành; nếu ảnh hưởng suất hiện có thì từ chối thay đổi.
-
-- **QT-02** – Suất mới phải tham chiếu phim/phòng tồn tại, có giờ bắt đầu hợp lệ, kết thúc = bắt đầu + thời lượng; bắt đầu từ 09:00, kết thúc cộng 15 phút dọn phòng không muộn hơn 00:30 hôm sau. Phim ngừng chiếu không được tạo suất mở bán mới.
-
-- **QT-03** – Hai suất chưa hủy cùng phòng không được giao nhau khi tính khoảng chiếm phòng [bắt đầu, kết thúc + 15 phút), kể cả qua nửa đêm. Suất sau bắt đầu đúng khi dọn phòng kết thúc là hợp lệ nếu không vi phạm điều kiện khác.
-
-- **QT-04** – Chỉ sửa/hủy suất tương lai chưa bán vé; suất đã có vé không được đổi giờ, phòng, phim, giá, hoặc hủy. Có thể đóng bán mà vẫn bảo toàn các vé đã phát hành. Mã suất không được tái sử dụng sau khi hủy.
-
-- **QT-05** – Đăng ký miễn phí bằng dữ liệu giả lập; email duy nhất sau khi bỏ khoảng trắng và chuẩn hóa chữ thường (quy ước bổ sung), không được đổi sang email đã có. Chỉ người đang đăng nhập sửa thông tin của mình; không cho tự chỉnh điểm, hạng hoặc quyền quản trị.
-
-- **QT-06** – Hạng được xác định từ điểm nguyên không âm: 0–99, 100–499, 500–999 và từ 1.000; mức giảm lần lượt 0%, 5%, 10%, 15%. Sau khi lên hạng, mức mới chỉ áp dụng cho giao dịch kế tiếp. Phân loại tuổi là thông tin hiển thị trong dữ liệu D2; phiên bản Console không xác minh giấy tờ hay thu thập dữ liệu cá nhân thật.
-
-## 7. DỮ LIỆU MẪU VÀ KẾT QUẢ MONG ĐỢI
-
-Bộ dữ liệu mẫu mở rộng phục vụ trình diễn Console, kiểm tra kết quả MC1, MC2, R1–R3 trong C++. Tất cả lịch chiếu, giá, nội dung, độ tuổi và tài khoản dưới đây là giả lập; không phải thông tin phát hành hay phân loại chính thức. Mốc thời gian kiểm thử mặc định là 08:00 ngày 05/12/2026 (UTC+7).
-
-### 7.1. Danh mục phim
-
-Danh mục có 20 phim đang chiếu (18 phim được xếp lịch vào mỗi ngày) và 2 phim sắp chiếu. P001–P003 giữ nguyên tên và thời lượng từ D2 ban đầu; P004–P022 là tên phim hư cấu phục vụ mô phỏng. Các phim đang chiếu giả định khởi chiếu 01/12/2026; hai phim sắp chiếu dự kiến 15/12 và 18/12/2026.
-
-| Mã | Tên phim | Thể loại | Phút | Tuổi | Trạng thái |
-| --- | --- | --- | --- | --- | --- |
-| P001 | Doraemon | Hoạt hình / gia đình | 105 | P | Đang chiếu |
-| P002 | Conan | Hoạt hình / trinh thám | 120 | T13 | Đang chiếu |
-| P003 | Avatar | Khoa học viễn tưởng | 180 | T13 | Đang chiếu |
-| P004 | Đường chân trời | Phiêu lưu / hành động | 115 | T13 | Đang chiếu |
-| P005 | Mùa hè năm ấy | Tình cảm / học đường | 100 | T13 | Đang chiếu |
-| P006 | Mật mã thành phố | Trinh thám / ly kỳ | 110 | T16 | Đang chiếu |
-| P007 | Vương quốc mây | Hoạt hình / kỳ ảo | 95 | P | Đang chiếu |
-| P008 | Nhà có ba người | Hài / gia đình | 100 | P | Đang chiếu |
-| P009 | Bước qua bão | Tâm lý / chính kịch | 110 | T13 | Đang chiếu |
-| P010 | Ga cuối đêm | Bí ẩn / kinh dị | 100 | T16 | Đang chiếu |
-| P011 | Nhịp điệu mùa xuân | Âm nhạc / tình cảm | 105 | P | Đang chiếu |
-| P012 | Hành tinh xanh | Tài liệu / thiên nhiên | 100 | P | Đang chiếu |
-| P013 | Đội bóng ngày mai | Thể thao / gia đình | 110 | P | Đang chiếu |
-| P014 | Huyền thoại phương Nam | Lịch sử / phiêu lưu | 115 | T13 | Đang chiếu |
-| P015 | Quán cà phê cuối phố | Hài / tình cảm | 100 | T13 | Đang chiếu |
-| P016 | Khu vườn ánh sáng | Kỳ ảo / gia đình | 100 | P | Đang chiếu |
-| P017 | Chuyến tàu ký ức | Tâm lý / bí ẩn | 110 | T13 | Đang chiếu |
-| P018 | Robot và bạn nhỏ | Hoạt hình / khoa học | 95 | P | Đang chiếu |
-| P019 | Sóng nơi xa | Tài liệu / du lịch | 105 | P | Đang chiếu |
-| P020 | Bức thư tháng mười | Tình cảm / chính kịch | 100 | T13 | Đang chiếu |
-| P021 | Ánh sao mùa đông | Hoạt hình / gia đình | 105 | P | Sắp chiếu |
-| P022 | Thành phố tương lai | Khoa học viễn tưởng | 120 | T13 | Sắp chiếu |
-
-### 7.2. Nội dung ngắn hiển thị trên thẻ phim
-
-| Mã | Nội dung giới thiệu giả lập |
-| --- | --- |
-| P001 | Hành trình khám phá và tình bạn. |
-| P002 | Một vụ án bí ẩn cần được giải mã. |
-| P003 | Khám phá thế giới ngoài Trái Đất. |
-| P004 | Một hành trình vượt qua vùng đất xa lạ. |
-| P005 | Những kỷ niệm tuổi trẻ và tình bạn. |
-| P006 | Một nhóm bạn lần theo các manh mối. |
-| P007 | Cuộc phiêu lưu trên những đảo mây. |
-| P008 | Những tình huống vui trong một gia đình. |
-| P009 | Một người trẻ tìm lại niềm tin. |
-| P010 | Bí mật của một ga tàu vắng. |
-| P011 | Hành trình theo đuổi đam mê âm nhạc. |
-| P012 | Khám phá hệ sinh thái và bảo tồn. |
-| P013 | Một đội trẻ cùng nhau vượt thử thách. |
-| P014 | Chuyến đi tìm dấu tích văn hóa. |
-| P015 | Những cuộc gặp gỡ thay đổi cuộc sống. |
-| P016 | Một khu vườn lưu giữ điều kỳ diệu. |
-| P017 | Những ký ức được nối lại qua chuyến tàu. |
-| P018 | Tình bạn giữa robot và một em nhỏ. |
-| P019 | Hành trình tìm hiểu đời sống ven biển. |
-| P020 | Một lá thư mở ra câu chuyện cũ. |
-| P021 | Cuộc hành trình tìm ánh sao. |
-| P022 | Một đô thị với những công nghệ mới. |
-
-### 7.3. Phòng chiếu và sơ đồ ghế
-
-| Mã phòng | Hàng × cột | Vị trí | Ghế VIP | Không bán | Bán được |
-| --- | --- | --- | --- | --- | --- |
+# CinemaHub · Nhóm 08 | Phân công nhiệm vụ D1–D4
+
+**DASA230179 · Cấu trúc dữ liệu và giải thuật · C++17 Console**
+
+Căn cứ theo yêu cầu học phần, mục 6, 7, 9, 10, 13 và hồ sơ `CinemaHub_Nhom08_DSA_D1_D4.md`. Bảng sau phân công theo phương án D3 hiện tại. Mỗi thành viên tự kiểm chứng và viết phần biện minh của mình trước khi chốt thiết kế.
+
+> Hồ sơ hiện ghi ba thành viên. Đề quy định 4–5 người. Hà phụ trách xác nhận với giảng viên và lưu phản hồi. Nếu bổ sung người, nhóm phải giao cả một phần kỹ thuật và một yêu cầu để người đó tự phân tích.
+
+## 1. Bảng phân công chính
+
+### 1.1. Trách nhiệm theo giai đoạn
+
+| Giai đoạn | Nguyễn Ngọc Hà · TV1 | Hà Minh Tú · TV2 | Nguyễn Khánh Toàn · TV3 |
+|---|---|---|---|
+| D1 · Cá nhân | Tự viết cách hiểu toàn đề, ví dụ hai suất cùng giờ | Tự viết cách hiểu toàn đề, ví dụ một đơn có ghế không hợp lệ | Tự viết cách hiểu toàn đề, ví dụ đơn thuộc người khác |
+| D2 · Phân tích | Tổng hợp tài liệu, đặc tả MC1 và MC2, phim và lịch, mẫu truy cập | Đặc tả R2, phòng, ghế, đơn, vé, quy tắc giao dịch | Đặc tả R1 và R3, quyền xem, hạng, điểm, doanh thu và đồng hạng |
+| D3 · Biện minh | MC1, MC2 và đồng bộ hai chỉ mục. Tổng hợp sơ đồ ba tầng | R2 và chi phí cập nhật đơn. Thiết kế lưu và khôi phục | R1, R3 và chi phí tổng hợp, xếp hạng. Phân tích trường hợp K gần số phim |
+| D4 · Cài đặt | Kho phim và suất, tìm kiếm, quản trị lịch, menu chính và ghép chương trình | Kho phòng, ghế, đơn, vé, thanh toán giả lập, điều phối ghi dữ liệu | Kho khách, đăng nhập, ưu đãi, điểm, lịch sử, thống kê |
+| D4 · Kiểm tra và bàn giao | Kiểm thử MC1/MC2, đối chứng và công cụ đo. Ghép bộ chạy từ bản tải sạch | Kiểm thử R2, lỗi ghi và nạp lại. Xác nhận giao dịch thất bại không thay đổi dữ liệu | Kiểm thử R1/R3, điểm, quyền xem và xếp hạng. Đối chiếu số liệu với Tú |
+
+D1 tối đa một trang mỗi người, thực hiện độc lập trước buổi thảo luận thiết kế đầu tiên. Ví dụ ở hàng D1 chỉ gợi ý tình huống. Với từng yêu cầu ở D3, người phụ trách phải tự trình bày Q1–Q4, so sánh bảy tiêu chí, nêu phương án bị loại, đánh đổi và điều kiện cần đổi lựa chọn. Mỗi người ghi tên ở phần của mình, có commit và ca thử tương ứng.
+
+### 1.2. Năm yêu cầu và tiêu chí bàn giao
+
+| Mã | Chủ trì | Thành phần cần viết | Phối hợp | Kết quả kiểm tra trên bộ gốc |
+|---|---|---|---|---|
+| MC1 | Hà | Tự viết bảng băm theo mã suất, xử lý đụng độ, đối chứng tuần tự | Tú cung cấp số ghế trống | SC001 trả P001, R02, 18:00, 75.000 đ, 13 ghế trống. Không tạo đơn |
+| MC2 | Hà | Sắp vị trí theo ngày, giờ, mã. Tìm nhị phân biên trái rồi lọc đến trước biên cuối | Tú cung cấp trạng thái ghế | 05/12, [18:00,22:00) trả 7 suất, giữ cả ba suất 18:00 và loại SC007 |
+| R1 | Toàn | Lọc đơn theo phiên, sắp mới nhất trước, kiểm tra chủ đơn khi mở chi tiết | Tú cung cấp đơn và vé | KH001 xem DH000005 trước DH000001, không mở được DH000002 |
+| R2 | Tú | Quản lý trạng thái ghế theo suất, kiểm tra toàn đơn và điều phối ghi | Hà xác nhận suất, Toàn cung cấp hạng và hàm tính điểm | Mua A3/A4 ở SC001 tạo 1 đơn và 2 vé, còn 11 ghế trống. Từ chối A2/A3 trên bộ gốc |
+| R3 | Toàn | Tổng hợp vé thành công theo phim, tự viết heap giới hạn K và đối chứng bằng sắp toàn bộ | Tú cung cấp vé, Hà cung cấp quan hệ suất–phim | Sau R2-01, P001 có 6 vé, toàn rạp có 16 vé và doanh thu 1.197.250 đ |
+
+### 1.3. Công việc chung có người chịu trách nhiệm cuối
+
+| Đầu việc | Chủ trì | Bàn giao và xác nhận |
+|---|---|---|
+| Xung đột R2–R3 | Tú phụ trách phần ghi, Toàn phụ trách báo cáo | Tú ghi đơn và vé một lần. Toàn tính lại từ vé thành công khi xem. Hai người cùng đối chiếu sau mua thành công và thất bại, đánh giá lại khi báo cáo được xem liên tục. |
+| Hai cấu trúc tự viết theo mục 6.2 | Hà và Toàn, mỗi người một cấu trúc | Hà kiểm tra mã trùng, mã thiếu, nhiều mã cùng ngăn. Toàn kiểm tra sàng lên/xuống, hòa vé, K=1 và K lớn. Nếu loại heap vì danh mục nhỏ, nhóm phải đánh giá lại tiêu chí hai cấu trúc trọng tâm. |
+| Nạp và lưu CSV | Tú | Hà và Toàn viết phần đọc/ghi dữ liệu mình quản lý. Tú phối hợp lưu cùng phiên bản. Hà gọi nạp khi khởi động, lưu khi thoát. Kiểm tra nghiệp vụ nằm trong core. |
+| Tích hợp | Hà | Tú và Toàn bàn giao hàm công khai, ca thử và hướng dẫn chạy. Hà ghép MC2 → MC1 → R2 → R1/R3, kiểm tra sau khi mở lại. |
+| Git và biên bản | Hà tổng hợp | Mỗi người commit bằng tài khoản riêng, ghi kết quả chạy và cập nhật biên bản theo buổi. Không suy ra tỷ lệ đóng góp từ số commit. |
+
+## 2. Dữ liệu mẫu thống nhất
+
+| Dữ liệu | Quy mô ban đầu | Mã / quy tắc | Người phụ trách |
+|---|---:|---|---|
+| Phim | 22 | P001–P022; 20 đang chiếu, 2 sắp chiếu | Hà |
+| Suất chiếu | 189 | SC001–SC189, 27 suất/ngày, 18 phim khác nhau/ngày | Hà |
+| Phòng chiếu | 6 | R01–R06 | Tú |
+| Vị trí ghế | 248 | 242 vị trí bán được, 50 ghế VIP | Tú |
+| Khách hàng | 6 | KH001–KH006 | Toàn |
+| Đơn hàng | 8 | DH000001–DH000008 | Tú |
+| Vé | 14 | V000001–V000014 | Tú |
+| Thống kê | Tính từ đơn/vé | Ban đầu 14 vé, 8 đơn, 1.047.250 VND | Toàn |
+| Benchmark | 10.000 và 100.000 suất | Tập dữ liệu sinh riêng, không trộn vào dữ liệu demo | Hà |
+
+### 2.1. Lịch chiếu
+
+| Ngày | Phim | Suất | Mã suất |
+|---|---:|---:|---|
+| 05/12/2026 | 18 | 27 | SC001–SC027 |
+| 06/12/2026 | 18 | 27 | SC028–SC054 |
+| 07/12/2026 | 18 | 27 | SC055–SC081 |
+| 08/12/2026 | 18 | 27 | SC082–SC108 |
+| 09/12/2026 | 18 | 27 | SC109–SC135 |
+| 10/12/2026 | 18 | 27 | SC136–SC162 |
+| 11/12/2026 | 18 | 27 | SC163–SC189 |
+
+Mốc thời gian giả lập mặc định: 08:00 ngày 05/12/2026 (UTC+7). Không sử dụng ngày hiện tại của máy để loại bỏ toàn bộ lịch mẫu đã qua. Các ca kiểm thử khác có thể đặt lại mốc thời gian.
+
+### 2.2. Phòng chiếu và ghế
+
+| Phòng | Hàng × cột | Vị trí | Ghế VIP | Không bán | Bán được |
+|---|---|---:|---|---|---:|
 | R01 | 6 × 8 | 48 | F1–F8 | A8 | 47 |
 | R02 | 3 × 6 | 18 | C1–C6 | A6 | 17 |
 | R03 | 6 × 10 | 60 | F1–F10 | A10 | 59 |
@@ -544,266 +79,10 @@ Danh mục có 20 phim đang chiếu (18 phim được xếp lịch vào mỗi n
 | R05 | 5 × 10 | 50 | E1–E10 | A10 | 49 |
 | R06 | 4 × 8 | 32 | D1–D8 | A8 | 31 |
 
-Hàng ghế đánh chữ A, B, C…; cột bắt đầu từ 1. Ghế hàng cuối là VIP, phụ thu 20.000 VND; ghế không bán được được quy định theo từng phòng. R02 giữ 18 vị trí và A6 không bán được như sơ đồ gốc. Trạng thái đã bán được suy ra từ vé thành công của chính suất đó; các ghế còn lại là trống.
+### 2.3. Khách hàng và điểm thành viên mẫu
 
-### 7.4. Lịch chiếu mẫu trong 7 ngày (05–11/12/2026)
-
-Mỗi ngày có 27 suất và đúng 18 mã phim khác nhau, tổng cộng 189 mã suất duy nhất. Một phim có thể chiếu nhiều suất. Các suất SC001–SC007 được giữ đúng dữ liệu gốc. Mỗi bảng ngày được sắp theo giờ bắt đầu, sau đó theo mã suất; thời gian kết thúc tính theo thời lượng. 00:00 ở cột kết thúc là đầu ngày kế tiếp. Tất cả suất ở trạng thái đã công bố, mở bán tại mốc kiểm thử, ngoại trừ các biến thể kiểm thử riêng. Đơn giá VND chưa gồm phụ thu và ưu đãi.
-
-| Ngày | Số phim | Số suất | Mã suất | Phim luân phiên |
-| --- | --- | --- | --- | --- |
-| 05/12/2026 | 18 | 27 | SC001–SC027 | P017, P018 |
-| 06/12/2026 | 18 | 27 | SC028–SC054 | P019, P020 |
-| 07/12/2026 | 18 | 27 | SC055–SC081 | P018, P019 |
-| 08/12/2026 | 18 | 27 | SC082–SC108 | P019, P020 |
-| 09/12/2026 | 18 | 27 | SC109–SC135 | P017, P018 |
-| 10/12/2026 | 18 | 27 | SC136–SC162 | P019, P020 |
-| 11/12/2026 | 18 | 27 | SC163–SC189 | P017, P018 |
-
-#### 7.4.1. Lịch ngày 05/12/2026 – 18 phim, 27 suất
-
-| Mã suất | Mã phim | Tên phim | Phòng | Bắt đầu | Kết thúc | Giá (đ) |
-| --- | --- | --- | --- | --- | --- | --- |
-| SC002 | P002 | Conan | R01 | 09:30 | 11:30 | 75.000 |
-| SC011 | P007 | Vương quốc mây | R02 | 09:30 | 11:05 | 65.000 |
-| SC013 | P009 | Bước qua bão | R03 | 09:30 | 11:20 | 65.000 |
-| SC016 | P012 | Hành tinh xanh | R04 | 10:00 | 11:40 | 65.000 |
-| SC020 | P016 | Khu vườn ánh sáng | R05 | 10:00 | 11:40 | 65.000 |
-| SC024 | P005 | Mùa hè năm ấy | R06 | 10:00 | 11:40 | 65.000 |
-| SC008 | P004 | Đường chân trời | R01 | 12:00 | 13:55 | 75.000 |
-| SC014 | P010 | Ga cuối đêm | R03 | 12:00 | 13:40 | 75.000 |
-| SC017 | P013 | Đội bóng ngày mai | R04 | 12:30 | 14:20 | 75.000 |
-| SC021 | P017 | Chuyến tàu ký ức | R05 | 13:00 | 14:50 | 75.000 |
-| SC025 | P007 | Vương quốc mây | R06 | 13:00 | 14:35 | 75.000 |
-| SC004 | P001 | Doraemon | R02 | 13:30 | 15:15 | 75.000 |
-| SC009 | P005 | Mùa hè năm ấy | R01 | 14:30 | 16:10 | 75.000 |
-| SC015 | P011 | Nhịp điệu mùa xuân | R03 | 14:30 | 16:15 | 75.000 |
-| SC018 | P014 | Huyền thoại phương Nam | R04 | 15:00 | 16:55 | 80.000 |
-| SC012 | P008 | Nhà có ba người | R02 | 15:45 | 17:25 | 75.000 |
-| SC022 | P018 | Robot và bạn nhỏ | R05 | 16:00 | 17:35 | 80.000 |
-| SC026 | P008 | Nhà có ba người | R06 | 16:00 | 17:40 | 80.000 |
-| SC010 | P006 | Mật mã thành phố | R01 | 16:30 | 18:20 | 80.000 |
-| SC001 | P001 | Doraemon | R02 | 18:00 | 19:45 | 75.000 |
-| SC006 | P003 | Avatar | R03 | 18:00 | 21:00 | 90.000 |
-| SC019 | P015 | Quán cà phê cuối phố | R04 | 18:00 | 19:40 | 85.000 |
-| SC005 | P002 | Conan | R01 | 19:00 | 21:00 | 75.000 |
-| SC023 | P004 | Đường chân trời | R05 | 19:00 | 20:55 | 85.000 |
-| SC027 | P009 | Bước qua bão | R06 | 20:00 | 21:50 | 85.000 |
-| SC003 | P003 | Avatar | R02 | 20:30 | 23:30 | 90.000 |
-| SC007 | P002 | Conan | R01 | 22:00 | 00:00 | 75.000 |
-
-Ghi chú: các suất trong cùng phòng cách nhau tối thiểu 15 phút sau khi phim kết thúc; mã phim tra tại mục 7.1.
-
-#### 7.4.2. Lịch ngày 06/12/2026 – 18 phim, 27 suất
-
-| Mã suất | Mã phim | Tên phim | Phòng | Bắt đầu | Kết thúc | Giá (đ) |
-| --- | --- | --- | --- | --- | --- | --- |
-| SC029 | P002 | Conan | R01 | 09:30 | 11:30 | 75.000 |
-| SC038 | P007 | Vương quốc mây | R02 | 09:30 | 11:05 | 65.000 |
-| SC040 | P009 | Bước qua bão | R03 | 09:30 | 11:20 | 65.000 |
-| SC043 | P012 | Hành tinh xanh | R04 | 10:05 | 11:45 | 65.000 |
-| SC047 | P016 | Khu vườn ánh sáng | R05 | 10:05 | 11:45 | 65.000 |
-| SC051 | P005 | Mùa hè năm ấy | R06 | 10:05 | 11:45 | 65.000 |
-| SC035 | P004 | Đường chân trời | R01 | 12:00 | 13:55 | 75.000 |
-| SC041 | P010 | Ga cuối đêm | R03 | 12:00 | 13:40 | 75.000 |
-| SC044 | P013 | Đội bóng ngày mai | R04 | 12:35 | 14:25 | 75.000 |
-| SC048 | P019 | Sóng nơi xa | R05 | 13:05 | 14:50 | 75.000 |
-| SC052 | P007 | Vương quốc mây | R06 | 13:05 | 14:40 | 75.000 |
-| SC031 | P001 | Doraemon | R02 | 13:30 | 15:15 | 75.000 |
-| SC036 | P005 | Mùa hè năm ấy | R01 | 14:30 | 16:10 | 75.000 |
-| SC042 | P011 | Nhịp điệu mùa xuân | R03 | 14:30 | 16:15 | 75.000 |
-| SC045 | P014 | Huyền thoại phương Nam | R04 | 15:05 | 17:00 | 80.000 |
-| SC039 | P008 | Nhà có ba người | R02 | 15:45 | 17:25 | 75.000 |
-| SC049 | P020 | Bức thư tháng mười | R05 | 16:05 | 17:45 | 80.000 |
-| SC053 | P008 | Nhà có ba người | R06 | 16:05 | 17:45 | 80.000 |
-| SC037 | P006 | Mật mã thành phố | R01 | 16:30 | 18:20 | 80.000 |
-| SC028 | P001 | Doraemon | R02 | 18:00 | 19:45 | 75.000 |
-| SC033 | P003 | Avatar | R03 | 18:00 | 21:00 | 90.000 |
-| SC046 | P015 | Quán cà phê cuối phố | R04 | 18:05 | 19:45 | 85.000 |
-| SC032 | P002 | Conan | R01 | 19:00 | 21:00 | 75.000 |
-| SC050 | P004 | Đường chân trời | R05 | 19:05 | 21:00 | 85.000 |
-| SC054 | P009 | Bước qua bão | R06 | 20:05 | 21:55 | 85.000 |
-| SC030 | P003 | Avatar | R02 | 20:30 | 23:30 | 90.000 |
-| SC034 | P002 | Conan | R01 | 22:00 | 00:00 | 75.000 |
-
-Ghi chú: các suất trong cùng phòng cách nhau tối thiểu 15 phút sau khi phim kết thúc; mã phim tra tại mục 7.1.
-
-#### 7.4.3. Lịch ngày 07/12/2026 – 18 phim, 27 suất
-
-| Mã suất | Mã phim | Tên phim | Phòng | Bắt đầu | Kết thúc | Giá (đ) |
-| --- | --- | --- | --- | --- | --- | --- |
-| SC056 | P002 | Conan | R01 | 09:30 | 11:30 | 75.000 |
-| SC065 | P007 | Vương quốc mây | R02 | 09:30 | 11:05 | 65.000 |
-| SC067 | P009 | Bước qua bão | R03 | 09:30 | 11:20 | 65.000 |
-| SC070 | P012 | Hành tinh xanh | R04 | 10:10 | 11:50 | 65.000 |
-| SC074 | P016 | Khu vườn ánh sáng | R05 | 10:10 | 11:50 | 65.000 |
-| SC078 | P005 | Mùa hè năm ấy | R06 | 10:10 | 11:50 | 65.000 |
-| SC062 | P004 | Đường chân trời | R01 | 12:00 | 13:55 | 75.000 |
-| SC068 | P010 | Ga cuối đêm | R03 | 12:00 | 13:40 | 75.000 |
-| SC071 | P013 | Đội bóng ngày mai | R04 | 12:40 | 14:30 | 75.000 |
-| SC075 | P019 | Sóng nơi xa | R05 | 13:10 | 14:55 | 75.000 |
-| SC079 | P007 | Vương quốc mây | R06 | 13:10 | 14:45 | 75.000 |
-| SC058 | P001 | Doraemon | R02 | 13:30 | 15:15 | 75.000 |
-| SC063 | P005 | Mùa hè năm ấy | R01 | 14:30 | 16:10 | 75.000 |
-| SC069 | P011 | Nhịp điệu mùa xuân | R03 | 14:30 | 16:15 | 75.000 |
-| SC072 | P014 | Huyền thoại phương Nam | R04 | 15:10 | 17:05 | 80.000 |
-| SC066 | P008 | Nhà có ba người | R02 | 15:45 | 17:25 | 75.000 |
-| SC076 | P018 | Robot và bạn nhỏ | R05 | 16:10 | 17:45 | 80.000 |
-| SC080 | P008 | Nhà có ba người | R06 | 16:10 | 17:50 | 80.000 |
-| SC064 | P006 | Mật mã thành phố | R01 | 16:30 | 18:20 | 80.000 |
-| SC055 | P001 | Doraemon | R02 | 18:00 | 19:45 | 75.000 |
-| SC060 | P003 | Avatar | R03 | 18:00 | 21:00 | 90.000 |
-| SC073 | P015 | Quán cà phê cuối phố | R04 | 18:10 | 19:50 | 85.000 |
-| SC059 | P002 | Conan | R01 | 19:00 | 21:00 | 75.000 |
-| SC077 | P004 | Đường chân trời | R05 | 19:10 | 21:05 | 85.000 |
-| SC081 | P009 | Bước qua bão | R06 | 20:10 | 22:00 | 85.000 |
-| SC057 | P003 | Avatar | R02 | 20:30 | 23:30 | 90.000 |
-| SC061 | P002 | Conan | R01 | 22:00 | 00:00 | 75.000 |
-
-Ghi chú: các suất trong cùng phòng cách nhau tối thiểu 15 phút sau khi phim kết thúc; mã phim tra tại mục 7.1.
-
-#### 7.4.4. Lịch ngày 08/12/2026 – 18 phim, 27 suất
-
-| Mã suất | Mã phim | Tên phim | Phòng | Bắt đầu | Kết thúc | Giá (đ) |
-| --- | --- | --- | --- | --- | --- | --- |
-| SC083 | P002 | Conan | R01 | 09:30 | 11:30 | 75.000 |
-| SC092 | P007 | Vương quốc mây | R02 | 09:30 | 11:05 | 65.000 |
-| SC094 | P009 | Bước qua bão | R03 | 09:30 | 11:20 | 65.000 |
-| SC097 | P012 | Hành tinh xanh | R04 | 10:00 | 11:40 | 65.000 |
-| SC101 | P016 | Khu vườn ánh sáng | R05 | 10:00 | 11:40 | 65.000 |
-| SC105 | P005 | Mùa hè năm ấy | R06 | 10:00 | 11:40 | 65.000 |
-| SC089 | P004 | Đường chân trời | R01 | 12:00 | 13:55 | 75.000 |
-| SC095 | P010 | Ga cuối đêm | R03 | 12:00 | 13:40 | 75.000 |
-| SC098 | P013 | Đội bóng ngày mai | R04 | 12:30 | 14:20 | 75.000 |
-| SC102 | P019 | Sóng nơi xa | R05 | 13:00 | 14:45 | 75.000 |
-| SC106 | P007 | Vương quốc mây | R06 | 13:00 | 14:35 | 75.000 |
-| SC085 | P001 | Doraemon | R02 | 13:30 | 15:15 | 75.000 |
-| SC090 | P005 | Mùa hè năm ấy | R01 | 14:30 | 16:10 | 75.000 |
-| SC096 | P011 | Nhịp điệu mùa xuân | R03 | 14:30 | 16:15 | 75.000 |
-| SC099 | P014 | Huyền thoại phương Nam | R04 | 15:00 | 16:55 | 80.000 |
-| SC093 | P008 | Nhà có ba người | R02 | 15:45 | 17:25 | 75.000 |
-| SC103 | P020 | Bức thư tháng mười | R05 | 16:00 | 17:40 | 80.000 |
-| SC107 | P008 | Nhà có ba người | R06 | 16:00 | 17:40 | 80.000 |
-| SC091 | P006 | Mật mã thành phố | R01 | 16:30 | 18:20 | 80.000 |
-| SC082 | P001 | Doraemon | R02 | 18:00 | 19:45 | 75.000 |
-| SC087 | P003 | Avatar | R03 | 18:00 | 21:00 | 90.000 |
-| SC100 | P015 | Quán cà phê cuối phố | R04 | 18:00 | 19:40 | 85.000 |
-| SC086 | P002 | Conan | R01 | 19:00 | 21:00 | 75.000 |
-| SC104 | P004 | Đường chân trời | R05 | 19:00 | 20:55 | 85.000 |
-| SC108 | P009 | Bước qua bão | R06 | 20:00 | 21:50 | 85.000 |
-| SC084 | P003 | Avatar | R02 | 20:30 | 23:30 | 90.000 |
-| SC088 | P002 | Conan | R01 | 22:00 | 00:00 | 75.000 |
-
-Ghi chú: các suất trong cùng phòng cách nhau tối thiểu 15 phút sau khi phim kết thúc; mã phim tra tại mục 7.1.
-
-#### 7.4.5. Lịch ngày 09/12/2026 – 18 phim, 27 suất
-
-| Mã suất | Mã phim | Tên phim | Phòng | Bắt đầu | Kết thúc | Giá (đ) |
-| --- | --- | --- | --- | --- | --- | --- |
-| SC110 | P002 | Conan | R01 | 09:30 | 11:30 | 75.000 |
-| SC119 | P007 | Vương quốc mây | R02 | 09:30 | 11:05 | 65.000 |
-| SC121 | P009 | Bước qua bão | R03 | 09:30 | 11:20 | 65.000 |
-| SC124 | P012 | Hành tinh xanh | R04 | 10:05 | 11:45 | 65.000 |
-| SC128 | P016 | Khu vườn ánh sáng | R05 | 10:05 | 11:45 | 65.000 |
-| SC132 | P005 | Mùa hè năm ấy | R06 | 10:05 | 11:45 | 65.000 |
-| SC116 | P004 | Đường chân trời | R01 | 12:00 | 13:55 | 75.000 |
-| SC122 | P010 | Ga cuối đêm | R03 | 12:00 | 13:40 | 75.000 |
-| SC125 | P013 | Đội bóng ngày mai | R04 | 12:35 | 14:25 | 75.000 |
-| SC129 | P017 | Chuyến tàu ký ức | R05 | 13:05 | 14:55 | 75.000 |
-| SC133 | P007 | Vương quốc mây | R06 | 13:05 | 14:40 | 75.000 |
-| SC112 | P001 | Doraemon | R02 | 13:30 | 15:15 | 75.000 |
-| SC117 | P005 | Mùa hè năm ấy | R01 | 14:30 | 16:10 | 75.000 |
-| SC123 | P011 | Nhịp điệu mùa xuân | R03 | 14:30 | 16:15 | 75.000 |
-| SC126 | P014 | Huyền thoại phương Nam | R04 | 15:05 | 17:00 | 80.000 |
-| SC120 | P008 | Nhà có ba người | R02 | 15:45 | 17:25 | 75.000 |
-| SC130 | P018 | Robot và bạn nhỏ | R05 | 16:05 | 17:40 | 80.000 |
-| SC134 | P008 | Nhà có ba người | R06 | 16:05 | 17:45 | 80.000 |
-| SC118 | P006 | Mật mã thành phố | R01 | 16:30 | 18:20 | 80.000 |
-| SC109 | P001 | Doraemon | R02 | 18:00 | 19:45 | 75.000 |
-| SC114 | P003 | Avatar | R03 | 18:00 | 21:00 | 90.000 |
-| SC127 | P015 | Quán cà phê cuối phố | R04 | 18:05 | 19:45 | 85.000 |
-| SC113 | P002 | Conan | R01 | 19:00 | 21:00 | 75.000 |
-| SC131 | P004 | Đường chân trời | R05 | 19:05 | 21:00 | 85.000 |
-| SC135 | P009 | Bước qua bão | R06 | 20:05 | 21:55 | 85.000 |
-| SC111 | P003 | Avatar | R02 | 20:30 | 23:30 | 90.000 |
-| SC115 | P002 | Conan | R01 | 22:00 | 00:00 | 75.000 |
-
-Ghi chú: các suất trong cùng phòng cách nhau tối thiểu 15 phút sau khi phim kết thúc; mã phim tra tại mục 7.1.
-
-#### 7.4.6. Lịch ngày 10/12/2026 – 18 phim, 27 suất
-
-| Mã suất | Mã phim | Tên phim | Phòng | Bắt đầu | Kết thúc | Giá (đ) |
-| --- | --- | --- | --- | --- | --- | --- |
-| SC137 | P002 | Conan | R01 | 09:30 | 11:30 | 75.000 |
-| SC146 | P007 | Vương quốc mây | R02 | 09:30 | 11:05 | 65.000 |
-| SC148 | P009 | Bước qua bão | R03 | 09:30 | 11:20 | 65.000 |
-| SC151 | P012 | Hành tinh xanh | R04 | 10:10 | 11:50 | 65.000 |
-| SC155 | P016 | Khu vườn ánh sáng | R05 | 10:10 | 11:50 | 65.000 |
-| SC159 | P005 | Mùa hè năm ấy | R06 | 10:10 | 11:50 | 65.000 |
-| SC143 | P004 | Đường chân trời | R01 | 12:00 | 13:55 | 75.000 |
-| SC149 | P010 | Ga cuối đêm | R03 | 12:00 | 13:40 | 75.000 |
-| SC152 | P013 | Đội bóng ngày mai | R04 | 12:40 | 14:30 | 75.000 |
-| SC156 | P019 | Sóng nơi xa | R05 | 13:10 | 14:55 | 75.000 |
-| SC160 | P007 | Vương quốc mây | R06 | 13:10 | 14:45 | 75.000 |
-| SC139 | P001 | Doraemon | R02 | 13:30 | 15:15 | 75.000 |
-| SC144 | P005 | Mùa hè năm ấy | R01 | 14:30 | 16:10 | 75.000 |
-| SC150 | P011 | Nhịp điệu mùa xuân | R03 | 14:30 | 16:15 | 75.000 |
-| SC153 | P014 | Huyền thoại phương Nam | R04 | 15:10 | 17:05 | 80.000 |
-| SC147 | P008 | Nhà có ba người | R02 | 15:45 | 17:25 | 75.000 |
-| SC157 | P020 | Bức thư tháng mười | R05 | 16:10 | 17:50 | 80.000 |
-| SC161 | P008 | Nhà có ba người | R06 | 16:10 | 17:50 | 80.000 |
-| SC145 | P006 | Mật mã thành phố | R01 | 16:30 | 18:20 | 80.000 |
-| SC136 | P001 | Doraemon | R02 | 18:00 | 19:45 | 75.000 |
-| SC141 | P003 | Avatar | R03 | 18:00 | 21:00 | 90.000 |
-| SC154 | P015 | Quán cà phê cuối phố | R04 | 18:10 | 19:50 | 85.000 |
-| SC140 | P002 | Conan | R01 | 19:00 | 21:00 | 75.000 |
-| SC158 | P004 | Đường chân trời | R05 | 19:10 | 21:05 | 85.000 |
-| SC162 | P009 | Bước qua bão | R06 | 20:10 | 22:00 | 85.000 |
-| SC138 | P003 | Avatar | R02 | 20:30 | 23:30 | 90.000 |
-| SC142 | P002 | Conan | R01 | 22:00 | 00:00 | 75.000 |
-
-Ghi chú: các suất trong cùng phòng cách nhau tối thiểu 15 phút sau khi phim kết thúc; mã phim tra tại mục 7.1.
-
-#### 7.4.7. Lịch ngày 11/12/2026 – 18 phim, 27 suất
-
-| Mã suất | Mã phim | Tên phim | Phòng | Bắt đầu | Kết thúc | Giá (đ) |
-| --- | --- | --- | --- | --- | --- | --- |
-| SC164 | P002 | Conan | R01 | 09:30 | 11:30 | 75.000 |
-| SC173 | P007 | Vương quốc mây | R02 | 09:30 | 11:05 | 65.000 |
-| SC175 | P009 | Bước qua bão | R03 | 09:30 | 11:20 | 65.000 |
-| SC178 | P012 | Hành tinh xanh | R04 | 10:00 | 11:40 | 65.000 |
-| SC182 | P016 | Khu vườn ánh sáng | R05 | 10:00 | 11:40 | 65.000 |
-| SC186 | P005 | Mùa hè năm ấy | R06 | 10:00 | 11:40 | 65.000 |
-| SC170 | P004 | Đường chân trời | R01 | 12:00 | 13:55 | 75.000 |
-| SC176 | P010 | Ga cuối đêm | R03 | 12:00 | 13:40 | 75.000 |
-| SC179 | P013 | Đội bóng ngày mai | R04 | 12:30 | 14:20 | 75.000 |
-| SC183 | P017 | Chuyến tàu ký ức | R05 | 13:00 | 14:50 | 75.000 |
-| SC187 | P007 | Vương quốc mây | R06 | 13:00 | 14:35 | 75.000 |
-| SC166 | P001 | Doraemon | R02 | 13:30 | 15:15 | 75.000 |
-| SC171 | P005 | Mùa hè năm ấy | R01 | 14:30 | 16:10 | 75.000 |
-| SC177 | P011 | Nhịp điệu mùa xuân | R03 | 14:30 | 16:15 | 75.000 |
-| SC180 | P014 | Huyền thoại phương Nam | R04 | 15:00 | 16:55 | 80.000 |
-| SC174 | P008 | Nhà có ba người | R02 | 15:45 | 17:25 | 75.000 |
-| SC184 | P018 | Robot và bạn nhỏ | R05 | 16:00 | 17:35 | 80.000 |
-| SC188 | P008 | Nhà có ba người | R06 | 16:00 | 17:40 | 80.000 |
-| SC172 | P006 | Mật mã thành phố | R01 | 16:30 | 18:20 | 80.000 |
-| SC163 | P001 | Doraemon | R02 | 18:00 | 19:45 | 75.000 |
-| SC168 | P003 | Avatar | R03 | 18:00 | 21:00 | 90.000 |
-| SC181 | P015 | Quán cà phê cuối phố | R04 | 18:00 | 19:40 | 85.000 |
-| SC167 | P002 | Conan | R01 | 19:00 | 21:00 | 75.000 |
-| SC185 | P004 | Đường chân trời | R05 | 19:00 | 20:55 | 85.000 |
-| SC189 | P009 | Bước qua bão | R06 | 20:00 | 21:50 | 85.000 |
-| SC165 | P003 | Avatar | R02 | 20:30 | 23:30 | 90.000 |
-| SC169 | P002 | Conan | R01 | 22:00 | 00:00 | 75.000 |
-
-Ghi chú: các suất trong cùng phòng cách nhau tối thiểu 15 phút sau khi phim kết thúc; mã phim tra tại mục 7.1.
-
-### 7.5. Khách hàng và số dư điểm mẫu
-
-Các tài khoản KH001–KH006 là bản ghi giả lập, sử dụng email miền example.test; không có dữ liệu cá nhân thật. Điểm đầu kỳ là giá trị khởi tạo độc lập để thử phân hạng, không suy ra từ các vé mẫu. Điểm hiện tại được cộng từ các vé ở mục 7.6. Tên hiển thị lần lượt là Khách mẫu 01–06; số điện thoại để trống trong bộ mẫu. KH006 chưa có đơn.
-
-| Mã khách | Email giả lập | Điểm đầu | Điểm hiện tại | Hạng hiện tại |
-| --- | --- | --- | --- | --- |
+| Mã khách | Email giả lập | Điểm đầu kỳ | Điểm hiện tại | Hạng hiện tại |
+|---|---|---:|---:|---|
 | KH001 | kh001@example.test | 0 | 25 | STANDARD |
 | KH002 | kh002@example.test | 98 | 119 | SILVER |
 | KH003 | kh003@example.test | 480 | 512 | GOLD |
@@ -811,199 +90,311 @@ Các tài khoản KH001–KH006 là bản ghi giả lập, sử dụng email mi�
 | KH005 | kh005@example.test | 1000 | 1016 | VIP |
 | KH006 | kh006@example.test | 0 | 0 | STANDARD |
 
-### 7.6. Đơn đặt vé và vé điện tử liên kết
+Khởi tạo từ điểm đầu kỳ rồi cộng điểm theo vé mẫu đúng một lần, hoặc nạp thẳng điểm hiện tại; không làm cả hai. Các ví dụ lịch sử/top K rời ở mục 4 D2 không được trộn với bộ dữ liệu liên kết tại mục 7.
 
-Tất cả các đơn sau là giao dịch đã thành công, được mua trước ngày chiếu. Thời điểm mua thuộc năm 2026; số tiền đã giảm theo hạng trước khi mua. Dữ liệu không bao gồm đơn thất bại.
+### 2.4. Quy tắc nghiệp vụ dùng chung
 
-| Mã đơn | Khách | Mã suất | Mua (ngày giờ) | Ghế | Thực trả (đ) | Điểm + |
-| --- | --- | --- | --- | --- | --- | --- |
-| DH000001 | KH001 | SC002 | 03/12 09:00 | A1 | 75.000 | 7 |
-| DH000002 | KH002 | SC001 | 03/12 10:00 | A2 | 75.000 | 7 |
-| DH000003 | KH003 | SC001 | 03/12 11:00 | B3, B4 | 142.500 | 14 |
-| DH000004 | KH004 | SC001 | 03/12 12:00 | C5 | 85.500 | 8 |
-| DH000005 | KH001 | SC006 | 04/12 09:00 | E3, E4 | 180.000 | 18 |
-| DH000006 | KH005 | SC008 | 04/12 10:00 | F1, F2 | 161.500 | 16 |
-| DH000007 | KH002 | SC009 | 04/12 11:00 | B1, B2 | 142.500 | 14 |
-| DH000008 | KH003 | SC013 | 04/12 12:00 | A1, A2, A3 | 185.250 | 18 |
+- Rạp hoạt động 09:00–00:30 hôm sau. Hai suất cùng phòng không chồng lấn, phải cách nhau ít nhất 15 phút dọn phòng. Suất cuối phải kết thúc và dọn xong trước hoặc đúng 00:30 hôm sau.
+- Giá cơ bản lấy theo suất (65.000–90.000 VND); ghế VIP phụ thu 20.000 VND; ghế thường không phụ thu.
+- Không cho sửa/hủy lịch, phòng hoặc giá của suất đã bán vé; không xóa vật lý bản ghi đã được tham chiếu. Chỉ sửa/hủy suất tương lai chưa bán vé nếu hợp lệ.
+- Ghế được xác định theo cặp `(maSuat, maGhe)`; mã ghế của hai suất khác nhau độc lập. Trạng thái đã bán được tái tạo từ vé mẫu; không nhập một bộ số ghế đã bán khác.
+- Chỉ mua suất đã công bố, còn mở bán, chưa bắt đầu, chưa hủy và còn ghế hợp lệ. Chọn ghế không đồng nghĩa với bán ghế.
+- Một đơn thuộc đúng một khách và một suất, có ít nhất một vé. Mỗi vé ứng với một ghế. Không hủy/đổi/hoàn tiền trong phạm vi D2.
+- Mua nhiều ghế phải thành công toàn bộ hoặc không ghi nhận gì; thanh toán thất bại không đổi ghế, đơn, vé, điểm và thống kê.
+- Giá thực trả từng vé = làm tròn xuống `(giaCoBan + phuThu) × (1 - tyLeGiam)`. Có thể tính bằng số nguyên: `(giaCoBan + phuThu) * (100 - phanTramGiam) / 100`.
+- Điểm của từng vé = `giaThucTra / 10000` (chia nguyên); cộng điểm sau khi mua thành công. Dùng hạng trước giao dịch cho toàn bộ vé của đơn.
+- Doanh thu = tổng tiền thực trả của vé thành công theo thời điểm mua; tỷ lệ lấp đầy = số ghế đã bán / số ghế bán được (không có ghế bán được thì N/A).
 
-#### Chi tiết vé điện tử (mỗi vé tương ứng một ghế)
+| Hạng | Điểm | Giảm giá |
+|---|---|---:|
+| STANDARD | 0–99 | 0% |
+| SILVER | 100–499 | 5% |
+| GOLD | 500–999 | 10% |
+| VIP | Từ 1.000 | 15% |
 
-| Mã vé | Mã đơn | Mã suất | Ghế | Phụ thu | Thực trả | Điểm |
-| --- | --- | --- | --- | --- | --- | --- |
-| V000001 | DH000001 | SC002 | A1 | 0 | 75.000 | 7 |
-| V000002 | DH000002 | SC001 | A2 | 0 | 75.000 | 7 |
-| V000003 | DH000003 | SC001 | B3 | 0 | 71.250 | 7 |
-| V000004 | DH000003 | SC001 | B4 | 0 | 71.250 | 7 |
-| V000005 | DH000004 | SC001 | C5 | 20.000 | 85.500 | 8 |
-| V000006 | DH000005 | SC006 | E3 | 0 | 90.000 | 9 |
-| V000007 | DH000005 | SC006 | E4 | 0 | 90.000 | 9 |
-| V000008 | DH000006 | SC008 | F1 | 20.000 | 80.750 | 8 |
-| V000009 | DH000006 | SC008 | F2 | 20.000 | 80.750 | 8 |
-| V000010 | DH000007 | SC009 | B1 | 0 | 71.250 | 7 |
-| V000011 | DH000007 | SC009 | B2 | 0 | 71.250 | 7 |
-| V000012 | DH000008 | SC013 | A1 | 0 | 61.750 | 6 |
-| V000013 | DH000008 | SC013 | A2 | 0 | 61.750 | 6 |
-| V000014 | DH000008 | SC013 | A3 | 0 | 61.750 | 6 |
+## 3. Quy tắc đặt tên chung
 
-Tổng khởi tạo: 8 đơn, 14 vé, doanh thu 1.047.250 VND. Tất cả vé có trạng thái đã phát hành (chưa đánh dấu sử dụng). Mỗi ghế đã bán được lấy từ đúng một vé, không nhập số ghế đã bán bằng tay.
+**Tên hàm, biến, struct, file: tiếng Việt không dấu. Chú thích và báo cáo: tiếng Việt có dấu.** Các từ khóa/thư viện C++ (`int`, `void`, `struct`, `return`, `std::vector`, `std::string`, `std::cout`, `std::cin`, `std::unordered_map`...) giữ nguyên.
 
-### 7.7. Kết quả mong đợi với dữ liệu liên kết
+| Thành phần | Quy tắc | Ví dụ |
+|---|---|---|
+| Hàm | camelCase, động từ + đối tượng | `timSuatChieuTheoMa()` |
+| Biến | camelCase, mô tả ý nghĩa | `maSuat`, `danhSachPhim` |
+| Struct/class/enum | PascalCase | `SuatChieu`, `TrangThaiGhe` |
+| Hằng số / giá trị enum | Viết hoa, ngăn bằng `_` | `PHU_THU_VIP`, `DA_BAN` |
+| File | PascalCase, không dấu, không khoảng trắng | `QuanLyDatVe.cpp` |
+| File chương trình chính | Theo quy ước phổ biến | `main.cpp` |
+| Chú thích | Tiếng Việt có dấu, giải thích lý do xử lý | `// Kiểm tra lại ghế trước khi ghi nhận giao dịch` |
 
-| Mã kiểm thử | Đầu vào / thao tác | Kết quả mong đợi |
-| --- | --- | --- |
-| MC1-01 | Chọn SC001 | P001, R02, 18:00–19:45 ngày 05/12, 75.000 đ, 13 ghế trống. Chưa tạo đơn. |
-| MC1-02 | Chọn SC006 cùng giờ | P003, R03, 18:00–21:00; không nhầm SC001. |
-| MC2-01 | 05/12, [18:00, 22:00) | 7 suất: SC001, SC006, SC019, SC005, SC023, SC027, SC003. Loại SC007. |
-| MC2-02 | 05/12, cả ngày; lọc P002 | 3 suất: SC002, SC005, SC007 theo giờ. |
-| MC2-03 | 06/12, cả ngày | 27 suất, 18 phim; không lẫn mã suất của 05/12. |
-| R1-01 | KH001 mở lịch sử | DH000005 → DH000001; KH006 không có đơn. |
-| R1-02 | KH001 mở DH000002 | Từ chối vì đơn thuộc KH002. |
-| R2-01 | KH001 mua A3, A4 ở SC001, thanh toán thành công | Tạo DH000009 và hai vé V000015–V000016 (quy ước mã tiếp theo); tổng 150.000 đ, +14 điểm; 11 trống, 6 đã bán. |
-| R2-02 | Thử mua A2/A3, A3/A3 hoặc A6 ở SC001 | Từ chối toàn bộ; không cập nhật ghế, đơn, điểm, thống kê. |
-| R2-03 | Mua ghế hợp lệ nhưng thanh toán thất bại | Không tạo đơn/vé, không cập nhật dữ liệu. |
-| R3-01 | Top K=5 trước giao dịch mới | P001: 4; P009: 3; P003: 2; P004: 2; P005: 2. |
-| R3-02 | Sau R2-01 | P001 tăng từ 4 lên 6 vé, đứng đầu; tổng 16 vé, 9 đơn; doanh thu 1.197.250 đ. |
-| R3-03 | K=0, K=100, hai phim bằng vé | K=0 báo lỗi; K=100 trả toàn bộ phim có vé; bằng vé sắp mã tăng. |
+### 3.1. Từ vựng thống nhất
 
-Top toàn bộ ban đầu: P001: 4 vé; P009: 3 vé; P003: 2 vé; P004: 2 vé; P005: 2 vé; P002: 1 vé. Khi kiểm thử từng ca độc lập, phải nạp lại trạng thái gốc. Nếu kiểm thử liên tiếp, cập nhật kỳ vọng theo giao dịch thành công trước đó.
+| Không dùng lẫn lộn | Tên thống nhất |
+|---|---|
+| Movie, film | `Phim` |
+| Showtime, schedule | `SuatChieu` |
+| Room, cinemaRoom | `PhongChieu` |
+| Seat | `Ghe` |
+| SeatStatus | `TrangThaiGhe` |
+| Customer, user | `KhachHang` |
+| Booking, order | `DonHang` |
+| Ticket | `Ve` |
+| Statistics | `ThongKe` |
+| Membership | `ThanhVien`, `HangThanhVien` |
 
-### 7.8. Tình huống biên và dữ liệu sai dùng để kiểm thử
+Tiền dùng `int` cho đơn giá và `long long` cho tổng tiền/doanh thu. Mã dùng `std::string` để giữ số 0 đầu. Ngày lưu dạng `YYYY-MM-DD`, giờ `HH:MM` hoặc mốc phút chuẩn hóa; khi hiển thị có thể đổi sang `DD/MM/YYYY`. Không so sánh chuỗi ngày dạng `DD/MM/YYYY` trực tiếp để sắp xếp. Thời điểm kết thúc qua nửa đêm phải mang ngày kế tiếp.
 
-| Biến thể (không ghi vào dữ liệu gốc) | Kết quả yêu cầu |
-| --- | --- |
-| Suất SC001 bị đóng bán; suất hết ghế | MC1 vẫn trả đúng thông tin; không cho tiếp tục mua. MC2 vẫn có thể hiển thị nếu đã công bố và chưa hủy/chưa bắt đầu. |
-| SC011 bị hủy hoặc chưa công bố | Suất chưa có vé; không xuất hiện trong MC2, MC1 trả đúng trạng thái và không cho mua. |
-| Đổi mốc kiểm thử sang 19:00 ngày 05/12 | Không trả các suất có giờ bắt đầu ≤ mốc kiểm thử; SC001 không được mua. |
-| Thêm suất R02 lúc 19:50 ngày 05/12 | Từ chối do SC001 kết thúc 19:45, dọn đến 20:00. |
-| Trùng mã SC001 hoặc mã phim không tồn tại | Từ chối thêm dữ liệu; không ghi đè bản ghi hợp lệ. |
-| Giá hoặc thời lượng âm; ghế ngoài sơ đồ | Từ chối dữ liệu không hợp lệ. |
-| Sửa phòng/giờ của SC001 đã có vé | Từ chối cập nhật để bảo toàn vé đã phát hành. |
+### 3.2. Tên biến và trường dữ liệu
 
-### 7.9. Ràng buộc kiểm thử bộ dữ liệu và ca biên bổ sung
+| Tên | Kiểu đề xuất | Ý nghĩa |
+|---|---|---|
+| `maPhim`, `maSuat`, `maPhong`, `maGhe` | string | Mã phim, suất, phòng, ghế |
+| `maKhachHang`, `maDonHang`, `maVe` | string | Mã khách, đơn, vé |
+| `tenPhim`, `theLoai`, `noiDung`, `doTuoi` | string | Thông tin phim |
+| `ngayChieu`, `gioBatDau`, `gioKetThuc` | string hoặc kiểu thời gian thống nhất | Lịch chiếu |
+| `thoiLuong`, `soHang`, `soCot` | int | Phút, kích thước phòng |
+| `giaVe`, `phuThu`, `giaThucTra` | int | Số tiền VND từng vé |
+| `tongTien`, `doanhThu` | long long | Tổng tiền |
+| `diemTichLuy`, `soGheTrong`, `soVeDaBan` | int | Điểm và số lượng |
+| `danhSachPhim`, `danhSachSuatChieu` | vector hoặc kiểu đã chốt | Dữ liệu phim, suất |
+| `danhSachGhe`, `danhSachGheDaChon` | vector | Dữ liệu ghế |
+| `danhSachKhachHang`, `danhSachDonHang`, `danhSachVe` | vector hoặc kiểu đã chốt | Dữ liệu khách và giao dịch |
+| `maKhachDangNhap` | string | Phiên đăng nhập giả lập; rỗng nếu chưa đăng nhập |
 
-- **KT-01** – Nạp trạng thái gốc đúng 22 phim (20 đang chiếu, 2 sắp chiếu), 6 phòng, 189 suất, 6 khách, 8 đơn, 14 vé; mỗi ngày có 27 suất và 18 mã phim khác nhau. Đây là điều kiện của bộ mẫu ban đầu, không phải giới hạn sau khi quản trị thêm dữ liệu.
+### 3.3. Quy ước struct dùng chung (`src/dsa_core/models/KieuDuLieu.h`)
 
-- **KT-02** – Mốc gốc 08:00 ngày 05/12/2026: SC001 có 13 ghế trống; MC2 [18:00, 22:00) trả đúng SC001, SC006, SC019, SC005, SC023, SC027, SC003 theo thứ tự. Không có SC007. Mốc 18:00 cùng ngày phải loại SC001, SC006, SC019 khỏi MC2.
+Mỗi kiểu đặt tại header model tương ứng theo mục 7.1; `KieuDuLieu.h` là header tổng hợp, không định nghĩa lại struct/enum. Tên thư mục dùng tiếng Anh thống nhất theo cây mục 7, tên CSV snake_case.
 
-- **KT-03** – SC001: mua A3/A4 thành công tăng từ 8 lên 9 đơn, 14 lên 16 vé, điểm KH001 từ 25 lên 39; doanh thu từ 1.047.250 lên 1.197.250 đồng. Top P001 tăng 4 lên 6. Sau đó mua lại A3 phải thất bại, không tăng bất kỳ chỉ số nào.
+| Kiểu | Trường tối thiểu đề xuất | Chủ trì |
+|---|---|---|
+| `Phim` | maPhim, tenPhim, theLoai, noiDung, thoiLuong, doTuoi, ngayKhoiChieu, trangThai | Hà |
+| `SuatChieu` | maSuat, maPhim, maPhong, ngayChieu, gioBatDau, ngayKetThuc, gioKetThuc, giaVe, daCongBo, trangThai | Hà |
+| `PhongChieu` | maPhong, soHang, soCot | Tú |
+| `Ghe` | maPhong, maGhe, loaiGhe, phuThu, banDuoc | Tú |
+| `TrangThaiGhe` | TRONG, DA_BAN, KHONG_BAN (DANG_CHON chỉ là trạng thái tạm của menu) | Tú |
+| `DonHang` | maDonHang, maKhachHang, maSuat, thoiDiemMua, danhSachMaVe, tongTien | Tú |
+| `Ve` | maVe, maDonHang, maSuat, maGhe, giaThucTra, diemCong, trangThai | Tú |
+| `KhachHang` | maKhachHang, hoTen, email, soDienThoai, diemTichLuy | Toàn |
+| `HangThanhVien` | STANDARD, SILVER, GOLD, VIP | Toàn |
+| `ThongKe` | maPhim, soVeDaBan; doanh thu tổng hợp nếu cần | Toàn |
 
-- **KT-04** – Ca tính tiền độc lập: khách hạng SILVER mua ghế VIP có giá cơ bản 75.000 đồng, phụ thu 20.000 đồng → 90.250 đồng và 9 điểm. Khách 98 điểm mua một vé thường 75.000 đồng → không giảm, cộng 7 điểm, lên SILVER sau giao dịch.
 
-- **KT-05** – Ca kiểm tra trùng lịch độc lập: SC001 kết thúc 19:45, dọn đến 20:00. Thử suất mới R02 bắt đầu 19:50 phải bị từ chối. Bắt đầu 20:00 đạt điều kiện với riêng SC001 nhưng vẫn phải kiểm tra mọi suất khác trong phòng, gồm SC003 lúc 20:30.
+## 4. TV1 – Nguyễn Ngọc Hà: Phim, lịch chiếu, MC1 và MC2
 
-- **KT-06** – Ca lỗi nhập: 31/02/2026, 25:00, phút 60, mã rỗng, ghế ngoài sơ đồ, K âm hoặc K = 1,5, menu nhập chữ; báo lỗi, không đổi dữ liệu. Truy vấn ngày hợp lệ không có lịch hoặc khoảng bằng nhau trả rỗng, không coi là lỗi hệ thống.
+### 4.1. Công việc chi tiết và tên hàm
 
-- **KT-07** – Ca quyền: khách chưa đăng nhập xác nhận mua/xem lịch sử bị từ chối; KH001 mở DH000002 bị từ chối; KH006 có lịch sử rỗng; khách thường không vào chức năng quản trị. Các thao tác đọc không làm thay đổi dữ liệu.
+| STT | Tên hàm | Công việc / kết quả |
+|---:|---|---|
+| 1 | `khoiTaoDanhSachPhim()` | Khởi tạo đủ 22 phim trong D2 |
+| 2 | `khoiTaoLichChieu()` | Khởi tạo 189 suất, đúng ngày, phòng và giá |
+| 3 | `hienThiThongTinRap()` | Giờ hoạt động, bảng giá, nội quy |
+| 4 | `hienThiDanhSachPhim()` | In toàn bộ phim theo bảng |
+| 5 | `hienThiPhimDangChieu()` | Lọc trạng thái đang chiếu |
+| 6 | `hienThiPhimSapChieu()` | Lọc trạng thái sắp chiếu |
+| 7 | `timPhimTheoMa()` | Tra cứu mã phim duy nhất |
+| 8 | `timPhimTheoTen()` | Tìm phim theo tên |
+| 9 | `timPhimTheoTheLoai()` | Lọc phim theo thể loại |
+| 10 | `xemChiTietPhim()` | In nội dung, thời lượng, độ tuổi và trạng thái |
+| 11 | `hienThiLichChieu()` | In lịch theo ngày hoặc phim |
+| 12 | **`timSuatChieuTheoMa()`** | **MC1: tìm đúng một suất; không thay đổi dữ liệu** |
+| 13 | **`timSuatChieuTheoKhoangGio()`** | **MC2: tìm danh sách theo ngày, khoảng giờ, mã phim tùy chọn** |
+| 14 | `sapXepLichChieu()` | Sắp theo giờ, rồi mã suất tăng |
+| 15 | `kiemTraTrungLich()` | Kiểm tra trùng phòng và 15 phút dọn phòng |
+| 16 | `kiemTraMoBan()` | Kiểm tra công bố, giờ, trạng thái và ghế trống (gọi hàm của Tú) |
+| 17 | `themPhim()` | Kiểm tra mã duy nhất, thời lượng dương |
+| 18 | `suaThongTinPhim()` | Sửa hợp lệ, giữ liên kết dữ liệu |
+| 19 | `themSuatChieu()` | Kiểm tra phim, phòng, mã, giá và thời gian |
+| 20 | `suaSuatChieu()` | Chỉ sửa suất tương lai chưa bán vé |
+| 21 | `huySuatChieu()` | Hủy suất hợp lệ, không xóa liên kết |
+| 22 | `sinhDuLieuMau()` | Sinh tập benchmark 10.000/100.000 suất riêng |
+| 23 | `doThoiGianTimKiem()` | Đo và so sánh hiệu năng MC1, MC2 |
+| 24 | `menuQuanLyPhim()` | Menu module phim và lịch |
 
-- **KT-08** – Mỗi ca độc lập phải khởi tạo lại bộ gốc; ca nối tiếp phải ghi rõ trạng thái trước và sau. Kiểm thử cả đường thành công và thất bại, ghi đầu vào, kết quả mong đợi, kết quả thực tế, đạt/không đạt. Không tự ghi kết quả đạt khi chưa chạy chương trình.
+### 4.2. Thiết kế MC1 và MC2 của Hà
 
-## 8. MỤC TIÊU KIỂM CHỨNG HIỆU NĂNG
+- MC1 dùng bảng băm nối chuỗi tự viết. Tra cứu kỳ vọng O(1) khi kiểm soát tải, xấu nhất O(n). So với tìm tuần tự O(n).
+- MC2 dùng mảng vị trí đã sắp và tìm biên trái. Dựng O(n log n), truy vấn O(log n + r) với r là số suất trong khoảng trước lọc. Đối chứng bằng duyệt, lọc rồi sắp kết quả.
+- Dùng chung một nguồn. Dựng lại cả hai chỉ mục trên bản tạm khi sửa theo lô. Suất hủy vẫn tra được bằng mã nhưng phải biến mất khỏi lịch bán. Chỉ cân nhắc cây cân bằng nếu lịch thay đổi thường xuyên.
 
-| Yêu cầu | Quy mô 1 | Quy mô 2 | Đối chứng |
-| --- | --- | --- | --- |
-| MC1 | 10.000 suất | 100.000 suất | Duyệt lần lượt tìm đúng mã suất. |
-| MC2 | 10.000 suất | 100.000 suất | Duyệt, lọc theo điều kiện và sắp xếp kết quả. |
+### 4.3. Menu và sản phẩm bàn giao
 
-Thực hiện D5: dùng cùng tập dữ liệu, cùng đầu vào và cùng kết quả; thử mã tồn tại/không tồn tại, khoảng hẹp/rộng, nhiều suất cùng giờ, dữ liệu sau cập nhật. So sánh thời gian xử lý truy vấn, không tính đọc file hoặc hiển thị giao diện. Hiện chưa có số liệu đo thực tế.
+```text
+========== QUAN LY PHIM VA LICH CHIEU ==========
+1. Hien thi tat ca phim
+2. Phim dang chieu
+3. Phim sap chieu
+4. Tim phim theo ten
+5. Tim phim theo the loai
+6. Xem chi tiet phim
+7. Xem lich chieu theo ngay
+8. Tim suat theo ma (MC1)
+9. Tim lich theo khung gio (MC2)
+0. Quay lai
+```
 
-### 8.1. Kế hoạch sinh dữ liệu lớn và kiểm chứng
+Các chức năng thêm/sửa/hủy đặt trong menu quản trị. Khi chọn suất, MC1 in thông tin trước, hỏi xác nhận rồi mới chuyển sang R2.
 
-Tập 189 suất ở mục 7 chỉ phục vụ demo và kiểm tra tính đúng. Để tạo 10.000 hoặc 100.000 suất, lặp mẫu 27 suất/ngày qua các ngày liên tiếp, tăng mã suất duy nhất (SC + 6 chữ số trong tập benchmark), giữ quan hệ phim–phòng và khoảng nghỉ; cắt ở đúng N bản ghi. Tương ứng cần 371 hoặc 3.704 ngày nếu giữ nhịp 27 suất/ngày. Không hiểu đây là số suất trong một ngày. Đặt mốc thời gian giả lập trước ngày truy vấn để kiểm soát điều kiện chưa bắt đầu.
+- [ ] Khởi tạo danh mục 22 phim và 189 suất theo đúng D2.
+- [ ] Hoàn thành menu phim, tìm kiếm, lọc và quản trị phim/lịch.
+- [ ] Hoàn thành MC1 và MC2, xử lý trường hợp biên.
+- [ ] Kiểm tra trùng lịch, điều kiện mở bán và cập nhật chỉ mục.
+- [ ] Sinh dữ liệu benchmark, đối chiếu kết quả, đo thời gian thực.
+- [ ] Xây dựng menu chính và tích hợp với Tú, Toàn.
+- [ ] Bàn giao `src/dsa_core/services/QuanLyPhim.h/.cpp`, `benchmarks/KiemChung.h/.cpp`, `src/main.cpp`, model/kho/giải thuật phim–suất, `src/presentation/MenuChinh.*`, `MenuPhim.*`, `src/persistence/DuLieuPhim.*` và `tests/KiemThuMC.cpp` (chi tiết mục 7).
+- [ ] Viết báo cáo, lưu minh chứng kiểm thử, chuẩn bị giải thích MC1/MC2.
 
-| Nhóm phép thử | Dữ liệu / phép đo |
-| --- | --- |
-| MC1 | Mã đầu, giữa, cuối, không tồn tại; dùng cùng truy vấn và so sánh bản ghi trả về. |
-| MC2 | Khoảng rỗng, 1 giờ, 4 giờ, cả ngày; có/không lọc phim; kiểm tra biên [từ, đến) và thứ tự mã khi cùng giờ. |
-| Cập nhật | Thêm, sửa, hủy một suất tương lai chưa có vé; chạy lại MC1 và MC2 để kiểm tra đồng nhất. |
-| Đo lường | Tách thời gian chuẩn bị/nạp dữ liệu khỏi thời gian truy vấn; lặp cùng tập truy vấn, ghi số lần lặp, thời gian trung vị và môi trường chạy. |
-| Đối chứng | MC1 duyệt lần lượt; MC2 duyệt, lọc rồi sắp xếp. Đối chiếu kết quả trước khi so sánh tốc độ. |
+## 5. TV2 – Hà Minh Tú: Phòng chiếu, ghế, đặt vé R2
 
-Các phương án cấu trúc dữ liệu cụ thể, Q1–Q4 và bảng bảy tiêu chí sẽ được quyết định ở D3 theo yêu cầu giảng viên; D2 không khẳng định trước phương án tối ưu. Chưa có số liệu benchmark thực tế.
+### 5.1. Công việc chi tiết và tên hàm
 
-### 8.2. Ràng buộc đo hiệu năng và đối chứng
+| STT | Tên hàm | Công việc / kết quả |
+|---:|---|---|
+| 1 | `khoiTaoPhongChieu()` | Khởi tạo 6 phòng mẫu |
+| 2 | `khoiTaoSoDoGhe()` | Tạo cấu hình ghế và trạng thái theo suất |
+| 3 | `khoiTaoDonHang()` | Nạp 8 đơn mẫu |
+| 4 | `khoiTaoVe()` | Nạp 14 vé mẫu, tái tạo ghế đã bán |
+| 5 | `hienThiDanhSachPhong()` | Hiển thị danh sách phòng |
+| 6 | `hienThiSoDoGhe()` | In đúng sơ đồ của suất đang chọn |
+| 7 | `timPhongTheoMa()` | Tra cứu phòng |
+| 8 | `kiemTraGheTonTai()` | Kiểm tra mã ghế thuộc phòng |
+| 9 | `kiemTraGheTrong()` | Kiểm tra ghế bán được và chưa bán |
+| 10 | `kiemTraTrungGhe()` | Phát hiện ghế lặp trong đơn |
+| 11 | `demGheTrong()` | Đếm ghế còn trống theo suất |
+| 12 | `demGheDaBan()` | Đếm ghế đã bán theo suất |
+| 13 | `chonGhe()` | Thêm ghế hợp lệ vào lựa chọn tạm |
+| 14 | `boChonGhe()` | Bỏ ghế khỏi lựa chọn tạm |
+| 15 | `tinhGiaVe()` | Giá cơ bản + phụ thu, giảm theo hạng trước mua |
+| 16 | `tinhTongTien()` | Cộng giá thực trả của từng vé |
+| 17 | `thanhToanGiaLap()` | Nhận kết quả thành công/thất bại |
+| 18 | `taoMaDonHang()` | Sinh mã duy nhất, không trùng dữ liệu đã lưu |
+| 19 | `taoMaVe()` | Sinh mã vé duy nhất |
+| 20 | `taoDonHang()` | Tạo bản ghi đơn khi giao dịch thành công |
+| 21 | `taoVeDienTu()` | Tạo một vé cho mỗi ghế |
+| 22 | `capNhatTrangThaiGhe()` | Chuyển ghế sang đã bán khi giao dịch thành công |
+| 23 | **`datMuaVe()`** | **R2: điều phối kiểm tra, tính giá, thanh toán và ghi nhận nhất quán** |
+| 24 | `hienThiHoaDon()` | In mã đơn, phim, ghế, giá, tổng tiền và điểm |
+| 25 | `menuDatVe()` | Menu module đặt vé |
 
-- **HP-01** – Sinh đúng 10.000 và 100.000 suất bằng quy tắc mục 8.1; mã duy nhất, tham chiếu hợp lệ, thời lượng và khoảng dọn phòng đúng; không nhân bản mã suất hoặc dồn toàn bộ vào một ngày. Tách bộ benchmark khỏi bộ demo 189 suất.
+Chức năng hỗ trợ quản trị phòng/ghế: xem và cập nhật cấu hình hợp lệ, không thay đổi ghế đã bán hoặc phá vỡ dữ liệu vé. Có thể bổ sung `menuQuanLyPhong()` nếu cần.
 
-- **HP-02** – Mỗi phương án dùng cùng bộ dữ liệu, cùng mốc thời gian và danh sách truy vấn đã lưu; kiểm tra kết quả đúng trước khi đo. MC1 so bản ghi/không tìm thấy; MC2 so đầy đủ danh sách và thứ tự, không chỉ số lượng.
+### 5.2. Thiết kế R2 của Tú
 
-- **HP-03** – Đo riêng thời gian tạo/nạp và xây dựng chỉ mục, thời gian truy vấn, thời gian cập nhật nếu so sánh. Không tính nhập bàn phím, in Console hoặc đọc file vào thời gian truy vấn. Cùng máy, trình biên dịch và cấu hình tối ưu.
+Tổ chức trạng thái ghế theo từng suất, xác định ô theo hàng và cột sau khi kiểm tra phạm vi. Đọc một ô O(1) sau khi tìm suất. Đánh dấu tạm để phát hiện trùng trong O(m) với m ghế đã chọn khi vùng đánh dấu có sẵn. Tạo mới vùng đánh dấu tốn O(số ô). Chỉ ghi một lần sau khi kiểm tra tất cả ghế, hạng, giá và kết quả thanh toán. Không cộng điểm lần thứ hai ở menu.
 
-- **HP-04** – Đề xuất lặp tối thiểu 5 lượt cho mỗi tập truy vấn, ghi số lần truy vấn và đơn vị thời gian, báo trung vị; nếu thời gian quá nhỏ thì đo theo lô nhiều truy vấn. Ghi cấu hình máy, phiên bản trình biên dịch, số bản ghi và điều kiện thử.
+### 5.3. Menu và mẫu sơ đồ
 
-- **HP-05** – Phân tích độ phức tạp theo kích thước dữ liệu và số kết quả, nêu trường hợp trung bình/xấu nhất nếu phù hợp. Không suy diễn độ phức tạp từ một phép đo đơn lẻ. Không đặt số liệu benchmark giả; D2 chỉ xác định mục tiêu và điều kiện đo.
+```text
+=========== DAT MUA VE ===========
+Ma suat: SC001 | Doraemon | R02 | 18:00
+              MAN HINH
+       1   2   3   4   5   6
+A     [T] [B] [T] [T] [T] [X]
+B     [T] [T] [B] [B] [T] [T]
+C     [T] [T] [T] [T] [B] [T]
+T: Trong | B: Da ban | X: Khong ban | C: Dang chon
+Hang C: VIP (+20000 VND)
+Ghe trong: 13 | Da ban: 4
+1. Chon ghe
+2. Bo chon ghe
+3. Xem tam tinh
+4. Xac nhan thanh toan
+0. Quay lai
+```
 
-## 9. BẢNG TỔNG HỢP YÊU CẦU D2
+### 5.4. Sản phẩm bàn giao
 
-| Mã | Yêu cầu | Đầu vào → đầu ra |
-| --- | --- | --- |
-| MC1 | Tra cứu chính xác thông tin suất chiếu | Mã suất → thông tin đúng một suất hoặc báo lỗi; khách xác nhận mới sang R2. |
-| MC2 | Tìm lịch chiếu theo ngày và khung giờ | Ngày, khoảng giờ → danh sách suất theo thứ tự. |
-| R1 | Xem lịch sử mua vé | Mã khách → toàn bộ đơn đã mua của khách, mới nhất trước; xem vé từng đơn. |
-| R2 | Kiểm soát ghế và đặt mua vé | Mã suất, mã khách, ghế → trạng thái hoặc kết quả giao dịch. |
-| R3 | Thống kê Top K phim bán chạy | Giao dịch, K → tổng vé và danh sách xếp hạng. |
+- [ ] Khởi tạo đủ 6 phòng, sơ đồ và trạng thái ghế của 189 suất.
+- [ ] Nạp 8 đơn, 14 vé; tái tạo đúng các ghế đã bán.
+- [ ] Hiển thị sơ đồ, chọn/bỏ chọn ghế, kiểm tra trùng/không tồn tại/đã bán.
+- [ ] Tính tiền, áp dụng hạng thành viên do Toàn cung cấp.
+- [ ] Thanh toán giả lập; tạo mã đơn, mã vé; in hóa đơn.
+- [ ] Không ghi nhận bất kỳ thay đổi nào nếu giao dịch thất bại.
+- [ ] Kết nối hàm tra cứu suất của Hà và hàm tài khoản/điểm của Toàn.
+- [ ] Bàn giao `src/dsa_core/services/QuanLyDatVe.h/.cpp`, model/kho/cấu trúc phòng–ghế–đơn–vé, `src/presentation/MenuDatVe.*`, `src/persistence/DuLieuDatVe.*`, chủ trì `src/persistence/LuuTru.*` và `tests/KiemThuR2.cpp` (chi tiết mục 7).
+- [ ] Kiểm thử R2, kiểm tra lưu/nạp và viết báo cáo phần mình.
 
-### 9.1. Tính hợp lệ của yêu cầu tự lựa chọn
+## 6. TV3 – Nguyễn Khánh Toàn: Khách hàng, R1, R3
 
-| Mã | Nhu cầu thực tế | Khác với MC1 và MC2 |
-| --- | --- | --- |
-| R1 | Xem lại giao dịch và vé điện tử. | Nhóm nhiều đơn của một khách, không phải truy vấn lịch. |
-| R2 | Mua đúng ghế, không bán trùng. | Kiểm tra và cập nhật nhiều dữ liệu trong một giao dịch. |
-| R3 | Theo dõi phim được mua nhiều. | Tổng hợp, cập nhật số lượng và xếp hạng theo phim. |
+### 6.1. Công việc chi tiết và tên hàm
 
-### 9.2. Tiêu chí chấp nhận chung của năm yêu cầu
+| STT | Tên hàm | Công việc / kết quả |
+|---:|---|---|
+| 1 | `khoiTaoKhachHang()` | Khởi tạo 6 khách mẫu |
+| 2 | `hienThiDanhSachKhachHang()` | In danh sách cho quản trị |
+| 3 | `timKhachHangTheoMa()` | Tìm khách bằng mã |
+| 4 | `timKhachHangTheoEmail()` | Tìm email duy nhất |
+| 5 | `kiemTraTrungEmail()` | Kiểm tra email không trùng |
+| 6 | `dangKy()` | Thêm khách giả lập hợp lệ |
+| 7 | `dangNhap()` | Xác định tài khoản mẫu hiện hành |
+| 8 | `dangXuat()` | Xóa trạng thái đăng nhập |
+| 9 | `hienThiThongTinTaiKhoan()` | In thông tin tài khoản |
+| 10 | `capNhatThongTinTaiKhoan()` | Sửa tên/email/điện thoại hợp lệ |
+| 11 | `xacDinhHangThanhVien()` | Xác định hạng theo điểm |
+| 12 | `layMucGiamGia()` | Trả phần trăm giảm theo hạng |
+| 13 | `tinhDiemTichLuy()` | Tính điểm từ từng vé thực trả |
+| 14 | `capNhatDiemTichLuy()` | Cộng điểm đúng một lần khi mua thành công |
+| 15 | **`xemLichSuMuaVe()`** | **R1: truy xuất mọi đơn thành công của khách hiện hành** |
+| 16 | `sapXepLichSuMuaVe()` | Mới nhất trước, cùng thời điểm theo mã đơn tăng (quy ước đề xuất) |
+| 17 | `xemChiTietDonHang()` | Trả chi tiết đơn và vé để menu hiển thị |
+| 18 | `kiemTraQuyenXemDonHang()` | Từ chối xem đơn của khách khác |
+| 19 | `thongKeSoVeDaBan()` | Tổng số vé thành công |
+| 20 | `thongKeVeTheoPhim()` | Tổng vé theo mã phim |
+| 21 | `tinhTongDoanhThu()` | Tổng thực trả |
+| 22 | `thongKeDoanhThuTheoNgay()` | Doanh thu theo ngày mua |
+| 23 | `thongKeDoanhThuTheoTuan()` | Doanh thu theo tuần mua |
+| 24 | `thongKeDoanhThuTheoThang()` | Doanh thu theo tháng mua |
+| 25 | `tinhTyLeLapDay()` | Ghế bán / ghế bán được |
+| 26 | **`timTopKPhimBanChay()`** | **R3: K phim bán chạy, đồng hạng theo mã tăng** |
+| 27 | `menuKhachHang()` | Menu tài khoản và lịch sử |
+| 28 | `menuThongKe()` | Menu thống kê quản trị |
 
-- **NT-01** – MC1 phải trả đúng một suất hoặc lỗi; MC2 trả danh sách đúng điều kiện và thứ tự; R1 chỉ trả các đơn của khách hiện tại; R2 không bán trùng và không ghi nhận một phần; R3 trả đúng Top K và tổng số vé.
+Đăng nhập chỉ là mô phỏng bằng tài khoản mẫu; không nhập hoặc lưu mật khẩu thật. Hạng thành viên và ưu đãi do Toàn quản lý; Tú sử dụng kết quả để tính tiền. Dữ liệu đơn/vé do Tú sở hữu, Toàn chỉ truy xuất hoặc xây dựng chỉ mục dẫn xuất.
 
-- **NT-02** – Một yêu cầu chỉ được nghiệm thu khi chạy trên dữ liệu mẫu chung, qua ca thành công, ca rỗng/biên và ca lỗi phù hợp. Kết quả từ các module phải đối soát được với bảng mục 7.7, không sử dụng kết quả ghi cứng để thay thế giải thuật.
+### 6.2. Thiết kế R1 và R3 của Toàn
 
-## 10. KẾ HOẠCH PHÂN CÔNG VÀ TÍCH HỢP ĐỀ XUẤT
+- R1 lọc n đơn theo khách đang đăng nhập, sắp h đơn của khách theo thời điểm giảm và mã tăng khi trùng giờ. Chi phí O(n + h log h). Không tính lại giá lịch sử.
+- R3 tổng hợp từ vé khi yêu cầu báo cáo. Với F phim có vé và k = min(K,F), giữ tối đa k phim trong heap tự viết. Đỉnh là phim kém nhất trong nhóm được chọn, tức ít vé nhất hoặc mã lớn nhất nếu bằng vé. Sắp kết quả trước khi trả. Chi phí chọn và xuất O(F log(k+1) + k log(k+1)), cộng riêng chi phí tổng hợp.
+- So sánh với sắp toàn bộ trên danh mục nhỏ. Không dùng priority_queue thay phần tự viết. Kiểm tra quyền, hạng, làm tròn và kết quả khi K không hợp lệ.
 
-Nội dung hỗ trợ tổ chức nhóm; không thay thế yêu cầu D2 hoặc tiêu chí chính thức của các giai đoạn sau. Từng thành viên sở hữu một nhóm nghiệp vụ, đồng thời viết kiểm thử, báo cáo và bảo vệ phần mình. Các ràng buộc mang mã RB, DL, MC/R, XD, QT, KT, HP, NT và PC là đặc tả bổ sung để nhóm triển khai và kiểm thử; các quy ước mới được ghi rõ là quy ước nội bộ.
+### 6.3. Menu Console
 
-| Thành viên | Phạm vi | Sản phẩm cần bàn giao |
-| --- | --- | --- |
-| Nguyễn Ngọc Hà | MC1, MC2; M01–03; quản lý phim/lịch thuộc M07. | Danh mục phim, tìm lịch, tra cứu mã suất; kiểm tra trùng lịch; benchmark hai MC; tích hợp chung. |
-| Hà Minh Tú | R2; M04; phòng/ghế thuộc M07. | Sơ đồ ghế, giá và giao dịch; tạo đơn/vé; kiểm thử toàn bộ hoặc không ghi nhận. |
-| Nguyễn Khánh Toàn | R1, R3; M05–06, M08. | Khách hàng, điểm, lịch sử, Top K và doanh thu; đối soát đơn/vé và thống kê. |
+```text
+========== TAI KHOAN ==========
+1. Dang nhap
+2. Dang ky
+3. Xem thong tin tai khoan
+4. Cap nhat thong tin
+5. Xem diem va hang thanh vien
+6. Xem lich su mua ve (R1)
+7. Xem chi tiet don hang
+8. Dang xuat
+0. Quay lai
 
-### 10.1. Hợp đồng dữ liệu giữa các module
+========== THONG KE ==========
+1. Tong so ve da ban
+2. Tong doanh thu
+3. Doanh thu theo ngay/tuan/thang
+4. Top K phim ban chay (R3)
+5. Ty le lap day phong chieu
+0. Quay lai
+```
 
-| Bên cung cấp | Thông tin bàn giao | Bên sử dụng |
-| --- | --- | --- |
-| Nguyễn Ngọc Hà | Mã phim, mã suất, phòng, ngày giờ, giá và trạng thái mở bán. | Thành viên 2; menu lịch. |
-| Hà Minh Tú | Mã đơn, khách, suất, danh sách vé, tổng tiền, điểm và kết quả giao dịch. | Thành viên 3; menu vé. |
-| Nguyễn Khánh Toàn | Mã khách đăng nhập, điểm và hạng trước giao dịch; lịch sử và số liệu tổng hợp. | Thành viên 2; menu quản trị. |
+### 6.4. Sản phẩm bàn giao
 
-Thống nhất một bộ bản ghi nguồn duy nhất và quy ước mã trước khi lập trình. Menu Console chỉ nhận lựa chọn và hiển thị dữ liệu; DSA Core C++ chịu trách nhiệm xác thực và cập nhật nghiệp vụ. Sau giao dịch thành công, các module phải phản ánh cùng một tập đơn/vé; giao dịch thất bại không thay đổi dữ liệu. Cấu trúc thư mục và quy tắc kết nối dự kiến được trình bày ở mục 10.4–10.7; lựa chọn cấu trúc dữ liệu, chữ ký hàm và cơ chế lưu trữ chi tiết sẽ được chốt ở D3.
+- [ ] Khởi tạo 6 khách; đăng nhập/đăng ký và kiểm tra email.
+- [ ] Xem, sửa thông tin tài khoản; tính điểm và phân hạng.
+- [ ] Cung cấp hàm lấy ưu đãi cho Tú.
+- [ ] Hoàn thành R1, chỉ xem đơn của đúng khách.
+- [ ] Hoàn thành R3, xử lý K không hợp lệ và đồng hạng.
+- [ ] Thống kê doanh thu, số vé, tỷ lệ lấp đầy từ dữ liệu chung.
+- [ ] Đối soát điểm, đơn, vé trước/sau giao dịch.
+- [ ] Bàn giao `src/dsa_core/services/QuanLyKhachHang.h/.cpp`, `src/dsa_core/services/ThongKe.h/.cpp`, model/kho khách hàng, giải thuật lịch sử/Top K, `src/presentation/MenuKhachHang.*`, `MenuThongKe.*`, `src/persistence/DuLieuKhachHang.*` và `tests/KiemThuR1R3.cpp` (chi tiết mục 7).
+- [ ] Kiểm thử R1/R3, viết báo cáo, chuẩn bị thuyết trình.
 
-### 10.2. Checklist nghiệm thu bản demo
+## 7. Cấu trúc thư mục và quyền phụ trách file
 
-1. Nạp đủ 22 phim, 6 phòng và 189 suất; kiểm tra mỗi ngày đúng 18 phim và 27 suất.
-2. Chạy các ca MC1/MC2 và so sánh kết quả mục 7.7.
-3. Kiểm tra trạng thái ghế SC001, thực hiện giao dịch thành công và thất bại.
-4. Kiểm tra lịch sử đúng khách, điểm thành viên và Top K sau giao dịch.
-5. Đối chiếu số vé, doanh thu, mã và liên kết giữa các bản ghi; kiểm tra lưu/nạp lại dữ liệu nếu đã triển khai.
-6. Hoàn thiện menu Console, báo cáo kết quả, benchmark và phân công thuyết trình.
+### 7.1. Cây thư mục thống nhất
 
-### 10.3. Ràng buộc phân công, đặt tên và tích hợp C++ Console
-
-- **PC-01** – Nguyễn Ngọc Hà: MC1/MC2, phim, lịch, kiểm tra trùng lịch, sinh dữ liệu benchmark, menu chính. Hà Minh Tú: R2, phòng/ghế, tính tiền, thanh toán, đơn/vé và điều phối ghi nhận giao dịch. Nguyễn Khánh Toàn: R1/R3, tài khoản, điểm, lịch sử và thống kê.
-
-- **PC-02** – Tên hàm và biến dùng tiếng Việt không dấu, camelCase (timSuatChieuTheoMa, maSuat); kiểu dữ liệu và file PascalCase (SuatChieu, QuanLyDatVe.cpp); hằng số viết hoa có gạch dưới (PHU\_THU\_VIP); chú thích tiếng Việt có dấu. Giữ nguyên từ khóa/thư viện C++. Tên thư mục kỹ thuật dùng tiếng Anh theo cây ở mục 10.4; tên CSV dùng snake_case.
-
-- **PC-03** – Thống nhất `src/dsa_core/models/KieuDuLieu.h` (header tổng hợp các model) và quy ước mã chung trước khi code. Hà phụ trách QuanLyPhim và KiemChung; Tú phụ trách QuanLyDatVe; Toàn phụ trách QuanLyKhachHang và ThongKe. Chỉ một `src/main.cpp` cho chương trình chính; tên file và chữ ký hàm phải thống nhất trước khi thay đổi.
-
-- **PC-04** – Các hàm nghiệp vụ chính: timSuatChieuTheoMa(), timSuatChieuTheoKhoangGio(), xemLichSuMuaVe(), datMuaVe(), timTopKPhimBanChay(). Tách hàm xử lý khỏi cin/cout để kiểm thử và đo thời gian; menu nhận đầu vào và hiển thị kết quả, không tự cập nhật dữ liệu.
-
-- **PC-05** – Dùng chung dữ liệu mẫu mục 7; không tạo ba danh sách đơn/vé độc lập. Module đặt vé lấy thông tin suất từ Hà, lấy khách/hạng từ Toàn; Tú điều phối giao dịch, Toàn cập nhật điểm và thống kê theo đúng kết quả thành công. Mọi thay đổi phải qua hợp đồng dữ liệu đã thống nhất.
-
-- **PC-06** – Mỗi thành viên bàn giao mã nguồn biên dịch được, hướng dẫn chạy, dữ liệu/ca thử, kết quả thực tế và phân tích cấu trúc dữ liệu, độ phức tạp. Cả nhóm kiểm thử tích hợp từ MC2 → MC1 → R2 → R1/R3; không ghép code nếu còn sai toàn vẹn giao dịch.
-
-- **PC-07** – Ưu tiên Console và năm yêu cầu chính; lưu/nạp file là phần nên hoàn thiện sau khi chạy đúng trong bộ nhớ. Website, API, cơ sở dữ liệu và giao diện nâng cao không là điều kiện nghiệm thu Console. Các quy ước triển khai bổ sung là đề xuất nội bộ nhóm, không thay thế rubric chính thức của giảng viên.
-
-### 10.4. Cấu trúc thư mục mã nguồn dự kiến
-
-Nhóm tổ chức C++ Console theo các tầng `presentation`, `dsa_core`, `persistence`. Đây là quy ước tổ chức nội bộ ở D2, không thay thế thiết kế D3 hoặc rubric giảng viên.
+Tổ chức mã nguồn theo D3 mục 3F và D4. Toàn bộ chức năng chính chạy bằng C++ Console; không bổ sung công nghệ web vào giai đoạn hiện tại.
 
 ```text
 CinemaHub/
@@ -1021,16 +412,13 @@ CinemaHub/
 │   │   │   ├── KhachHang.h            # Toàn: cả HangThanhVien
 │   │   │   └── ThongKePhim.h          # Toàn: struct ThongKe
 │   │   ├── structures/               # Cấu trúc dữ liệu dùng cho DSA
-│   │   │   ├── BangBam.h              # Hà chủ trì (nếu tự hiện thực)
-│   │   │   ├── CayAVL.h               # Hà (nếu chọn AVL)
+│   │   │   ├── BangBam.h              # Hà chủ trì — tự viết bảng băm
 │   │   │   ├── MaTranGhe.h            # Tú
-│   │   │   ├── TapMaGhe.h             # Tú (nếu cần cấu trúc kiểm tra trùng)
-│   │   │   ├── DanhSachLienKet.h      # Toàn (nếu lựa chọn)
-│   │   │   └── Heap.h                 # Toàn (nếu tự hiện thực Heap)
+│   │   │   └── Heap.h                 # Toàn — tự viết heap giới hạn K
 │   │   ├── algorithms/
 │   │   │   ├── Search/
 │   │   │   │   ├── TimKiemTuanTu.h    # Hà: đối chứng MC1/MC2
-│   │   │   │   └── TimKiemNhiPhan.h   # Hà (nếu chọn chỉ mục vector)
+│   │   │   │   └── TimKiemNhiPhan.h   # Hà
 │   │   │   ├── Sort/
 │   │   │   │   ├── SapXepLichChieu.h  # Hà
 │   │   │   │   └── SapXepLichSu.h     # Toàn
@@ -1061,7 +449,7 @@ CinemaHub/
 │       ├── MenuDatVe.h/.cpp           # Tú: cả quản trị phòng/ghế, hóa đơn
 │       ├── MenuKhachHang.h/.cpp       # Toàn: tài khoản, lịch sử
 │       └── MenuThongKe.h/.cpp         # Toàn
-├── data/                             # Nếu chọn lưu/nạp CSV; không là nguồn thứ hai
+├── data/                             # CSV dùng chung, bắt buộc nạp và lưu
 │   ├── phim.csv
 │   ├── suat_chieu.csv
 │   ├── phong_chieu.csv
@@ -1077,37 +465,37 @@ CinemaHub/
 │   ├── KiemChung.h                   # Hà
 │   └── KiemChung.cpp                 # Hà: sinh dữ liệu, đo MC1/MC2
 ├── docs/
-│   ├── CinemaHub_Nhom08_D2.md
-│   └── PHAN_CONG_NHIEM_VU.md
+│   ├── CinemaHub_Nhom08_DSA_D1_D4.md
+│   └── CinemaHub_PhanCong_D1_D4.md
 ├── .gitignore                        # Bỏ qua file build và dữ liệu chạy tạm
 └── README.md                         # Hướng dẫn build, chạy, phân công
 ```
 
-**Cách đọc cây:** `TenFile.h/.cpp` biểu thị hai file riêng `TenFile.h` và `TenFile.cpp`, không phải tên một file. Các file thuật toán/cấu trúc dữ liệu dạng header có thể bổ sung `.cpp` cùng tên nếu không dùng template/header-only. Đây là cấu trúc dự kiến triển khai, không phải danh sách file đã tồn tại. Chỉ tạo các file DSA thực sự sử dụng theo lựa chọn ở D3; không bắt buộc tự viết tất cả cấu trúc hoặc triển khai đồng thời AVL và vector sắp xếp. `data/` và `LuuTru.*` triển khai sau khi bản trong bộ nhớ chạy đúng. `api/`, `index.php`, `third_party/` chưa thuộc phạm vi Console.
+**Cách đọc cây:** `TenFile.h/.cpp` biểu thị hai file riêng `TenFile.h` và `TenFile.cpp`, không phải tên một file. Các file thuật toán/cấu trúc dữ liệu dạng header có thể bổ sung `.cpp` cùng tên nếu không dùng template/header-only. Đây là cấu trúc dự kiến triển khai, không phải danh sách file đã tồn tại. Các file trong cây thể hiện trách nhiệm dự kiến. Nhóm cần nạp và lưu CSV ngay trong phạm vi D4.
 
-### 10.5. Chức năng từng thư mục
+### 7.2. Chức năng từng thư mục
 
 | Thư mục | Vai trò | Giới hạn trách nhiệm |
 |---|---|---|
 | `src/` | Mã nguồn chương trình chính | Một `main.cpp` điều phối khởi tạo và menu, không chứa toàn bộ nghiệp vụ. |
 | `src/dsa_core/models/` | Kiểu bản ghi và enum | Mỗi kiểu khai báo đúng một lần; `KieuDuLieu.h` chỉ include các header model cần dùng, không khai báo trùng. |
-| `src/dsa_core/structures/` | Cấu trúc tổ chức dữ liệu | Bảng băm, AVL, ma trận ghế, heap... theo phương án được chọn; không chứa menu hay thao tác ghi CSV. |
+| `src/dsa_core/structures/` | Cấu trúc tổ chức dữ liệu | Bảng băm, ma trận ghế và heap giới hạn K; không chứa menu hay thao tác ghi CSV. |
 | `src/dsa_core/algorithms/` | Tìm kiếm, sắp xếp, Top K | Hàm giải thuật nhận dữ liệu/khóa, trả kết quả; không tự sửa nghiệp vụ hay in Console. |
 | `src/dsa_core/repositories/` | Quản lý bản ghi và chỉ mục trong bộ nhớ | Một kho cho mỗi loại dữ liệu; chịu trách nhiệm truy xuất và cập nhật chỉ mục. Không phải cơ sở dữ liệu SQL. |
 | `src/dsa_core/services/` | Kiểm tra và xử lý MC1, MC2, R1–R3 | Phối hợp các kho và giải thuật; nhận tham số, trả kết quả/lỗi; không trực tiếp `cin`/`cout`. |
 | `src/persistence/` | Khởi tạo, đọc/ghi dữ liệu | Nạp đúng một nguồn; kiểm tra toàn vẹn trước khi công bố dữ liệu; không thực hiện nghiệp vụ đặt vé. |
 | `src/presentation/` | Menu, nhập, hiển thị kết quả | Gọi service; không tự sửa bản ghi, ghế, điểm hoặc doanh thu. |
-| `data/` | Dữ liệu mẫu/lưu trữ CSV nếu sử dụng | Dữ liệu chạy thử tách khỏi dữ liệu chuẩn; không nạp chồng dữ liệu mẫu lên dữ liệu đã lưu. |
+| `data/` | Dữ liệu mẫu/lưu trữ CSV dùng chung | Dữ liệu chạy thử tách khỏi dữ liệu chuẩn; không nạp chồng dữ liệu mẫu lên dữ liệu đã lưu. |
 | `tests/` | Kiểm thử chức năng và tích hợp | Dùng dữ liệu kiểm thử riêng; không sửa dữ liệu demo. |
 | `benchmarks/` | Sinh tập lớn và đo hiệu năng | 10.000/100.000 suất riêng; không tính thời gian nhập/xuất Console vào truy vấn. |
 | `docs/`, `README.md` | Tài liệu và hướng dẫn | Cập nhật cùng mã nguồn; ghi rõ cách build và các phương án DSA thực tế. |
 
-### 10.6. Phân công theo thư mục và file
+### 7.3. Phân công quyền phụ trách file
 
 | Khu vực | Nguyễn Ngọc Hà (TV1) | Hà Minh Tú (TV2) | Nguyễn Khánh Toàn (TV3) |
 |---|---|---|---|
 | `models/` | `Phim.h`, `SuatChieu.h`; tổng hợp `KieuDuLieu.h` | `PhongChieu.h`, `Ghe.h`, `DonHang.h`, `Ve.h` | `KhachHang.h`, `ThongKePhim.h` |
-| `structures/` | `BangBam.h`, `CayAVL.h` nếu chọn; chia sẻ cấu trúc chung | `MaTranGhe.h`, `TapMaGhe.h` nếu cần | `DanhSachLienKet.h`, `Heap.h` nếu chọn |
+| `structures/` | `BangBam.h` | `MaTranGhe.h` | `Heap.h` |
 | `algorithms/` | `Search/`, `Sort/SapXepLichChieu.h` | Dùng lại giải thuật chung; kiểm tra ghế ở R2 | `Sort/SapXepLichSu.h`, `TopK/` |
 | `repositories/` | `KhoPhim.*`, `KhoSuatChieu.*` | `KhoPhongChieu.*`, `KhoGheTheoSuat.*`, `KhoDonHang.*`, `KhoVe.*` | `KhoKhachHang.*`; chỉ mục lịch sử/thống kê dẫn xuất từ đơn/vé |
 | `services/` | `QuanLyPhim.*` (MC1/MC2) | `QuanLyDatVe.*` (R2) | `QuanLyKhachHang.*` (R1), `ThongKe.*` (R3) |
@@ -1115,12 +503,95 @@ CinemaHub/
 | `presentation/` | `MenuChinh.*`, `MenuPhim.*` | `MenuDatVe.*` | `MenuKhachHang.*`, `MenuThongKe.*` |
 | `main.cpp`, `benchmarks/` | Chủ trì tích hợp và benchmark | Phối hợp kết nối | Phối hợp kết nối |
 | `tests/` | `KiemThuMC.cpp` | `KiemThuR2.cpp` | `KiemThuR1R3.cpp` |
-| `data/` (nếu dùng) | `phim.csv`, `suat_chieu.csv` | `phong_chieu.csv`, `ghe.csv`, `don_hang.csv`, `ve.csv` | `khach_hang.csv` |
+| `data/` | `phim.csv`, `suat_chieu.csv` | `phong_chieu.csv`, `ghe.csv`, `don_hang.csv`, `ve.csv` | `khach_hang.csv` |
 | `docs/`, `README.md`, `.gitignore` | Hà điều phối | Bổ sung phần R2 | Bổ sung phần R1/R3 |
 
 `.*` là cặp header/source nếu có. Phân công trên xác định người chủ trì file, không cấm thành viên khác sử dụng hàm công khai. Thay đổi header dùng chung, cấu trúc chỉ mục hoặc định dạng lưu trữ cần cả nhóm thống nhất trước; không sao chép các kho dữ liệu để mỗi người có một bản riêng.
 
-### 10.7. Luồng kết nối và nguyên tắc tổ chức mã nguồn
+### 7.4. Vị trí các nhóm hàm đã phân công (mục 4–6)
+
+Các đường dẫn dưới đây tính từ `src/`, trừ benchmark. Các tên hàm nghiệp vụ đã thống nhất giữ nguyên; những hàm có chức năng in được chuyển sang menu, hàm khởi tạo chuyển sang persistence. Service cung cấp dữ liệu/kết quả để menu hiển thị.
+
+| Người | Đường dẫn | Các hàm / trách nhiệm |
+|---|---|---|
+| Hà | `persistence/DuLieuPhim.*` | `khoiTaoDanhSachPhim`, `khoiTaoLichChieu` |
+| Hà | `dsa_core/services/QuanLyPhim.*` | `timPhimTheoMa`, `timPhimTheoTen`, `timPhimTheoTheLoai`, `timSuatChieuTheoMa`, `timSuatChieuTheoKhoangGio`, `kiemTraTrungLich`, `kiemTraMoBan`, `themPhim`, `suaThongTinPhim`, `themSuatChieu`, `suaSuatChieu`, `huySuatChieu` |
+| Hà | `dsa_core/algorithms/Sort/SapXepLichChieu.h` | `sapXepLichChieu` và quy tắc thứ tự MC2 |
+| Hà | `presentation/MenuPhim.*` | `hienThiThongTinRap`, `hienThiDanhSachPhim`, `hienThiPhimDangChieu`, `hienThiPhimSapChieu`, `xemChiTietPhim`, `hienThiLichChieu`, `menuQuanLyPhim` |
+| Hà | `benchmarks/KiemChung.*` (từ gốc) | `sinhDuLieuMau`, `doThoiGianTimKiem` |
+| Tú | `persistence/DuLieuDatVe.*` | `khoiTaoPhongChieu`, `khoiTaoSoDoGhe`, `khoiTaoDonHang`, `khoiTaoVe` |
+| Tú | `dsa_core/services/QuanLyDatVe.*` | `timPhongTheoMa`, `kiemTraGheTonTai`, `kiemTraGheTrong`, `kiemTraTrungGhe`, `demGheTrong`, `demGheDaBan`, `chonGhe`, `boChonGhe`, `tinhGiaVe`, `tinhTongTien`, `thanhToanGiaLap`, `taoMaDonHang`, `taoMaVe`, `taoDonHang`, `taoVeDienTu`, `capNhatTrangThaiGhe`, `datMuaVe` |
+| Tú | `presentation/MenuDatVe.*` | `hienThiDanhSachPhong`, `hienThiSoDoGhe`, `hienThiHoaDon`, `menuDatVe`, `menuQuanLyPhong` nếu cần |
+| Toàn | `persistence/DuLieuKhachHang.*` | `khoiTaoKhachHang` |
+| Toàn | `dsa_core/services/QuanLyKhachHang.*` | `timKhachHangTheoMa`, `timKhachHangTheoEmail`, `kiemTraTrungEmail`, `dangKy`, `dangNhap`, `dangXuat`, `capNhatThongTinTaiKhoan`, `xacDinhHangThanhVien`, `layMucGiamGia`, `tinhDiemTichLuy`, `capNhatDiemTichLuy`, `xemLichSuMuaVe`, `xemChiTietDonHang`, `kiemTraQuyenXemDonHang` (trả dữ liệu/kết quả, không in) |
+| Toàn | `dsa_core/algorithms/Sort/SapXepLichSu.h` | `sapXepLichSuMuaVe` |
+| Toàn | `dsa_core/services/ThongKe.*` | `thongKeSoVeDaBan`, `thongKeVeTheoPhim`, `tinhTongDoanhThu`, `thongKeDoanhThuTheoNgay`, `thongKeDoanhThuTheoTuan`, `thongKeDoanhThuTheoThang`, `tinhTyLeLapDay`, `timTopKPhimBanChay` (gọi giải thuật `TopK.h`) |
+| Toàn | `presentation/MenuKhachHang.*`, `presentation/MenuThongKe.*` | `hienThiDanhSachKhachHang`, `hienThiThongTinTaiKhoan`, `menuKhachHang`, `menuThongKe`; in chi tiết đơn và thống kê từ service |
+
+Các kho cung cấp hàm truy xuất/cập nhật nội bộ theo hợp đồng thống nhất, service giữ giao diện nghiệp vụ công khai; không định nghĩa lại cùng hàm ở hai tầng. Ví dụ `timSuatChieuTheoMa()` thuộc service, gọi thao tác tìm của kho. `thanhToanGiaLap()` nhận kết quả giả lập từ menu thay vì đọc bàn phím. `chonGhe()`/`boChonGhe()` chỉ sửa danh sách lựa chọn tạm. `dangNhap()` nhận tham số từ menu và xác thực mô phỏng.
+
+### 7.5. Quy tắc tổ chức và biên dịch
+
+- Tạo đúng đường dẫn, phân biệt chữ hoa/thường; tên thư mục theo cây, tên file PascalCase không dấu (trừ `main.cpp`, `README.md`, tên tài liệu và CSV). Header dùng include guard bằng `#ifndef`, `#define`, `#endif`.
+- Header khai báo, source định nghĩa; template có thể định nghĩa trong header. Không include `.cpp`. Dùng đường dẫn include thống nhất tính từ `src/` khi đã cấu hình include path.
+- Build tất cả source cần thiết trong `src/` thành một chương trình Console. Không build chung các test/benchmark có `main()` riêng. Nếu benchmark được gọi từ menu quản trị, build `KiemChung.cpp` cùng ứng dụng nhưng không định nghĩa `main()` thứ hai. Ghi danh sách source và lệnh build thực tế trong README; chưa có mã nguồn nên chưa thể xác nhận lệnh biên dịch.
+- Không tạo file rỗng chỉ để đủ cây: ưu tiên model, kho, service, menu và dữ liệu mẫu, rồi bổ sung giải thuật/chỉ mục đã chọn, kiểm thử, lưu/nạp.
+- Không thêm API/PHP/SQL khi chưa hoàn thành Console. Các thư mục rỗng chưa được Git theo dõi; chỉ commit khi có nội dung cần thiết.
+
+## 8. Hợp đồng kết nối giữa các module
+
+### 8.1. Các hàm giao tiếp quan trọng
+
+Tên và kiểu dưới đây minh họa một hợp đồng tối thiểu có thể thống nhất. Nhóm được điều chỉnh kiểu tham số theo cách tổ chức dữ liệu đã chọn; khai báo trong `.h` phải khớp định nghĩa `.cpp`. Có thể truyền đối tượng quản lý hoặc dữ liệu bằng tham chiếu thay vì dùng biến toàn cục.
+
+| Hàm | Bên cung cấp | Bên sử dụng | Đầu vào / đầu ra cần thống nhất |
+|---|---|---|---|
+| `timPhimTheoMa()` | Hà | Tú, Toàn | mã phim → bản ghi hoặc không tìm thấy |
+| `timSuatChieuTheoMa()` | Hà | Tú, Toàn | mã suất → bản ghi hoặc không tìm thấy |
+| `timSuatChieuTheoKhoangGio()` | Hà | Menu | ngày, giờ từ/đến, phim tùy chọn → danh sách suất |
+| `kiemTraMoBan()` | Hà | Tú | suất, mốc giả lập → đủ điều kiện hay không |
+| `timPhongTheoMa()` | Tú | Hà | mã phòng → phòng hoặc không tìm thấy |
+| `demGheTrong()` | Tú | Hà, Toàn | mã suất → số ghế trống |
+| `demGheDaBan()` | Tú | Hà, Toàn | mã suất → số ghế bán thành công |
+| `datMuaVe()` | Tú | Menu chính | khách, suất, danh sách ghế, thanh toán → kết quả giao dịch |
+| `timKhachHangTheoMa()` | Toàn | Tú | mã khách → tài khoản hoặc không tìm thấy |
+| `layMucGiamGia()` | Toàn | Tú | hạng/điểm trước mua → phần trăm giảm |
+| `tinhDiemTichLuy()` | Toàn | Tú | giá thực trả từng vé → số điểm |
+| `capNhatDiemTichLuy()` | Toàn | Luồng giao dịch R2 | mã khách và tổng điểm cần cộng |
+| `xemLichSuMuaVe()` | Toàn | Menu tài khoản | khách hiện hành → danh sách đơn |
+| `timTopKPhimBanChay()` | Toàn | Menu thống kê | K → danh sách phim và số vé |
+| `tinhTongDoanhThu()` | Toàn | Menu thống kê | dữ liệu vé thành công → tổng tiền |
+
+### 8.2. Nguyên tắc tích hợp
+
+1. Dùng cùng một bộ dữ liệu trong bộ nhớ. Không khởi tạo lại dữ liệu khi chuyển menu; chỉ reset khi chủ động chạy ca kiểm thử.
+2. Không khai báo struct trùng tên tại nhiều file. Chỉ `#include` header; không `#include` file `.cpp`.
+3. Tách hàm xử lý nghiệp vụ khỏi hàm nhập/xuất Console; tuân thủ trách nhiệm từng tầng ở mục 7 để dễ kiểm thử và tái sử dụng.
+4. Khi trả con trỏ/tham chiếu đến phần tử vector, không giữ chúng qua các thao tác có thể làm vector cấp phát lại. Có thể truyền mã định danh rồi tra cứu lại.
+5. Dữ liệu ghế đã bán, lịch sử, doanh thu và Top K phải phản ánh cùng danh sách đơn/vé. Các chỉ mục hoặc bộ đếm dẫn xuất phải cập nhật đồng bộ hoặc tái tạo từ nguồn chuẩn.
+6. Chỉ một nơi điều phối việc ghi giao dịch (`datMuaVe()`). Trước khi thay đổi dữ liệu, kiểm tra tất cả điều kiện, chuẩn bị đơn/vé và xác nhận thanh toán. Nếu có lỗi lúc ghi, cần khôi phục trạng thái trước đó; không coi nhiều thao tác ghi file rời rạc là một giao dịch nguyên tử.
+7. Khi chương trình mới chạy: nạp dữ liệu phim, phòng, suất, khách, đơn/vé; kiểm tra liên kết; tái tạo trạng thái ghế/chỉ mục/thống kê; mở menu. Nếu nạp dữ liệu đã lưu thì không nạp chồng dữ liệu mẫu.
+8. Chỉ menu quản trị được thực hiện chức năng thêm/sửa/hủy theo phạm vi mô phỏng; không cho khách xem đơn của người khác.
+
+### 8.3. Luồng mua vé chung
+
+```text
+Menu chinh (Ha)
+    -> Tim phim / tim lich (MC2 - Ha)
+    -> Tra cuu ma suat (MC1 - Ha)
+    -> Xac nhan tiep tuc
+    -> Hien thi / chon ghe (R2 - Tu)
+    -> Dang nhap neu can, lay hang thanh vien (Toan)
+    -> Tinh gia va xac nhan thanh toan (Tu)
+    -> Kiem tra lai toan bo dieu kien
+        -> Loi: khong thay doi du lieu
+        -> Thanh cong: tao don, ve, cap nhat ghe
+                       + cap nhat diem / chi muc lien quan
+    -> In hoa don (Tu)
+    -> Xem lich su (R1 - Toan), thong ke (R3 - Toan)
+```
+
+### 8.4. Luồng kết nối giữa các tầng mã nguồn
 
 ```text
 src/main.cpp
@@ -1133,14 +604,152 @@ src/main.cpp
           └── models/ (kiểu dữ liệu)
       repositories/ → structures/ + models/
       algorithms/   → structures/ + models/ khi cần
-      persistence/  → repositories/ + models/; đọc/ghi data/ nếu có
+      persistence/  → repositories/ + models/; đọc/ghi data/
 ```
 
 - `main.cpp` tạo mỗi kho một lần, truyền tham chiếu cho service, rồi truyền service cho menu. Không tạo kho mới khi đổi menu; đồng hồ mô phỏng cũng dùng chung.
-- Header chỉ khai báo giao diện cần thiết, có include guard hoặc `#pragma once`. Tầng thấp không include menu. Dùng khai báo trước hoặc hàm giao tiếp qua header để tránh vòng phụ thuộc giữa các service; không include `.cpp`.
+- Header chỉ khai báo giao diện cần thiết, có include guard bằng `#ifndef`, `#define`, `#endif`. Tầng thấp không include menu. Dùng khai báo trước hoặc hàm giao tiếp qua header để tránh vòng phụ thuộc giữa các service; không include `.cpp`.
 - `QuanLyPhim` xử lý MC1/MC2, lấy thông tin ghế thông qua giao diện tra cứu của Tú. Khi chuyển sang mua vé, `QuanLyDatVe` kiểm tra lại điều kiện mở bán và ghế; lấy hạng trước giao dịch từ `QuanLyKhachHang`. Các hàm tra cứu không tạo giao dịch.
 - R2 là nơi duy nhất điều phối ghi giao dịch: kiểm tra toàn bộ, chuẩn bị đơn/vé/điểm, xác nhận thanh toán giả lập rồi cập nhật các kho và chỉ mục liên quan; lỗi thì giữ/khôi phục toàn bộ trạng thái trước mua. Không ghi dữ liệu từ menu.
 - R1 đọc đơn/vé do Tú quản lý, kiểm tra quyền tài khoản; R3 tính từ vé thành công hoặc chỉ mục dẫn xuất đồng bộ. Không sao chép thành một nguồn đơn/vé độc lập. Khi dùng lưu/nạp, lưu nhất quán toàn bộ giao dịch theo cơ chế chung; không ghi từng file rời rồi mặc định là nguyên tử.
 - Ví dụ MC1: `MenuPhim.cpp` nhận SC001 → `QuanLyPhim.cpp` → `KhoSuatChieu.cpp` (dùng chỉ mục/giải thuật đã chọn) → trả thông tin `SuatChieu` và số ghế trống → menu hiển thị, chỉ chuyển R2 sau xác nhận.
 
-Các chương trình test/benchmark có `main()` riêng phải build thành chương trình riêng, không ghép với `src/main.cpp`. Khi đưa lên Git, mỗi thành viên làm trên nhánh riêng, kiểm thử trước khi hợp nhất; Hà điều phối tích hợp. Cây và phân công file phải đồng bộ với mục 7 của tài liệu PHÂN CÔNG NHIỆM VỤ.
+## 9. Thiết kế menu chính Console
+
+```text
+==========================================
+           CINEMAHUB - NHOM 08
+       HE THONG DAT MUA VE XEM PHIM
+==========================================
+1. Thong tin rap chieu phim
+2. Danh sach phim dang chieu
+3. Danh sach phim sap chieu
+4. Tim kiem phim
+5. Tim kiem lich chieu (MC2)
+6. Tra cuu ma suat chieu (MC1)
+7. Dat mua ve xem phim (R2)
+8. Tai khoan thanh vien
+9. Lich su mua ve (R1)
+10. Quan tri he thong
+0. Thoat chuong trinh
+Nhap lua chon:
+```
+
+Mục 7 phải đi qua bước tra cứu/xác nhận suất nếu chưa chọn suất hợp lệ. Mục 10 gồm quản trị phim/lịch (Hà), phòng/ghế (Tú), thống kê (Toàn); benchmark có thể đặt trong menu quản trị hoặc chạy riêng. Kiểm tra nhập sai, lựa chọn ngoài phạm vi, chuỗi rỗng; luôn có lựa chọn quay lại. Không cần dùng thư viện đồ họa.
+
+## 10. Kiểm thử và tiêu chí nghiệm thu
+
+Mỗi ca bắt đầu từ dữ liệu mẫu chuẩn (trừ ca kiểm tra liên tiếp có ghi rõ). Dùng các kết quả ở mục 7.7 của D2 thay cho ví dụ rời ở mục 4. Đây là kết quả mong đợi, chưa phải kết quả chạy code thực tế.
+
+| Mã | Thao tác | Kết quả mong đợi | Phụ trách |
+|---|---|---|---|
+| MC1-01 | SC001 | P001, R02, 18:00–19:45 ngày 05/12, 75.000 đ, 13 ghế trống; chưa tạo đơn | Hà |
+| MC1-02 | SC006 | P003, R03, 18:00–21:00; không nhầm SC001 | Hà |
+| MC1-03 | Mã rỗng/không tồn tại | Báo lỗi | Hà |
+| MC2-01 | 05/12, [18:00, 22:00) | SC001, SC006, SC019, SC005, SC023, SC027, SC003; loại SC007 | Hà |
+| MC2-02 | 05/12, cả ngày, P002 | SC002, SC005, SC007 | Hà |
+| MC2-03 | 06/12, cả ngày | 27 suất, 18 phim | Hà |
+| MC2-04 | Từ = đến / từ > đến | Rỗng / báo lỗi | Hà |
+| MC2-05 | Thêm suất R02 lúc 19:50 ngày 05/12 | Từ chối vì SC001 kết thúc 19:45, dọn đến 20:00 | Hà |
+| MC2-06 | Hủy hoặc chưa công bố SC011 | Không xuất hiện trong MC2 | Hà |
+| MC2-07 | Mốc giả lập 19:00 ngày 05/12 | Loại suất bắt đầu lúc 19:00 hoặc sớm hơn | Hà |
+| MC2-08 | Sửa giờ/phòng SC001 đã bán vé | Từ chối | Hà |
+| R1-01 | KH001 mở lịch sử | DH000005 → DH000001 | Toàn |
+| R1-02 | KH001 mở DH000002 | Từ chối vì thuộc KH002 | Toàn |
+| R1-03 | KH006 mở lịch sử | Không có đơn | Toàn |
+| R2-01 | KH001 mua A3, A4 tại SC001, thanh toán thành công | DH000009, V000015–V000016, 150.000 đ, +14 điểm, 11 trống, 6 bán | Tú |
+| R2-02 | Mua A2/A3, A3/A3, A6 hoặc mã ghế không tồn tại | Từ chối toàn bộ, không thay đổi dữ liệu | Tú |
+| R2-03 | Ghế hợp lệ, thanh toán thất bại | Không tạo đơn/vé, không cập nhật ghế/điểm/thống kê | Tú |
+| R2-04 | Mua ghế VIP còn trống | Phụ thu 20.000 đ trước ưu đãi | Tú |
+| R2-05 | Suất đóng bán, hết ghế, đã bắt đầu | MC1 vẫn trả đúng thông tin; không được mua | Hà, Tú |
+| R3-01 | Top 5 trước giao dịch | P001:4, P009:3, P003:2, P004:2, P005:2 | Toàn |
+| R3-02 | Sau R2-01 | P001:6, tổng 16 vé, 9 đơn, 1.197.250 đ | Toàn |
+| R3-03 | K=0; K=100; bằng số vé | Báo lỗi; trả toàn bộ phim có vé; mã tăng | Toàn |
+| SYS-01 | Khởi động lại sau giao dịch đã lưu | Đơn, vé, ghế, điểm và thống kê giữ nguyên, không nhân đôi | Cả nhóm |
+
+### 10.1. Kịch bản demo tích hợp
+
+Tại mốc giả lập 08:00 ngày 05/12/2026, tìm lịch 18:00–22:00 → chọn SC001 → xác nhận → chọn A3, A4 → đăng nhập KH001 → thanh toán thành công → xem hóa đơn → xem lịch sử → xem Top K.
+
+| Chỉ tiêu | Trước | Sau |
+|---|---:|---:|
+| Số đơn | 8 | 9 |
+| Số vé | 14 | 16 |
+| Doanh thu (VND) | 1.047.250 | 1.197.250 |
+| Ghế trống SC001 | 13 | 11 |
+| Ghế đã bán SC001 | 4 | 6 |
+| Điểm KH001 | 25 | 39 |
+| Vé Doraemon P001 | 4 | 6 |
+
+Hóa đơn dự kiến:
+
+```text
+CINEMAHUB - HOA DON
+Ma don: DH000009
+Khach: KH001
+Phim: Doraemon | Suat: SC001 | Phong: R02
+Ghe: A3, A4
+So ve: 2 | Gia moi ve: 75000 VND
+Phu thu: 0 | Giam gia: 0%
+Tong tien: 150000 VND
+Diem cong: 14
+THANH TOAN THANH CONG
+```
+
+### 10.2. Benchmark của Hà
+
+- Sinh hai tập dữ liệu 10.000 và 100.000 suất qua nhiều ngày/năm, bảo đảm mã duy nhất, lịch hợp lệ, không phải số suất trong một ngày.
+- MC1: đối chứng tìm tuần tự; thử mã đầu/giữa/cuối và mã không tồn tại.
+- MC2: đối chứng duyệt, lọc, sắp xếp; thử khoảng rỗng, 1 giờ, 4 giờ, cả ngày, có/không lọc phim; kiểm tra biên và đồng giờ.
+- Dùng cùng tập bản ghi và cùng truy vấn cho mỗi phương án; xác minh kết quả đúng trước khi so thời gian.
+- Dùng `std::chrono::steady_clock`, lặp đủ lần và ghi trung vị, số lần lặp, trình biên dịch, cấu hình máy. Không tính đọc file hoặc in Console vào thời gian truy vấn; ghi riêng chi phí xây chỉ mục và cập nhật nếu so sánh.
+- Thử thêm/sửa/hủy suất chưa có vé rồi chạy lại cả MC1 và MC2; phân tích bộ nhớ và tính nhất quán.
+- Không tự đặt số liệu benchmark khi chưa đo thực tế.
+
+Mẫu bảng ghi kết quả:
+
+| Quy mô | Truy vấn | Phương án | Số lần lặp | Trung vị (đơn vị) | Kết quả đúng? |
+|---:|---|---|---:|---|---|
+| 10.000 | MC1 | Duyệt tuần tự | | | |
+| 10.000 | MC1 | Chỉ mục đã chọn | | | |
+| 100.000 | MC1 | Duyệt tuần tự / chỉ mục | | | |
+| 10.000 | MC2 | Duyệt, lọc, sắp xếp | | | |
+| 10.000 | MC2 | Chỉ mục thời gian | | | |
+| 100.000 | MC2 | Duyệt, lọc, sắp xếp / chỉ mục | | | |
+
+## 11. Mốc bàn giao theo ngày học
+
+| Ngày | Hà | Tú | Toàn |
+|---|---|---|---|
+| 5 | Xác nhận nhóm và lĩnh vực | Xác nhận phạm vi mua vé | Xác nhận phạm vi tài khoản và báo cáo |
+| 7 | Nộp D1 riêng và ghép D2 | Nộp D1 riêng và chuyển đặc tả R2 | Nộp D1 riêng và chuyển R1/R3 |
+| 7–12 | Biện minh MC1/MC2 | Biện minh R2 | Biện minh R1/R3 |
+| 10 | MC1/MC2 chạy được trên dữ liệu đã nạp | Có khung đọc/ghi chung và giao diện tra ghế | Nạp khách và thống nhất hàm ưu đãi |
+| 13 | Ghép năm yêu cầu, xác nhận quy mô đo với giảng viên | Kiểm tra giao dịch và lưu lại | Kiểm tra thứ hạng, điểm và lịch sử |
+| 14 | Ghép bản nháp D3 có tên tác giả | Chốt biện minh R2 và phần ghi | Chốt biện minh R1/R3 và phần đọc báo cáo |
+
+Trước mốc 13, cả nhóm cần có test tự động, nhật ký debug thực tế, lịch sử Git, hai cấu trúc tự viết đã kiểm thử và kết quả tích hợp xử lý xung đột.
+
+## 12. Quy trình quản lý code trên GitHub
+
+1. Hà tạo cấu trúc ban đầu, README, `.gitignore`, thống nhất model và header giao tiếp với Tú, Toàn; commit lên nhánh `main` sau khi kiểm tra.
+2. Mỗi thành viên tạo nhánh riêng (ví dụ `ha-mc1-mc2`, `tu-r2`, `toan-r1-r3`) từ phiên bản chung mới nhất; làm đúng các đường dẫn được phân công ở mục 7.3–7.4.
+3. Commit theo nhóm chức năng nhỏ, ghi rõ nội dung thay đổi. Có thể tạo/chỉnh file trực tiếp trên GitHub nhưng vẫn cần tải về và biên dịch, chạy test trước khi hợp nhất.
+4. Mở pull request vào `main`, mô tả file đã sửa, ca thử và các thay đổi giao diện hàm. Người sở hữu file chung tham gia xem xét; không tự ý sửa hoặc ghi đè phần người khác.
+5. Hà điều phối merge sau khi cả nhóm kiểm tra build và demo tích hợp. Đồng bộ nhánh với bản mới nhất trước khi tiếp tục; xử lý xung đột cùng người phụ trách file.
+6. Không commit executable, thư mục build, dữ liệu chạy tạm hoặc thông tin thật; giữ dữ liệu mẫu chuẩn và tài liệu hướng dẫn trong repository.
+
+## 13. Checklist bàn giao D1–D4
+
+- [ ] Thống nhất tên tiếng Việt không dấu và chữ ký hàm trong header.
+- [ ] Cây thư mục thực tế đúng mục 7; mỗi kiểu dữ liệu có một định nghĩa, mỗi kho có một nguồn bản ghi, giao diện tách khỏi nghiệp vụ.
+- [ ] Các đường dẫn, quyền phụ trách, hướng dẫn build và ca kiểm thử được cập nhật trên GitHub.
+- [ ] Nạp đúng một bộ dữ liệu mẫu, kiểm tra mã và các liên kết.
+- [ ] Chương trình C++ Console biên dịch và chạy được trên máy cả ba thành viên.
+- [ ] MC1, MC2, R1, R2, R3 đạt kết quả mong đợi.
+- [ ] Không bán trùng ghế, không ghi đơn thất bại, không cộng điểm hai lần.
+- [ ] Lịch sử, doanh thu và Top K khớp dữ liệu vé.
+- [ ] Kiểm thử trường hợp biên, nhập sai và lưu/nạp sau giao dịch.
+- [ ] Có số liệu benchmark thực tế và phân tích độ phức tạp.
+- [ ] Mỗi người nộp code, kết quả kiểm thử, phần báo cáo riêng.
+- [ ] Ghép báo cáo, chuẩn bị slide, chạy thử kịch bản demo chung.
