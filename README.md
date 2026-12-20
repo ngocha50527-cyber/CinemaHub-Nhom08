@@ -10,7 +10,7 @@
 
 - Nguyễn Ngọc Hà – MSSV: 25110189
 - Hà Minh Tú
-- Nguyễn Khánh Toàn
+- Nguyễn Khánh Toàn - MSSV: 25110367
 
 
 ---
